@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Riuso — livello di accesso ai dati
+   Circola — livello di accesso ai dati
    --------------------------------------------------------------------------
    I dati vengono salvati nel browser (localStorage) e restano disponibili
    anche offline. Le funzioni qui sotto rispecchiano entità e relazioni del
@@ -9,8 +9,8 @@
 (function () {
   "use strict";
 
-  const DB_KEY = "riuso_db_v1";
-  const SESSION_KEY = "riuso_sessione_v1";
+  const DB_KEY = "circola_db_v1";
+  const SESSION_KEY = "circola_sessione_v1";
   const clone = (obj) => JSON.parse(JSON.stringify(obj));
   let state = null;
 
@@ -96,20 +96,26 @@
     return Array.from(H, (x) => x.toString(16).padStart(8, "0")).join("");
   }
 
-  const PASSWORD_PEPPER = "riuso::";
+  const PASSWORD_PEPPER = "circola::";
+  // Pepe della versione precedente: serve solo a riconoscere gli account già registrati (l'hash viene ricalcolato al primo accesso).
+  const PASSWORD_PEPPER_PRECEDENTE = "riuso::";
 
-  function calcolaHashPassword(password, salt) {
-    return `sha256$${salt}$${sha256Hex(`${salt}:${password}:${PASSWORD_PEPPER}`)}`;
+  function calcolaHashPassword(password, salt, pepper = PASSWORD_PEPPER) {
+    return `sha256$${salt}$${sha256Hex(`${salt}:${password}:${pepper}`)}`;
   }
 
-  function verificaPassword(password, salvato) {
+  function confrontaHash(password, salvato, pepper) {
     const parti = String(salvato || "").split("$");
     if (parti.length !== 3 || parti[0] !== "sha256") return false;
-    const atteso = calcolaHashPassword(String(password || ""), parti[1]);
+    const atteso = calcolaHashPassword(String(password || ""), parti[1], pepper);
     if (atteso.length !== salvato.length) return false;
     let diff = 0;
     for (let i = 0; i < atteso.length; i += 1) diff |= atteso.charCodeAt(i) ^ salvato.charCodeAt(i);
     return diff === 0;
+  }
+
+  function verificaPassword(password, salvato) {
+    return confrontaHash(password, salvato, PASSWORD_PEPPER) || confrontaHash(password, salvato, PASSWORD_PEPPER_PRECEDENTE);
   }
 
   function generaSalt() {
@@ -186,7 +192,7 @@
   }
 
   function reset() {
-    state = clone(window.RIUSO_SEED);
+    state = clone(window.CIRCOLA_SEED);
     save();
     clearSession();
     return state;
@@ -202,7 +208,7 @@
           if (parsed.versione < 3) {
             // Migrazione: gli utenti del catalogo iniziale (U01…U07) non sono più account di accesso.
             // Gli account creati con la registrazione (U08 in poi) restano validi; la sessione viene chiusa.
-            window.RIUSO_SEED.utenti.forEach((su) => {
+            window.CIRCOLA_SEED.utenti.forEach((su) => {
               const u = state.utenti.find((x) => x.id_utente === su.id_utente);
               if (u) u.password_hash = su.password_hash;
             });
@@ -219,8 +225,24 @@
     reset();
   }
 
+  /* Dopo il cambio di nome le chiavi del browser passano da riuso_* a circola_*: i dati già salvati vengono copiati una sola volta. */
+  function migraChiaviPrecedenti() {
+    try {
+      [["riuso_db_v1", DB_KEY], ["riuso_sessione_v1", SESSION_KEY]].forEach(([vecchia, nuova]) => {
+        const valore = localStorage.getItem(vecchia);
+        if (valore !== null && localStorage.getItem(nuova) === null) localStorage.setItem(nuova, valore);
+        localStorage.removeItem(vecchia);
+      });
+    } catch (err) {
+      /* archiviazione non disponibile */
+    }
+  }
+
   function ensureLoaded() {
-    if (!state) load();
+    if (!state) {
+      migraChiaviPrecedenti();
+      load();
+    }
   }
 
   function getState() {
@@ -289,6 +311,11 @@
     const u = state.utenti.find((x) => (isEmail ? normalizzaEmail(x.email) === normalizzaEmail(chiave) : String(x.username).toLowerCase() === chiave));
     // Gli utenti del catalogo iniziale hanno password_hash non valido ("!disabilitato"): possono accedere solo gli account registrati.
     if (!u || !verificaPassword(pw, u.password_hash)) throw new Error("Email/username o password non corretti.");
+    const sale = u.password_hash.split("$")[1];
+    if (u.password_hash !== calcolaHashPassword(pw, sale)) {
+      u.password_hash = calcolaHashPassword(pw, sale);
+      save();
+    }
     setCurrentUserId(u.id_utente);
     return u;
   }
@@ -324,7 +351,7 @@
       cognome,
       citta,
       data_iscrizione: todayISO(),
-      bio: String(d.bio || "").trim() || `Ciao! Sono ${nome} e sono su Riuso per dare una seconda vita alle cose.`
+      bio: String(d.bio || "").trim() || `Ciao! Sono ${nome} e sono su Circola per dare una seconda vita alle cose.`
     };
     state.utenti.push(nuovo);
     save();

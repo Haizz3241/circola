@@ -1,12 +1,12 @@
-# Riuso — Tutorial · Copione e note di realizzazione
+# Circola — Tutorial · Copione e note di realizzazione
 
-**Video:** `video/Tutorial_Riuso.mp4`
+**Video:** `video/Tutorial_Circola.mp4`
 **Durata:** 4 minuti e 39 secondi (279 s) · **Formato:** 1920×1080, 25 fps, H.264 + AAC stereo 48 kHz
 **Tema:** D — Vendita dell'usato · Progetto individuale di informatica · Classe 5G · a.s. 2026/2027
 **Autore:** Giulio Ottaviani · **Docente:** Prof. Buccino
 **Contenuti richiesti:** che cosa fa l'app, come si usa, com'è fatto il diagramma E/R.
 
-> **Nota sulla voce.** La voce narrante è **sintetica**: è stata generata con la sintesi vocale italiana *Microsoft Elsa Desktop* (SAPI) a partire dai testi di questo copione. Diapositive, schermate e diagrammi sono originali del progetto Riuso.
+> **Nota sulla voce.** La voce narrante è **sintetica**: è stata generata con la sintesi vocale italiana *Microsoft Elsa Desktop* (SAPI) a partire dai testi di questo copione. Diapositive, schermate e diagrammi sono originali del progetto Circola.
 
 ---
 
@@ -15,7 +15,7 @@
 | # | Inizio | Fine | Durata | Sezione | Diapositiva | Contenuto |
 |---|---|---|---|---|---|---|
 | 1 | 0:00 | 0:20 | 19,5 s | Introduzione | Titolo | Titolo, logo, sintesi del tutorial, autore e docente |
-| 2 | 0:20 | 1:06 | 46,2 s | L'app | Che cos'è Riuso | PWA, 13 viste, nessun account demo (registrazione e accesso), 16 collezioni, 109 risorse offline |
+| 2 | 0:20 | 1:06 | 46,2 s | L'app | Che cos'è Circola | PWA, 13 viste, nessun account demo (registrazione e accesso), 16 collezioni, 109 risorse offline |
 | 3 | 1:06 | 1:27 | 20,9 s | L'app | Esplora e Cerca | Ricerca da hero/header, filtri, ordinamento, ricerca testuale |
 | 4 | 1:27 | 1:53 | 25,9 s | L'app | Dettaglio, preferiti e offerte | Galleria, preferiti, offerte, ordine |
 | 5 | 1:53 | 2:17 | 24,1 s | L'app | Comprare, spedire, recensire | Checkout, spedizione, tracking, recensione |
@@ -32,19 +32,19 @@
 
 ### Scena 1 — Titolo (0:00 – 0:20)
 
-**Diapositiva.** Sfondo teal scuro con motivo a puntini; logo Riuso; titolo «Riuso» in Inter, sottotitolo «Mercatino dell'usato»; descrizione del tutorial (che cosa fa, come si usa con accesso e registrazione, il diagramma E/R); chip «Tema D · Vendita dell'usato», «PWA installabile e offline», «13 entità · 18 relazioni · 16 tabelle»; a destra la schermata Esplora in una finestra del browser e il dettaglio articolo su smartphone. In alto i badge «109 risorse offline» e «16 tabelle E/R». In basso: «Autore: Giulio Ottaviani · Docente: Prof. Buccino · a.s. 2026/2027».
+**Diapositiva.** Sfondo teal scuro con motivo a puntini; logo Circola; titolo «Circola» in Inter, sottotitolo «Mercatino dell'usato»; descrizione del tutorial (che cosa fa, come si usa con accesso e registrazione, il diagramma E/R); chip «Tema D · Vendita dell'usato», «PWA installabile e offline», «13 entità · 18 relazioni · 16 tabelle»; a destra la schermata Esplora in una finestra del browser e il dettaglio articolo su smartphone. In alto i badge «109 risorse offline» e «16 tabelle E/R». In basso: «Autore: Giulio Ottaviani · Docente: Prof. Buccino · a.s. 2026/2027».
 
 **Voce narrante.**
-> Benvenuti in Riuso, il mercatino dell'usato. Questo tutorial presenta il progetto di informatica per il tema D, la vendita dell'usato: vedremo che cosa fa l'app, come si usa accedendo con il proprio account o creandone uno nuovo, e com'è fatto il diagramma Entità-Relazione alla base del database.
+> Benvenuti in Circola, il mercatino dell'usato. Questo tutorial presenta il progetto di informatica per il tema D, la vendita dell'usato: vedremo che cosa fa l'app, come si usa accedendo con il proprio account o creandone uno nuovo, e com'è fatto il diagramma Entità-Relazione alla base del database.
 
 ---
 
-### Scena 2 — Che cos'è Riuso (0:20 – 1:06)
+### Scena 2 — Che cos'è Circola (0:20 – 1:06)
 
-**Diapositiva.** Kicker «L'app in breve», titolo «Che cos'è Riuso». Punti: PWA che si installa dal browser; solo HTML, CSS e JavaScript; 13 viste (accesso, registrazione e 11 viste dell'app); nessun account demo: registrazione con email e password; dati in `localStorage` in 16 collezioni; Service Worker con 109 risorse in cache. In basso i numeri chiave: 13 viste, 16 tabelle, 109 risorse offline, 5 categorie. A destra: schermata Esplora desktop e mobile, badge «Funziona offline».
+**Diapositiva.** Kicker «L'app in breve», titolo «Che cos'è Circola». Punti: PWA che si installa dal browser; solo HTML, CSS e JavaScript; 13 viste (accesso, registrazione e 11 viste dell'app); nessun account demo: registrazione con email e password; dati in `localStorage` in 16 collezioni; Service Worker con 109 risorse in cache. In basso i numeri chiave: 13 viste, 16 tabelle, 109 risorse offline, 5 categorie. A destra: schermata Esplora desktop e mobile, badge «Funziona offline».
 
 **Voce narrante.**
-> Riuso è una web app progressiva, cioè una PWA: si installa sul telefono o sul computer direttamente dal browser, come un'app normale. È costruita con HTML, CSS e JavaScript, senza framework, e comprende tredici viste, tra cui l'accesso e la registrazione, Esplora, Cerca, il dettaglio degli articoli, Vendi, Offerte, Ordini e la pagina Database. Non ci sono account demo: per entrare bisogna registrarsi con nome, email e password, e poi accedere con le proprie credenziali. L'account e i dati sono salvati nel browser in sedici collezioni che seguono lo schema del database. Il Service Worker mette in cache centonove risorse, così l'app funziona anche offline.
+> Circola è una web app progressiva, cioè una PWA: si installa sul telefono o sul computer direttamente dal browser, come un'app normale. È costruita con HTML, CSS e JavaScript, senza framework, e comprende tredici viste, tra cui l'accesso e la registrazione, Esplora, Cerca, il dettaglio degli articoli, Vendi, Offerte, Ordini e la pagina Database. Non ci sono account demo: per entrare bisogna registrarsi con nome, email e password, e poi accedere con le proprie credenziali. L'account e i dati sono salvati nel browser in sedici collezioni che seguono lo schema del database. Il Service Worker mette in cache centonove risorse, così l'app funziona anche offline.
 
 ---
 
@@ -125,18 +125,18 @@
 **Diapositiva.** Kicker «Conclusione», titolo «Dalle tabelle alla PWA». Punti: relazioni 1:N → chiavi esterne; N:M → tabelle proprie; generalizzazione → sottoclassi con la stessa chiave; Foto con chiave composta; online su GitHub Pages, installabile e offline; PDF, README e video completano il progetto. A destra: schema relazionale completo delle 16 tabelle e riquadro teal «Grazie per l'attenzione! — PDF · README · Video».
 
 **Voce narrante.**
-> Infine, dall'Entità-Relazione si ricavano le sedici tabelle dello schema relazionale: le relazioni uno a molti diventano chiavi esterne, le relazioni molti a molti diventano tabelle proprie e l'ereditarietà si traduce in due sottoclassi con la stessa chiave. Riuso è pubblicata su GitHub Pages, è installabile e funziona offline; il documento PDF, il README e questo video completano il progetto. Grazie per l'attenzione!
+> Infine, dall'Entità-Relazione si ricavano le sedici tabelle dello schema relazionale: le relazioni uno a molti diventano chiavi esterne, le relazioni molti a molti diventano tabelle proprie e l'ereditarietà si traduce in due sottoclassi con la stessa chiave. Circola è pubblicata su GitHub Pages, è installabile e funziona offline; il documento PDF, il README e questo video completano il progetto. Grazie per l'attenzione!
 
 ---
 
 ## 3. Note di realizzazione
 
-- **Diapositive:** 11 diapositive 1920×1080 disegnate in HTML/CSS con il carattere Inter e il tema di Riuso 2.0 (fondo chiaro, accento teal `#007782`, titolo su fondo teal scuro); le schermate dell'app (con la schermata di accesso senza account demo) e i diagrammi (compatto, dettagli E/R, schema relazionale) provengono da `docs/`.
+- **Diapositive:** 11 diapositive 1920×1080 disegnate in HTML/CSS con il carattere Inter e il tema di Circola 2.0 (fondo chiaro, accento teal `#007782`, titolo su fondo teal scuro); le schermate dell'app (con la schermata di accesso senza account demo) e i diagrammi (compatto, dettagli E/R, schema relazionale) provengono da `docs/`.
 - **Voce:** una traccia audio WAV per ciascuna scena, generata con sintesi vocale italiana (voce *Microsoft Elsa Desktop*, SAPI), a velocità leggermente sostenuta; ciascuna traccia è stata normalizzata a circa −16 LUFS (picco massimo −1,5 dBTP) e separata dalla scena successiva con brevi pause (0,4–0,5 s, più lunghe all'inizio e alla fine).
 - **Montaggio:** ogni scena è un fermo immagine con dissolvenza in entrata e in uscita (0,3 s; 0,55 s in apertura, 0,95 s in chiusura) e la relativa voce; le 11 scene sono unite in un unico flusso H.264/AAC a 25 fps con `faststart` per la riproduzione web. Risoluzione 1920×1080, audio AAC stereo 48 kHz 192 kbps, durata complessiva 4:39, file circa 36 MB.
 - **Perché la voce è sintetica:** il video è stato prodotto con strumenti automatici di sintesi vocale; la scelta è dichiarata nel README, nel documento PDF e in questa nota.
-- **Riferimenti:** il testo del video è coerente con il documento PDF (`docs/Documento_Riuso.pdf`), con il diagramma E/R (`docs/diagramma-er.png`) e con il codice dell'app.
+- **Riferimenti:** il testo del video è coerente con il documento PDF (`docs/Documento_Circola.pdf`), con il diagramma E/R (`docs/diagramma-er.png`) e con il codice dell'app.
 
 ---
 
-*Riuso — Mercatino dell'usato · Copione del video tutorial · Classe 5G · a.s. 2026/2027*
+*Circola — Mercatino dell'usato · Copione del video tutorial · Classe 5G · a.s. 2026/2027*

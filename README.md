@@ -1,19 +1,19 @@
-# Riuso — Mercatino dell'usato
+# Circola — Mercatino dell'usato
 
 **Progetto individuale di informatica · Classe 5G · Tema D «Vendita dell'usato»**
 Autore: **Giulio Ottaviani** · Anno scolastico 2026/2027 · Docente: Prof. Buccino
 
-Riuso è una **web app progressiva (PWA) installabile** per vendere, cercare e comprare oggetti di seconda mano. Il progetto parte dalla progettazione di una base di dati completa (diagramma Entità-Relazione con 13 entità, 18 relazioni, 3 relazioni N:M, 1 entità debole e 1 generalizzazione) e arriva a un'applicazione funzionante, pubblicata online e utilizzabile anche offline.
+Circola è una **web app progressiva (PWA) installabile** per vendere, cercare e comprare oggetti di seconda mano. Il progetto parte dalla progettazione di una base di dati completa (diagramma Entità-Relazione con 13 entità, 18 relazioni, 3 relazioni N:M, 1 entità debole e 1 generalizzazione) e arriva a un'applicazione funzionante, pubblicata online e utilizzabile anche offline.
 
 | | |
 |---|---|
-| **App online (GitHub Pages)** | https://haizz3241.github.io/riuso/ |
-| **Repository GitHub** | https://github.com/Haizz3241/riuso |
-| **Documento PDF** | [`docs/Documento_Riuso.pdf`](docs/Documento_Riuso.pdf) |
+| **App online (GitHub Pages)** | https://haizz3241.github.io/circola/ |
+| **Repository GitHub** | https://github.com/Haizz3241/circola |
+| **Documento PDF** | [`docs/Documento_Circola.pdf`](docs/Documento_Circola.pdf) |
 | **Diagramma E/R completo** | [`docs/diagramma-er.svg`](docs/diagramma-er.svg) · [`docs/diagramma-er.png`](docs/diagramma-er.png) |
 | **Diagramma E/R compatto** | [`docs/diagramma-er-compatto.svg`](docs/diagramma-er-compatto.svg) · [`docs/diagramma-er-compatto.png`](docs/diagramma-er-compatto.png) |
 | **Schema relazionale (16 tabelle)** | [`docs/schema-relazionale.svg`](docs/schema-relazionale.svg) · [`docs/schema-relazionale.png`](docs/schema-relazionale.png) |
-| **Video tutorial (3–5 min)** | [`video/Tutorial_Riuso.mp4`](video/Tutorial_Riuso.mp4) · copione in [`video/script.md`](video/script.md) |
+| **Video tutorial (3–5 min)** | [`video/Tutorial_Circola.mp4`](video/Tutorial_Circola.mp4) · copione in [`video/script.md`](video/script.md) |
 | **Diario di bordo** | [`docs/diario-di-bordo.md`](docs/diario-di-bordo.md) |
 
 ![Schermata di Esplora](docs/screenshots/01-esplora.jpg)
@@ -37,9 +37,9 @@ Riuso è una **web app progressiva (PWA) installabile** per vendere, cercare e c
 
 ## Il tema e l'idea
 
-Ogni anno molti oggetti ancora in buone condizioni restano inutilizzati: capi di abbigliamento, scarpe, borse, libri, complementi d'arredo. **Riuso** dà loro una seconda vita: chi non li usa più li pubblica con foto, descrizione, categoria e taglia; chi li cerca li esplora, li salva tra i preferiti, fa un'offerta o compra subito, scegliendo indirizzo e metodo di pagamento. Il venditore gestisce le offerte ricevute, spedisce gli ordini e riceve recensioni.
+Ogni anno molti oggetti ancora in buone condizioni restano inutilizzati: capi di abbigliamento, scarpe, borse, libri, complementi d'arredo. **Circola** dà loro una seconda vita: chi non li usa più li pubblica con foto, descrizione, categoria e taglia; chi li cerca li esplora, li salva tra i preferiti, fa un'offerta o compra subito, scegliendo indirizzo e metodo di pagamento. Il venditore gestisce le offerte ricevute, spedisce gli ordini e riceve recensioni.
 
-Il nome **Riuso** è corto e italiano, il sottotitolo *«Mercatino dell'usato»* spiega subito il servizio. L'identità visiva segue uno stile **pulito e orientato ai prodotti**, ispirato ai marketplace come Vinted: sfondi bianchi e grigi neutri, accento **teal** (`#007782`), angoli contenuti, foto grandi e protagonisti, schede prodotto in stile Vinted (foto quadrata, cuore con conteggio in basso a destra, titolo in grassetto, taglia · condizioni, prezzo e totale con spedizione in teal) e tipografia **Inter**. Le foto sono reali (Unsplash) e sono state usate anche per gli avatar degli utenti, le copertine delle categorie e la schermata di accesso.
+Il nome **Circola** viene dal verbo «circolare»: richiama l'economia circolare, cioè oggetti che tornano in circolo. È corto e italiano, e il sottotitolo *«Mercatino dell'usato»* spiega subito il servizio. L'identità visiva segue uno stile **pulito e orientato ai prodotti**, ispirato ai marketplace come Vinted: sfondi bianchi e grigi neutri, accento **teal** (`#007782`), angoli contenuti, foto grandi e protagonisti, schede prodotto in stile Vinted (foto quadrata, cuore con conteggio in basso a destra, titolo in grassetto, taglia · condizioni, prezzo e totale con spedizione in teal) e tipografia **Inter**. Le foto sono reali (Unsplash) e sono state usate anche per gli avatar degli utenti, le copertine delle categorie e la schermata di accesso. Nel restyling finale il banner della home è un riquadro teal con le foto, le categorie sono cerchi con foto, l'header mette la ricerca in evidenza con le voci di navigazione su una seconda riga, e il profilo ha una fascia colorata con l'avatar sovrapposto.
 
 **Obiettivi della traccia e come sono stati raggiunti**
 
@@ -50,11 +50,11 @@ Il nome **Riuso** è corto e italiano, il sottotitolo *«Mercatino dell'usato»*
 | Dati organizzati secondo l'E/R | 16 collezioni in `data.js`, gestite dall'API `DB` in `db.js` ed esplorabili dalla pagina **Database** dell'app |
 | PWA installabile con almeno 3 pagine | 13 viste: 11 dell'app (Esplora, Cerca, Dettaglio articolo, Vendi, Preferiti, Offerte, Ordini, Dettaglio ordine, Profilo, Profilo venditore, Database) più **Accedi** e **Crea account**, con manifest e Service Worker per l'uso offline |
 | Repository pubblico, README, app online | Repository GitHub + GitHub Pages |
-| Documento PDF e video tutorial 3–5 min | `docs/Documento_Riuso.pdf` e `video/Tutorial_Riuso.mp4` |
+| Documento PDF e video tutorial 3–5 min | `docs/Documento_Circola.pdf` e `video/Tutorial_Circola.mp4` |
 
 ## Funzionalità
 
-- **Accesso e registrazione** — senza sessione l'app mostra la schermata **Accedi / Crea account** e nasconde la navigazione. Si entra con email o username e password; in fase di registrazione vengono controllati nome, cognome, username, città, password (almeno 8 caratteri con lettera e numero, ripetuta) ed **email** (deve contenere la `@` e un dominio con estensione valida, ad esempio `.com`, `.it`, `.net`), con messaggi di errore specifici campo per campo. Le password non sono mai salvate in chiaro: si memorizza un hash **SHA-256 con sale** diverso per ogni utente. **Non esistono account predefiniti né dimostrativi**: l'account si crea solo con la registrazione e viene salvato nella collezione `utenti` del database dell'app (`localStorage`, chiave `riuso_db_v1`); gli utenti U01–U07 del catalogo iniziale non hanno una password di accesso.
+- **Accesso e registrazione** — senza sessione l'app mostra la schermata **Accedi / Crea account** e nasconde la navigazione. Si entra con email o username e password; in fase di registrazione vengono controllati nome, cognome, username, città, password (almeno 8 caratteri con lettera e numero, ripetuta) ed **email** (deve contenere la `@` e un dominio con estensione valida, ad esempio `.com`, `.it`, `.net`), con messaggi di errore specifici campo per campo. Le password non sono mai salvate in chiaro: si memorizza un hash **SHA-256 con sale** diverso per ogni utente. **Non esistono account predefiniti né dimostrativi**: l'account si crea solo con la registrazione e viene salvato nella collezione `utenti` del database dell'app (`localStorage`, chiave `circola_db_v1`); gli utenti U01–U07 del catalogo iniziale non hanno una password di accesso.
 - **Esplora** — homepage con ricerca immediata (nella hero e nell'header), cinque categorie con foto reali, articoli disponibili con schede in stile Vinted (foto quadrata, cuore con conteggio, titolo, taglia · condizioni, prezzo e totale con spedizione), sezione «Scelte per le tue taglie» e ultimi arrivi (12 articoli in griglia).
 - **Cerca** — ricerca testuale su titolo, descrizione, marca e colore, combinata con i filtri; filtri attivi riepilogati in chip rimovibili.
 - **Dettaglio articolo** — galleria fotografica con più immagini e miniature, descrizione, condizioni, taglia, categoria, scheda del venditore, articoli simili e azioni: *Preferiti*, *Fai un'offerta*, *Compra ora*, *Contatta*.
@@ -115,9 +115,9 @@ Lo schema completo con tutte le colonne, le chiavi e le note è in [`docs/schema
 ## L'applicazione PWA
 
 - **Tecnologie**: HTML5, CSS3 e JavaScript vanilla, senza framework né passaggi di build.
-- **Architettura**: `index.html` (shell, sprite delle icone SVG, modali, toast), `app.js` (router hash, viste, form, eventi, PWA), `db.js` (API `window.DB` per leggere e scrivere le 16 collezioni, autenticazione e validazioni), `data.js` (dati iniziali del catalogo e `RIUSO_SCHEMA`).
-- **Persistenza**: `localStorage` con tre chiavi: `riuso_db_v1` (le 16 collezioni, versione 3 dello schema), `riuso_sessione_v1` (l'utente che ha effettuato l'accesso) e la cache del Service Worker. Al primo avvio viene caricato il catalogo iniziale; eventuali dati delle versioni precedenti vengono migrati automaticamente (utenti del catalogo disabilitati all'accesso, account registrati conservati e sessione chiusa).
-- **PWA**: `manifest.webmanifest` con nome, colori (`theme_color` `#007782`), icone 192/512/maskable, `display: standalone`, scorciatoie e `start_url` relativo; Service Worker (`sw.js`, cache `riuso-v5`) che alla prima visita mette in cache **109 risorse** (pagina, stili, script, font, icone, foto degli articoli e avatar) e serve l'app anche offline. Le risorse vengono precaricate con `?v=5` per ignorare la cache HTTP del browser e, quando un nuovo Service Worker prende il controllo, la pagina si ricarica una volta per mostrare subito la versione aggiornata.
+- **Architettura**: `index.html` (shell, sprite delle icone SVG, modali, toast), `app.js` (router hash, viste, form, eventi, PWA), `db.js` (API `window.DB` per leggere e scrivere le 16 collezioni, autenticazione e validazioni), `data.js` (dati iniziali del catalogo e `CIRCOLA_SCHEMA`).
+- **Persistenza**: `localStorage` con tre chiavi: `circola_db_v1` (le 16 collezioni, versione 3 dello schema), `circola_sessione_v1` (l'utente che ha effettuato l'accesso) e la cache del Service Worker. Al primo avvio viene caricato il catalogo iniziale; eventuali dati delle versioni precedenti vengono migrati automaticamente (utenti del catalogo disabilitati all'accesso, account registrati conservati e sessione chiusa). Dopo il cambio di nome le chiavi le chiavi con il prefisso precedente sono diventate `circola_*`: al primo avvio i dati già salvati vengono copiati nelle nuove chiavi, gli account registrati restano validi e le vecchie chiavi vengono eliminate.
+- **PWA**: `manifest.webmanifest` con nome, colori (`theme_color` `#007782`), icone 192/512/maskable, `display: standalone`, scorciatoie e `start_url` relativo; Service Worker (`sw.js`, cache `circola-v1`) che alla prima visita mette in cache **109 risorse** (pagina, stili, script, font, icone, foto degli articoli e avatar) e serve l'app anche offline. Le risorse vengono precaricate con `?v=1` per ignorare la cache HTTP del browser e, quando un nuovo Service Worker prende il controllo, la pagina si ricarica una volta per mostrare subito la versione aggiornata.
 - **Compatibilità GitHub Pages**: tutti i percorsi sono relativi, il routing usa l'hash (`#/pagina`), è presente il file `.nojekyll`.
 - **Responsive e accessibilità**: navigazione superiore su desktop (Esplora, Cerca, Vendi, Preferiti, Offerte, Ordini, Database + chip utente) e inferiore su mobile (Esplora, Cerca, Vendi, Attività, Profilo); skip-link, `aria-label`, focus visibile, modali chiuse con Esc, messaggi toast. Nessuno scorrimento orizzontale da 360 px in su.
 - **Installazione**: su Chrome/Edge desktop o Android si usa il pulsante **Installa** nell'header (quando il browser lo propone) o l'icona di installazione nella barra dell'indirizzo; su iOS: Condividi → *Aggiungi a Home*.
@@ -146,7 +146,7 @@ Le schermate finali (15 desktop + 10 mobile) sono in [`docs/screenshots/`](docs/
 
 ## Come si usa (accesso e registrazione)
 
-L'app non ha un server: account, password (come hash con sale) e dati restano nel browser (`localStorage`, il database dell'app). **Per usare Riuso bisogna accedere o creare un account**: senza sessione si vede solo la schermata *Accedi*, con la scheda *Crea account* per registrarsi. **Non ci sono account predefiniti né dimostrativi**: l'unico modo per entrare è registrarsi e poi accedere con le proprie credenziali. Uscire dall'account si fa dal **Profilo → Esci dall'account**.
+L'app non ha un server: account, password (come hash con sale) e dati restano nel browser (`localStorage`, il database dell'app). **Per usare Circola bisogna accedere o creare un account**: senza sessione si vede solo la schermata *Accedi*, con la scheda *Crea account* per registrarsi. **Non ci sono account predefiniti né dimostrativi**: l'unico modo per entrare è registrarsi e poi accedere con le proprie credenziali. Uscire dall'account si fa dal **Profilo → Esci dall'account**.
 
 **Registrazione** — scheda *Crea account*: nome, cognome, username (3–20 caratteri tra lettere minuscole, numeri, punto e underscore), email (con `@` e dominio, es. `.com` o `.it`), città, password (almeno 8 caratteri con una lettera e un numero) e conferma. I controlli sono mostrati campo per campo e aggiornati mentre si digita. Al termine l'account viene salvato nella collezione `utenti` del database (il primo account creato è U08), si entra subito e dal **Profilo** si possono aggiungere un indirizzo di spedizione e un metodo di pagamento (carta o PayPal) per poter comprare.
 
@@ -169,7 +169,7 @@ L'app non ha un server: account, password (come hash con sale) e dati restano ne
 ## Struttura del repository
 
 ```text
-riuso/
+circola/
 ├── index.html                  shell dell'app, sprite icone SVG, modali e toast
 ├── manifest.webmanifest        manifest PWA (nome, icone, colori, scorciatoie)
 ├── sw.js                       Service Worker (precache di 109 risorse, offline)
@@ -177,7 +177,7 @@ riuso/
 ├── README.md                   questo file
 ├── assets/
 │   ├── css/styles.css          design system, tema ispirato a Vinted, stili delle viste e responsive
-│   ├── js/data.js              dati iniziali del catalogo + RIUSO_SCHEMA (16 tabelle)
+│   ├── js/data.js              dati iniziali del catalogo + CIRCOLA_SCHEMA (16 tabelle)
 │   ├── js/db.js                API window.DB (persistenza, autenticazione, validazioni, query, azioni sui dati)
 │   ├── js/app.js               router hash, viste (incluse Accedi e Crea account), form, modali, PWA
 │   ├── fonts/                  Inter e Fraunces (licenza SIL OFL)
@@ -186,7 +186,7 @@ riuso/
 │       ├── prodotti/           86 immagini: 27 articoli con foto, varianti e miniature
 │       └── avatar/             7 foto reali dei profili del catalogo iniziale (U01…U07)
 ├── docs/
-│   ├── Documento_Riuso.pdf     documento di progetto (24 pagine)
+│   ├── Documento_Circola.pdf     documento di progetto (24 pagine)
 │   ├── diagramma-er.svg/.png           diagramma E/R completo (notazione Chen)
 │   ├── diagramma-er-compatto.svg/.png  diagramma E/R solo entità e relazioni
 │   ├── schema-relazionale.svg/.png     schema logico delle 16 tabelle
@@ -195,7 +195,7 @@ riuso/
 │   ├── diario-di-bordo.md              tappe e log settimanali
 │   └── ...
 └── video/
-    ├── Tutorial_Riuso.mp4      video tutorial (circa 4 minuti)
+    ├── Tutorial_Circola.mp4      video tutorial (circa 4 minuti)
     └── script.md               copione e note di realizzazione
 ```
 
@@ -236,8 +236,8 @@ I test automatici (Puppeteer/Chrome headless) sono stati eseguiti in locale dura
 
 ## Documento, video e diario
 
-- **Documento PDF** — [`docs/Documento_Riuso.pdf`](docs/Documento_Riuso.pdf): documento A4 (pagine landscape per i diagrammi) con copertina, scheda del progetto, indice, tema, requisiti, diagramma E/R completo e compatto, ingrandimenti, glossario di entità e attributi, tabella delle 18 relazioni con cardinalità e traduzione logica, schema relazionale, architettura dell'app, accesso e registrazione, schermate desktop e mobile, test, conclusioni, diario di bordo e crediti.
-- **Video tutorial** — [`video/Tutorial_Riuso.mp4`](video/Tutorial_Riuso.mp4) (4 minuti e 39 secondi, 1920×1080): cosa fa l'app, come si usa, com'è fatto il diagramma E/R. Il copione è in [`video/script.md`](video/script.md). La voce narrante è **sintetica** (sintesi vocale in italiano).
+- **Documento PDF** — [`docs/Documento_Circola.pdf`](docs/Documento_Circola.pdf): documento A4 (pagine landscape per i diagrammi) con copertina, scheda del progetto, indice, tema, requisiti, diagramma E/R completo e compatto, ingrandimenti, glossario di entità e attributi, tabella delle 18 relazioni con cardinalità e traduzione logica, schema relazionale, architettura dell'app, accesso e registrazione, schermate desktop e mobile, test, conclusioni, diario di bordo e crediti.
+- **Video tutorial** — [`video/Tutorial_Circola.mp4`](video/Tutorial_Circola.mp4) (4 minuti e 39 secondi, 1920×1080): cosa fa l'app, come si usa, com'è fatto il diagramma E/R. Il copione è in [`video/script.md`](video/script.md). La voce narrante è **sintetica** (sintesi vocale in italiano).
 - **Diario di bordo** — [`docs/diario-di-bordo.md`](docs/diario-di-bordo.md): tappe della traccia, log settimanali, difficoltà e conclusioni.
 
 ## Crediti, licenze e note
@@ -245,9 +245,9 @@ I test automatici (Puppeteer/Chrome headless) sono stati eseguiti in locale dura
 - **Foto**: immagini reali da [Unsplash](https://unsplash.com) (licenza Unsplash) per gli articoli, gli avatar dei profili del catalogo iniziale e le copertine delle categorie, scaricate in locale e ottimizzate in più varianti.
 - **Caratteri**: Inter e Fraunces, distribuiti con [SIL Open Font License](https://openfontlicense.org/). L'interfaccia usa Inter; i file di Fraunces restano inclusi nel progetto.
 - **Icone**: sprite SVG e logo realizzati a mano per il progetto.
-- **Voce del video**: sintesi vocale in italiano (voce sintetica); le diapositive e le schermate sono dell'app Riuso.
+- **Voce del video**: sintesi vocale in italiano (voce sintetica); le diapositive e le schermate sono dell'app Circola.
 - **Sviluppo**: il progetto è stato realizzato con l'assistenza di strumenti di intelligenza artificiale, con verifica e revisione di codice, diagrammi, test e contenuti. Il presente README e il documento PDF sono stati aggiornati il 15/12/2026.
 
 ---
 
-*Riuso — Mercatino dell'usato · Progetto individuale di informatica · Classe 5G · a.s. 2026/2027*
+*Circola — Mercatino dell'usato · Progetto individuale di informatica · Classe 5G · a.s. 2026/2027*

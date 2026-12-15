@@ -1,12 +1,12 @@
 /* ==========================================================================
-   Riuso — dati iniziali del catalogo e metadati del modello E/R
+   Circola — dati iniziali del catalogo e metadati del modello E/R
    Progetto individuale di informatica — classe 5G
    --------------------------------------------------------------------------
    I dati qui sotto rappresentano un database dimostrativo completo.
    Al primo avvio vengono copiati in localStorage e da lì modificati dall'app.
    ========================================================================== */
 
-window.RIUSO_SEED = (() => {
+window.CIRCOLA_SEED = (() => {
   const utenti = [
     {
       id_utente: "U01",
@@ -699,7 +699,7 @@ window.RIUSO_SEED = (() => {
 /* ==========================================================================
    Metadati delle entità per la sezione "Database" dell'app e per la documentazione
    ========================================================================== */
-window.RIUSO_SCHEMA = {
+window.CIRCOLA_SCHEMA = {
   entita: [
     {
       id: "utenti",

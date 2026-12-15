@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Riuso — Mercatino dell'usato</title>
-  <meta name="description" content="Riuso è il mercatino dell'usato: scopri articoli di seconda mano, fai offerte, acquista in modo sicuro e dai una nuova vita a ciò che non usi più. App PWA installabile e offline.">
+  <title>Circola — Mercatino dell'usato</title>
+  <meta name="description" content="Circola è il mercatino dell'usato: scopri articoli di seconda mano, fai offerte, acquista in modo sicuro e dai una nuova vita a ciò che non usi più. App PWA installabile e offline.">
   <meta name="theme-color" content="#007782">
   <meta name="color-scheme" content="light">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-title" content="Riuso">
+  <meta name="apple-mobile-web-app-title" content="Circola">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <meta property="og:title" content="Riuso — Mercatino dell'usato">
+  <meta property="og:title" content="Circola — Mercatino dell'usato">
   <meta property="og:description" content="Dai una seconda vita alle cose: compra, vendi e fai offerte in un mercatino semplice e sostenibile.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="it_IT">
@@ -28,15 +28,14 @@
   <!-- ===================== Libreria icone SVG ===================== -->
   <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
     <symbol id="i-logo" viewBox="0 0 64 64">
-      <rect width="64" height="64" rx="15" fill="#1F5A45"/>
-      <g fill="none" stroke="#FAF5EA" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round">
+      <rect width="64" height="64" rx="18" fill="#007782"/>
+      <g fill="none" stroke="#FFFFFF" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round">
         <path d="M17 25.5A17 17 0 0 1 49.5 22"/>
         <path d="M47 37.5A17 17 0 0 1 14.5 42"/>
       </g>
-      <path d="M49.9 11.8l1.9 10.8-10.6-2.3z" fill="#FAF5EA"/>
-      <path d="M14.1 52.2l-1.9-10.8 10.6 2.3z" fill="#FAF5EA"/>
-      <path d="M32 21.5c6 1.5 8.9 5.8 7.1 11.8-6 1.8-10.3-1.1-11.8-7.1" fill="#F0A23C"/>
-      <path d="M27.3 37.5c2.6-3.4 5.6-5 9.2-5" fill="none" stroke="#F0A23C" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M49.9 11.8l1.9 10.8-10.6-2.3z" fill="#FFFFFF"/>
+      <path d="M14.1 52.2l-1.9-10.8 10.6 2.3z" fill="#FFFFFF"/>
+      <circle cx="32" cy="32" r="6" fill="#F0A23C"/>
     </symbol>
     <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.6 8.4l-2.1 5.1-5.1 2.1 2.1-5.1z"/></symbol>
     <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></symbol>
@@ -92,9 +91,9 @@
   <!-- ===================== Header ===================== -->
   <header class="site-header" id="siteHeader">
     <div class="header-inner container">
-      <a class="brand" href="#/esplora" aria-label="Riuso — vai a Esplora">
+      <a class="brand" href="#/esplora" aria-label="Circola — vai a Esplora">
         <span class="brand-mark"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#i-logo"></use></svg></span>
-        <span class="brand-text"><strong>Riuso</strong><small>mercatino dell'usato</small></span>
+        <span class="brand-text"><strong>Circola</strong><small>mercatino dell'usato</small></span>
       </a>
 
       <form class="header-search" id="headerSearchForm" role="search" aria-label="Cerca articoli">
@@ -105,7 +104,6 @@
       <nav class="top-nav" aria-label="Navigazione principale">
         <a href="#/esplora" data-top="esplora">Esplora</a>
         <a href="#/cerca" data-top="cerca">Cerca</a>
-        <a href="#/vendi" data-top="vendi">Vendi</a>
         <a href="#/attivita/preferiti" data-top="preferiti">Preferiti <span class="nav-count" data-count="preferiti"></span></a>
         <a href="#/attivita/offerte" data-top="offerte">Offerte <span class="nav-count" data-count="offerte"></span></a>
         <a href="#/attivita/ordini" data-top="ordini">Ordini</a>
@@ -117,6 +115,7 @@
         <button class="install-btn" id="installBtn" type="button" data-action="installa" hidden>
           <svg class="icon" aria-hidden="true"><use href="#i-install"></use></svg><span>Installa</span>
         </button>
+        <a class="header-sell" href="#/vendi" data-top="vendi"><svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg><span>Vendi</span></a>
         <a class="user-chip" id="userChip" href="#/profilo" aria-label="Vai al profilo"></a>
       </div>
     </div>
@@ -124,7 +123,7 @@
 
   <!-- ===================== Contenuto ===================== -->
   <main id="app" class="app-main" tabindex="-1">
-    <div class="loading-state"><span class="spinner"></span> Caricamento di Riuso…</div>
+    <div class="loading-state"><span class="spinner"></span> Caricamento di Circola…</div>
   </main>
 
   <!-- ===================== Navigazione mobile ===================== -->
@@ -143,7 +142,7 @@
   <div id="toasts" class="toasts" role="status" aria-live="polite" aria-atomic="false"></div>
 
   <noscript>
-    <div class="noscript">Riuso ha bisogno di JavaScript per funzionare. Attivalo nel browser e ricarica la pagina.</div>
+    <div class="noscript">Circola ha bisogno di JavaScript per funzionare. Attivalo nel browser e ricarica la pagina.</div>
   </noscript>
 
   <script src="assets/js/data.js"></script>

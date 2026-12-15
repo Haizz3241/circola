@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Riuso — applicazione (router, viste, interazioni)
+   Circola — applicazione (router, viste, interazioni)
    ========================================================================== */
 
 (function () {
@@ -438,7 +438,7 @@
           <div class="hero-copy">
             <span class="eyebrow">${icon("i-leaf")} Mercatino dell'usato · PWA</span>
             <h1 class="hero-title">Dai una seconda vita <em>alle cose</em>.</h1>
-            <p class="hero-lead">Riuso è il mercatino semplice e sostenibile: scopri articoli usati ben tenuti, fai un'offerta o compra in pochi tocchi, e metti in vendita ciò che non usi più.</p>
+            <p class="hero-lead">Circola è il mercatino semplice e sostenibile: scopri articoli usati ben tenuti, fai un'offerta o compra in pochi tocchi, e metti in vendita ciò che non usi più.</p>
             <form class="hero-search" id="heroSearchForm" role="search" aria-label="Cerca articoli">
               <input type="search" id="heroSearchInput" name="q" placeholder="Cerca: sneakers, giacca, lampada…" autocomplete="off" aria-label="Cerca articoli">
               <button type="submit" class="btn btn--primary">${icon("i-search")} Cerca</button>
@@ -514,7 +514,7 @@
         <div class="container">
           <div class="cta-banner">
             <div class="cta-banner-text">
-              <span class="eyebrow">${icon("i-sparkles")} Vendi con Riuso</span>
+              <span class="eyebrow">${icon("i-sparkles")} Vendi con Circola</span>
               <h2>Hai qualcosa che merita una <em>seconda vita</em>?</h2>
               <p>Fotografa, descrivi e pubblica: bastano un minuto e un paio di foto. Gli altri utenti potranno comprarlo subito o farti un'offerta.</p>
             </div>
@@ -1275,7 +1275,7 @@
           <div class="page-head">
             <span class="eyebrow">${icon("i-package")} Attività</span>
             <h1 class="page-title">I tuoi <em>ordini</em></h1>
-            <p class="page-sub">Acquisti e vendite conclusi su Riuso. Ogni ordine collega articoli, spedizione, pagamento e (dopo la consegna) una recensione.</p>
+            <p class="page-sub">Acquisti e vendite conclusi su Circola. Ogni ordine collega articoli, spedizione, pagamento e (dopo la consegna) una recensione.</p>
           </div>
 
           <section class="subsection" style="margin-top:0" aria-labelledby="titolo-acquisti">
@@ -1554,6 +1554,8 @@
       <div class="container">
         <section class="page">
           <div class="profile-head">
+            <div class="profile-cover" aria-hidden="true"></div>
+            <div class="profile-main">
             ${avatarHtml(u, "avatar--xl")}
             <div class="profile-id">
               <h1>${esc(nomeCompleto(u))}</h1>
@@ -1568,6 +1570,7 @@
             </div>
             <div class="profile-actions">
               <button type="button" class="btn btn--outline" data-action="logout">${icon("i-logout")} Esci dall'account</button>
+            </div>
             </div>
           </div>
 
@@ -1598,15 +1601,15 @@
               <div class="panel">
                 <div class="panel-head"><h2 class="panel-title">App e progetto</h2></div>
                 <div class="profile-links">
-                  <button type="button" class="profile-link" data-action="installa">${icon("i-install")}<span class="grow"><strong>Installa l'app</strong><small>Aggiungi Riuso alla schermata Home</small></span>${icon("i-chevron-right", "chev")}</button>
+                  <button type="button" class="profile-link" data-action="installa">${icon("i-install")}<span class="grow"><strong>Installa l'app</strong><small>Aggiungi Circola alla schermata Home</small></span>${icon("i-chevron-right", "chev")}</button>
                   <a class="profile-link" href="#/database">${icon("i-database")}<span class="grow"><strong>Database e modello E/R</strong><small>Esplora le 16 tabelle con i dati reali</small></span>${icon("i-chevron-right", "chev")}</a>
-                  <a class="profile-link" href="docs/Documento_Riuso.pdf" target="_blank" rel="noopener">${icon("i-book")}<span class="grow"><strong>Documento del progetto</strong><small>Relazione completa in PDF</small></span>${icon("i-external", "chev")}</a>
-                  <a class="profile-link" href="video/Tutorial_Riuso.mp4" target="_blank" rel="noopener">${icon("i-camera")}<span class="grow"><strong>Video tutorial</strong><small>Guida all'app in pochi minuti</small></span>${icon("i-external", "chev")}</a>
+                  <a class="profile-link" href="docs/Documento_Circola.pdf" target="_blank" rel="noopener">${icon("i-book")}<span class="grow"><strong>Documento del progetto</strong><small>Relazione completa in PDF</small></span>${icon("i-external", "chev")}</a>
+                  <a class="profile-link" href="video/Tutorial_Circola.mp4" target="_blank" rel="noopener">${icon("i-camera")}<span class="grow"><strong>Video tutorial</strong><small>Guida all'app in pochi minuti</small></span>${icon("i-external", "chev")}</a>
                 </div>
               </div>
               <div class="panel">
                 <div class="panel-head"><h2 class="panel-title">Dati e ripristino</h2></div>
-                <p class="hint">Riuso salva tutto nel browser (localStorage) con la chiave <span class="cell-code">riuso_db_v1</span> e la sessione in <span class="cell-code">riuso_sessione_v1</span>: nessun dato viene inviato a un server. Reimpostando i dati iniziali torni al catalogo di partenza e la sessione viene chiusa.</p>
+                <p class="hint">Circola salva tutto nel browser (localStorage) con la chiave <span class="cell-code">circola_db_v1</span> e la sessione in <span class="cell-code">circola_sessione_v1</span>: nessun dato viene inviato a un server. Reimpostando i dati iniziali torni al catalogo di partenza e la sessione viene chiusa.</p>
                 <div class="own-stats"><button type="button" class="btn btn--danger-soft btn--sm" data-action="apri-reset">${icon("i-refresh")} Reimposta dati iniziali</button></div>
               </div>
             </div>
@@ -1770,7 +1773,7 @@
 
   function vistaDatabase(query) {
     const state = DB.getState();
-    const entita = window.RIUSO_SCHEMA.entita;
+    const entita = window.CIRCOLA_SCHEMA.entita;
     const attiva = entita.find((e) => e.id === query.t) || entita[0];
     const rows = state[attiva.id] || [];
     const stats = DB.statisticheTabelle();
@@ -1802,11 +1805,11 @@
           <div class="db-hero">
             <div>
               <span class="eyebrow">${icon("i-database")} Modello dei dati</span>
-              <h1>Il database dietro <em>Riuso</em></h1>
-              <p>Riuso si basa su un database di 16 tabelle che traducono il diagramma E/R: 13 entità, 3 relazioni molti-a-molti, un'entità debole (Foto) e una generalizzazione (MetodoPagamento → Carta, PayPal). Qui sotto trovi i dati reali, così come sono salvati.</p>
+              <h1>Il database dietro <em>Circola</em></h1>
+              <p>Circola si basa su un database di 16 tabelle che traducono il diagramma E/R: 13 entità, 3 relazioni molti-a-molti, un'entità debole (Foto) e una generalizzazione (MetodoPagamento → Carta, PayPal). Qui sotto trovi i dati reali, così come sono salvati.</p>
               <div class="db-hero-actions">
                 <a class="btn btn--cream btn--sm" href="docs/diagramma-er.png" target="_blank" rel="noopener">${icon("i-external")} Diagramma E/R</a>
-                <a class="btn btn--cream btn--sm" href="docs/Documento_Riuso.pdf" target="_blank" rel="noopener">${icon("i-book")} Documento PDF</a>
+                <a class="btn btn--cream btn--sm" href="docs/Documento_Circola.pdf" target="_blank" rel="noopener">${icon("i-book")} Documento PDF</a>
               </div>
             </div>
             <div class="db-stats">
@@ -1834,7 +1837,7 @@
               </table>
             </div>
           </div>
-          <p class="hint hint--spaced">${icon("i-info")} Le tabelle vengono lette in tempo reale da localStorage (chiave <span class="cell-code">riuso_db_v1</span>): se pubblichi un annuncio o accetti un'offerta, i record qui sotto cambiano di conseguenza.</p>
+          <p class="hint hint--spaced">${icon("i-info")} Le tabelle vengono lette in tempo reale da localStorage (chiave <span class="cell-code">circola_db_v1</span>): se pubblichi un annuncio o accetti un'offerta, i record qui sotto cambiano di conseguenza.</p>
         </section>
       </div>
     </div>`;
@@ -2059,10 +2062,10 @@
   }
 
   function apriModaleInstalla() {
-    apriModale(`<div class="modal-head"><div><h2 id="modalTitle">Installare Riuso</h2><p>Riuso è una PWA: si installa dal browser e funziona anche offline.</p></div><button type="button" class="modal-close" data-action="chiudi-modale" aria-label="Chiudi modale">${icon("i-close")}</button></div>
+    apriModale(`<div class="modal-head"><div><h2 id="modalTitle">Installare Circola</h2><p>Circola è una PWA: si installa dal browser e funziona anche offline.</p></div><button type="button" class="modal-close" data-action="chiudi-modale" aria-label="Chiudi modale">${icon("i-close")}</button></div>
       <div class="modal-body">
         <ul class="tips-list">
-          <li><span class="tip-icon">${icon("i-install")}</span><span><strong>Chrome o Edge su computer</strong><br>Fai clic sull'icona di installazione nella barra dell'indirizzo, oppure menu ⋮ → «Installa Riuso».</span></li>
+          <li><span class="tip-icon">${icon("i-install")}</span><span><strong>Chrome o Edge su computer</strong><br>Fai clic sull'icona di installazione nella barra dell'indirizzo, oppure menu ⋮ → «Installa Circola».</span></li>
           <li><span class="tip-icon">${icon("i-plus")}</span><span><strong>Chrome su Android</strong><br>Menu ⋮ → «Installa app» o «Aggiungi alla schermata Home».</span></li>
           <li><span class="tip-icon">${icon("i-share")}</span><span><strong>Safari su iPhone e iPad</strong><br>Tocca Condividi → «Aggiungi a Home».</span></li>
           <li><span class="tip-icon">${icon("i-wifi-off")}</span><span><strong>Dopo la prima visita</strong><br>L'app, il catalogo e gli account registrati restano disponibili anche senza connessione.</span></li>
@@ -2184,9 +2187,9 @@
         <section class="auth-card" aria-labelledby="authTitle">
           <div class="auth-brand">
             <span class="brand-mark"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#i-logo"></use></svg></span>
-            <div class="brand-text"><strong>Riuso</strong><small>mercatino dell'usato</small></div>
+            <div class="brand-text"><strong>Circola</strong><small>mercatino dell'usato</small></div>
           </div>
-          <h2 id="authTitle">${registrazione ? "Crea il tuo account" : "Bentornato su Riuso"}</h2>
+          <h2 id="authTitle">${registrazione ? "Crea il tuo account" : "Bentornato su Circola"}</h2>
           <p class="auth-card-sub">${registrazione ? "Compila i campi: nome, username ed email vengono controllati prima di creare l'account." : "Accedi con la tua email (o username) e la password."}</p>
           <nav class="auth-tabs" aria-label="Accesso o registrazione">
             <a class="auth-tab${registrazione ? "" : " is-active"}" href="#/accedi"${registrazione ? "" : ' aria-current="page"'}>Accedi</a>
@@ -2268,7 +2271,7 @@
     aggiornaHeader();
     const dest = ui.dopoAccesso && ui.dopoAccesso.startsWith("#/") && !["#/accedi", "#/registrati"].includes(ui.dopoAccesso) ? ui.dopoAccesso : "#/esplora";
     ui.dopoAccesso = null;
-    toast(messaggio || `Ciao ${u.nome}, bentornato su Riuso!`, "success");
+    toast(messaggio || `Ciao ${u.nome}, bentornato su Circola!`, "success");
     vaiA(dest);
   }
 
@@ -2306,30 +2309,30 @@
 
   function titoloPerRoute(route, top, sub) {
     switch (top) {
-      case "accedi": return "Accedi — Riuso";
-      case "registrati": return "Crea account — Riuso";
-      case "cerca": return "Cerca — Riuso";
-      case "vendi": return "Vendi un articolo — Riuso";
+      case "accedi": return "Accedi — Circola";
+      case "registrati": return "Crea account — Circola";
+      case "cerca": return "Cerca — Circola";
+      case "vendi": return "Vendi un articolo — Circola";
       case "articolo": {
         const a = DB.articolo(route.parts[1]);
-        return a ? `${a.titolo} — Riuso` : "Articolo non trovato — Riuso";
+        return a ? `${a.titolo} — Circola` : "Articolo non trovato — Circola";
       }
       case "attivita":
-        if (sub === "preferiti") return "Preferiti — Riuso";
-        if (sub === "offerte") return "Offerte — Riuso";
-        if (sub === "ordini") return "Ordini — Riuso";
-        return "Attività — Riuso";
+        if (sub === "preferiti") return "Preferiti — Circola";
+        if (sub === "offerte") return "Offerte — Circola";
+        if (sub === "ordini") return "Ordini — Circola";
+        return "Attività — Circola";
       case "ordine": {
         const o = DB.ordine(route.parts[1]);
-        return o ? `Ordine ${o.numero} — Riuso` : "Ordine — Riuso";
+        return o ? `Ordine ${o.numero} — Circola` : "Ordine — Circola";
       }
-      case "profilo": return "Il tuo profilo — Riuso";
+      case "profilo": return "Il tuo profilo — Circola";
       case "venditore": {
         const u = DB.utente(route.parts[1]);
-        return u ? `${nomeCompleto(u)} — Riuso` : "Venditore — Riuso";
+        return u ? `${nomeCompleto(u)} — Circola` : "Venditore — Circola";
       }
-      case "database": return "Database e modello E/R — Riuso";
-      default: return "Riuso — Mercatino dell'usato";
+      case "database": return "Database e modello E/R — Circola";
+      default: return "Circola — Mercatino dell'usato";
     }
   }
 
@@ -2364,7 +2367,7 @@
       case "database":
         return vistaDatabase(route.query);
       default:
-        return vistaNonTrovato("Pagina non trovata", "L'indirizzo che hai aperto non corrisponde a nessuna pagina di Riuso.", "#/esplora", "Torna a Esplora");
+        return vistaNonTrovato("Pagina non trovata", "L'indirizzo che hai aperto non corrisponde a nessuna pagina di Circola.", "#/esplora", "Torna a Esplora");
     }
   }
 
@@ -2444,7 +2447,7 @@
     const url = `${location.href.split("#")[0]}#/articolo/${encodeURIComponent(id)}`;
     if (navigator.share) {
       try {
-        await navigator.share({ title: `${a.titolo} · Riuso`, text: `Guarda «${a.titolo}» su Riuso: ${eur(a.prezzo)}`, url });
+        await navigator.share({ title: `${a.titolo} · Circola`, text: `Guarda «${a.titolo}» su Circola: ${eur(a.prezzo)}`, url });
         return;
       } catch (err) {
         if (err && err.name === "AbortError") return;
@@ -3049,7 +3052,7 @@
     deferredPrompt = null;
     const btn = document.getElementById("installBtn");
     if (btn) btn.hidden = true;
-    toast("Riuso è stata installata sul dispositivo", "success");
+    toast("Circola è stata installata sul dispositivo", "success");
   });
 
   function init() {
@@ -3065,7 +3068,7 @@
     });
     window.addEventListener("offline", () => {
       aggiornaStatoRete();
-      toast("Sei offline: Riuso continua a funzionare", "info");
+      toast("Sei offline: Circola continua a funzionare", "info");
     });
     if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
       try {
@@ -3073,8 +3076,8 @@
         // ricarica una volta la pagina per mostrare subito il codice aggiornato.
         const hadController = !!navigator.serviceWorker.controller;
         navigator.serviceWorker.addEventListener("controllerchange", () => {
-          if (hadController && !window.__riusoReloading) {
-            window.__riusoReloading = true;
+          if (hadController && !window.__circolaReloading) {
+            window.__circolaReloading = true;
             window.location.reload();
           }
         });

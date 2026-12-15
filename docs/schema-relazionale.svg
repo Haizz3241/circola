@@ -2,7 +2,7 @@
 <rect width="3300" height="1430" fill="#fbf8f1"/>
 <rect width="3300" height="1430" fill="url(#dots)"/>
 <defs><pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#1f5a45" opacity="0.07"/></pattern></defs>
-<text x="56" y="58" font-family="Georgia, 'Times New Roman', serif" font-size="34" font-weight="700" fill="#1c2a24">Riuso · Schema relazionale <tspan font-family="'Segoe UI', 'Trebuchet MS', Arial, sans-serif" font-size="22" font-weight="600" fill="#1f5a45">— 16 tabelle · chiavi primarie ed esterne</tspan></text>
+<text x="56" y="58" font-family="Georgia, 'Times New Roman', serif" font-size="34" font-weight="700" fill="#1c2a24">Circola · Schema relazionale <tspan font-family="'Segoe UI', 'Trebuchet MS', Arial, sans-serif" font-size="22" font-weight="600" fill="#1f5a45">— 16 tabelle · chiavi primarie ed esterne</tspan></text>
 <text x="56" y="96" font-family="'Segoe UI', 'Trebuchet MS', Arial, sans-serif" font-size="19" fill="#3b4a43">Traduzione del diagramma E/R: ogni entità diventa una tabella, le relazioni 1:1 e 1:N si traducono in chiavi esterne, le relazioni N:M e la generalizzazione in tabelle dedicate.</text>
 <rect x="56" y="150" width="588" height="396" rx="16" fill="#fffdf8" stroke="#d8d2c4" stroke-width="2"/>
 <path d="M56 166 Q56 150 72 150 H628 Q644 150 644 166 V208 H56 Z" fill="#eef5f0"/>
@@ -343,5 +343,5 @@
 <text x="2640" y="1042" font-family="'Segoe UI', 'Trebuchet MS', Arial, sans-serif" font-size="18" fill="#3b4a43">preparazione, spedito, consegnato), offerta (in attesa,</text>
 <text x="2640" y="1068" font-family="'Segoe UI', 'Trebuchet MS', Arial, sans-serif" font-size="18" fill="#3b4a43">accettata, rifiutata, ritirata), spedizione (In</text>
 <text x="2640" y="1094" font-family="'Segoe UI', 'Trebuchet MS', Arial, sans-serif" font-size="18" fill="#3b4a43">preparazione, In transito, Consegnato).</text>
-<text x="56" y="1404" font-family="'Segoe UI', 'Trebuchet MS', Arial, sans-serif" font-size="17" fill="#65746c">Riuso — Mercatino dell'usato · Schema relazionale · 16 tabelle · Progetto individuale di informatica, classe 5G</text>
+<text x="56" y="1404" font-family="'Segoe UI', 'Trebuchet MS', Arial, sans-serif" font-size="17" fill="#65746c">Circola — Mercatino dell'usato · Schema relazionale · 16 tabelle · Progetto individuale di informatica, classe 5G</text>
 </svg>

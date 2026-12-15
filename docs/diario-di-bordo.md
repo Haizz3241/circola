@@ -1,4 +1,4 @@
-# Diario di bordo — Riuso, mercatino dell'usato
+# Diario di bordo — Circola, mercatino dell'usato
 
 **Progetto individuale di informatica · Classe 5G · a.s. 2026/2027 · Docente: Prof. Buccino**
 **Studente: Giulio Ottaviani · Tema D — Vendita dell'usato · Chiusura dei materiali: 15/12/2026**
@@ -11,7 +11,7 @@ Questo diario raccoglie le tappe del progetto, i log settimanali (ogni venerdì:
 
 | Voce | Contenuto |
 |---|---|
-| Nome dell'app | **Riuso — Mercatino dell'usato** |
+| Nome dell'app | **Circola — Mercatino dell'usato** |
 | Tema della traccia | D. Vendita dell'usato |
 | Tipo di prodotto | Web app progressiva (PWA) installabile e funzionante offline |
 | Tecnologie | HTML5, CSS3, JavaScript vanilla, `localStorage`, Web App Manifest, Service Worker |
@@ -31,7 +31,7 @@ Il progetto è stato sviluppato seguendo le scadenze indicate dalla traccia, lav
 
 | Tappa | Data prevista | Risultato |
 |---|---|---|
-| Scelta del tema | 18/11 | Tema D «Vendita dell'usato»; nome, logo e identità visiva «Riuso» (palette calda: carta crema, verde bosco, terracotta, ambra; caratteri Fraunces e Inter) |
+| Scelta del tema | 18/11 | Tema D «Vendita dell'usato»; nome, logo e identità visiva «Circola» (palette calda: carta crema, verde bosco, terracotta, ambra; caratteri Fraunces e Inter) |
 | Descrizione ed entità candidate | 20/11 | Analisi dei requisiti, attori (utente acquirente/venditore), funzionalità principali, elenco delle entità candidate |
 | Entità e attributi | 25/11 | 13 entità con attributi e chiavi; scelta dell'entità debole `Foto` e della generalizzazione `MetodoPagamento`; relazioni N:M |
 | Diagramma E/R v1 | 27/11 | Prima versione del diagramma in notazione Chen, prime cardinalità |
@@ -51,7 +51,7 @@ Il progetto è stato sviluppato seguendo le scadenze indicate dalla traccia, lav
 
 **Che cosa ho fatto**
 
-- Scelto il tema D «Vendita dell'usato» e definito il nome **Riuso** con il sottotitolo «Mercatino dell'usato».
+- Scelto il tema D «Vendita dell'usato» e definito il nome **Circola** con il sottotitolo «Mercatino dell'usato».
 - Scritta l'analisi dei requisiti: un unico attore (utente registrato) che può essere sia acquirente sia venditore; elencate le funzionalità: esplorazione con filtri, ricerca, dettaglio con foto, pubblicazione di un annuncio, preferiti, offerte, ordini con pagamenti e spedizioni, recensioni, profilo.
 - Preparata l'identità visiva: logo, palette di colori, caratteri (Fraunces per i titoli, Inter per i testi) e icona dell'app.
 - Elencate le entità candidate e individuate le relazioni principali del mercatino.
@@ -136,11 +136,11 @@ Il progetto è stato sviluppato seguendo le scadenze indicate dalla traccia, lav
 
 - **Revisione dei bug**: portato il limite delle foto di «Vendi» a 5 (coerente con i testi), corretto il numero d'ordine annuale, usata sempre la generalizzazione `MetodoPagamento → Carta / PayPal` per salvare i metodi, reso il toast non cliccabile (non copre più i pulsanti), corretti i layout mobili della hero e della ricerca.
 - **Accesso e registrazione**: aggiunte le viste **Accedi** e **Crea account** (`#/accedi`, `#/registrati`) e il controllo della sessione in `db.js`; senza sessione l'app mostra solo l'accesso. Le password sono salvate come **hash SHA-256 con sale** (`sha256$sale$hash`), mai in chiaro. La registrazione valida nome, cognome, username, città, password (almeno 8 caratteri con lettera e numero, ripetuta) ed **email** (deve contenere la `@` e un dominio con estensione valida come `.com`, `.it`, `.net`), con messaggi specifici campo per campo e controllo live mentre si digita.
-- **Nessun account demo**: la schermata iniziale è solo **Accedi / Crea account**. Gli account si creano esclusivamente con la registrazione e vengono salvati nella collezione `utenti` del database dell'app (`localStorage`, chiave `riuso_db_v1`): il primo account creato è U08. Gli utenti U01–U07 del catalogo iniziale restano come venditori/acquirenti di partenza (titolari di articoli, ordini e recensioni) ma non hanno una password di accesso (`password_hash = "!disabilitato"`) e non possono essere usati per entrare.
+- **Nessun account demo**: la schermata iniziale è solo **Accedi / Crea account**. Gli account si creano esclusivamente con la registrazione e vengono salvati nella collezione `utenti` del database dell'app (`localStorage`, chiave `circola_db_v1`): il primo account creato è U08. Gli utenti U01–U07 del catalogo iniziale restano come venditori/acquirenti di partenza (titolari di articoli, ordini e recensioni) ma non hanno una password di accesso (`password_hash = "!disabilitato"`) e non possono essere usati per entrare.
 - **Nuovi account utilizzabili davvero**: dal Profilo si possono aggiungere indirizzi di spedizione (CAP di 5 cifre, provincia di 2 lettere) e metodi di pagamento (carta con algoritmo di Luhn e scadenza, salvando solo le ultime 4 cifre; PayPal con email validata). Un nuovo utente può così comprare e ricevere offerte accettate. Aggiunti anche logout e ripristino dei dati iniziali con chiusura della sessione.
 - **Nuovo stile ispirato a Vinted**: interfaccia chiara con sfondi bianchi/grigi, accento teal `#007782`, tipografia Inter, header con barra di ricerca, schede prodotto con foto 3:4, categorie con foto reali, pagina di accesso con mosaico di foto. Aggiunte foto reali anche per gli **avatar** dei 7 profili del catalogo iniziale (nuova cartella `assets/img/avatar/`).
-- **Rifiniture finali**: rimosso il footer dalla shell dell'app; Service Worker aggiornato (cache `riuso-v5`, precache con `?v=5` per ignorare la cache HTTP e ricarica automatica quando una nuova versione prende il controllo); schede prodotto e griglia del catalogo rifatte sul modello di Vinted (foto quadrata, cuore con conteggio in basso a destra, titolo, taglia · condizioni, prezzo e totale con spedizione in teal; 6 colonne in home con 12 ultimi arrivi).
-- **Test aggiornati**: 79 test di accesso/registrazione (inclusi assenza di account demo e migrazione v2→v3), 108 end-to-end, 14 mobile, nessun overflow su 16 rotte per 5 larghezze. Rigenerate le schermate (15 desktop + 10 mobile), aggiornati README, documento PDF, copione e video (cache del Service Worker portata a `riuso-v5`).
+- **Rifiniture finali**: rimosso il footer dalla shell dell'app; Service Worker aggiornato (cache `circola-v1`, precache con `?v=1` per ignorare la cache HTTP e ricarica automatica quando una nuova versione prende il controllo); schede prodotto e griglia del catalogo rifatte sul modello di Vinted (foto quadrata, cuore con conteggio in basso a destra, titolo, taglia · condizioni, prezzo e totale con spedizione in teal; 6 colonne in home con 12 ultimi arrivi).
+- **Test aggiornati**: 79 test di accesso/registrazione (inclusi assenza di account demo e migrazione v2→v3), 108 end-to-end, 14 mobile, nessun overflow su 16 rotte per 5 larghezze. Rigenerate le schermate (15 desktop + 10 mobile), aggiornati README, documento PDF, copione e video (cache del Service Worker portata a `circola-v1`).
 
 **Difficoltà** — Rendere un'app senza server simile a un'app con login reale (sessione, hash delle password, validazioni) e mantenere coerenti dati e test dopo il cambio di stile.
 
@@ -172,6 +172,21 @@ Il progetto mi ha permesso di seguire tutto il ciclo di vita di una piccola appl
 
 Durante la revisione finale ho aggiunto l'accesso con registrazione e validazione dell'email, che mancava, e ho ridisegnato l'interfaccia prendendo spunto da Vinted. Come sviluppi futuri immagino un backend reale con le stesse 16 tabelle, l'autenticazione gestita lato server (ad esempio con hash più robusti come bcrypt/Argon2), una chat tra acquirente e venditore e notifiche push per offerte e ordini.
 
+
+## 6. Cambio di nome e nuovo stile (15/12/2026)
+
+Il nome scelto all'inizio era già usato da altre attività (tra cui l'app Riù del Mercatino dell'usato), quindi l'app si chiama ora **Circola**. Il nome viene dal verbo «circolare»: richiama l'economia circolare, cioè oggetti che tornano in circolo. Prima di sceglierlo ho controllato che non fosse già un marchio o un'app dello stesso settore: sono stati scartati Riù, Giravolta, Secondo Giro, Rivive, SecondaVita (già un marketplace) e Passalo (troppo simile a PassaParola e Passalibro).
+
+Modifiche fatte:
+
+- nome aggiornato in tutta l'app (titoli, meta tag, manifest, icone), nel documento PDF, nel video, nel README e nel repository GitHub, che ora si chiama `circola` e pubblica l'app su GitHub Pages;
+- chiavi del browser rinominate in `circola_db_v1` e `circola_sessione_v1`: al primo avvio i dati già salvati vengono copiati nelle nuove chiavi, quindi gli account registrati continuano a funzionare;
+- il pepe dell'hash delle password è cambiato: gli account già registrati accedono lo stesso, e il loro hash viene ricalcolato con il nuovo pepe al primo accesso riuscito;
+- Service Worker con cache `circola-v1` (109 risorse) e schema di precaricamento con `?v=1`;
+- stile rifatto in modo più evidente, ispirato a Vinted: header con ricerca in evidenza, pulsante «Vendi» e voci di navigazione su una seconda riga; banner della home teal con foto; categorie a cerchio con foto; schede prodotto con angoli più morbidi; dettagli del prodotto come elenco; profilo con fascia colorata e avatar sovrapposto; pulsanti a pillola.
+
+Dopo le modifiche ho ripetuto tutti i test: 79 su 79 per accesso e registrazione, 108 su 108 end-to-end, 14 su 14 mobile e nessun overflow orizzontale su 16 pagine e 5 larghezze. Ho rigenerato schermate, diagrammi, documento PDF e video con il nuovo nome.
+
 ---
 
-*Riuso — Mercatino dell'usato · Diario di bordo · Classe 5G · a.s. 2026/2027*
+*Circola — Mercatino dell'usato · Diario di bordo · Classe 5G · a.s. 2026/2027*
