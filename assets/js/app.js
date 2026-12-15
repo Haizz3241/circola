@@ -3064,6 +3064,15 @@
     });
     if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
       try {
+        // Se un nuovo Service Worker prende il controllo (nuova versione pubblicata),
+        // ricarica una volta la pagina per mostrare subito il codice aggiornato.
+        const hadController = !!navigator.serviceWorker.controller;
+        navigator.serviceWorker.addEventListener("controllerchange", () => {
+          if (hadController && !window.__riusoReloading) {
+            window.__riusoReloading = true;
+            window.location.reload();
+          }
+        });
         navigator.serviceWorker.register("sw.js").catch(() => {});
       } catch (err) {
         /* ignora */
