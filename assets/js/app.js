@@ -166,38 +166,43 @@
       : `<span class="badge badge--gray">${icon("i-package")} Venduto</span>`;
   }
 
-  /* Card prodotto usata in Esplora, Cerca, Preferiti, Venditore */
+  /* Condizione abbreviata per le schede del catalogo (es. «Ottime condizioni» → «Ottime») */
+  function condizioneBreve(cond) {
+    return String(cond || "").replace(/\s+condizioni$/i, "");
+  }
+
+  /* Card prodotto in stile catalogo Vinted: foto quadrata, cuore con conteggio,
+     titolo, taglia · condizioni, prezzo e totale con spedizione */
   function productCard(a) {
     const uid = DB.getCurrentUserId();
     const disp = DB.disponibile(a);
     const cat = DB.categoria(a.id_categoria);
     const tag = DB.taglia(a.id_taglia);
-    const vend = DB.utente(a.id_venditore);
     const fav = DB.isPreferito(uid, a.id_articolo);
+    const nPref = DB.conteggioPreferiti(a.id_articolo);
     const propriaTaglia = disp && tag && a.id_venditore !== uid && DB.isTagliaPreferita(uid, tag.id_taglia);
     const flag = !disp
-      ? `<span class="card-flag">Venduto</span>`
+      ? `<span class="card-flag card-flag--dark">Venduto</span>`
       : propriaTaglia
-        ? `<span class="card-flag card-flag--amber">La tua taglia</span>`
+        ? `<span class="card-flag card-flag--amber">${icon("i-sparkles")} La tua taglia</span>`
         : "";
+    const tagliaBreve = tag ? (tag.sistema === "unica" ? "Unica" : tag.etichetta) : (cat ? cat.nome : "");
+    const meta = [tagliaBreve, condizioneBreve(a.stato_conservazione)].filter(Boolean).join(" · ");
+    const sped = DB.costoSpedizione(a.prezzo);
+    const totale = DB.round2(Number(a.prezzo) + sped);
     return `<article class="product-card${disp ? "" : " product-card--sold"}" data-articolo="${esc(a.id_articolo)}">
       <figure class="product-media">
         <a class="product-media-link" href="#/articolo/${esc(a.id_articolo)}" aria-label="Apri ${esc(a.titolo)}">
           <img src="${esc(DB.thumbDi(a.id_articolo))}" alt="${esc(a.titolo)}" loading="lazy" width="480" height="600">
         </a>
         ${flag}
-        <button type="button" class="fav-btn${fav ? " is-active" : ""}" data-action="toggle-preferito" data-id="${esc(a.id_articolo)}" aria-pressed="${fav}" aria-label="${fav ? "Rimuovi dai preferiti" : "Aggiungi ai preferiti"}: ${esc(a.titolo)}">${icon("i-heart")}</button>
+        <button type="button" class="fav-btn${fav ? " is-active" : ""}" data-action="toggle-preferito" data-id="${esc(a.id_articolo)}" aria-pressed="${fav}" aria-label="${fav ? "Rimuovi dai preferiti" : "Aggiungi ai preferiti"}: ${esc(a.titolo)}">${icon("i-heart")}${nPref ? `<span class="fav-count">${nPref}</span>` : ""}</button>
       </figure>
       <div class="product-body">
-        <span class="product-price">${eur(a.prezzo)}</span>
         <a class="product-title" href="#/articolo/${esc(a.id_articolo)}">${esc(a.titolo)}</a>
-        <div class="product-meta">
-          <span class="product-size">${tag ? `Taglia ${esc(tag.etichetta)}` : esc(cat ? cat.nome : "")}</span>
-          <span class="product-cond">${esc(a.stato_conservazione)}</span>
-        </div>
-        <div class="product-foot">
-          <span class="mini-seller">${avatarHtml(vend, "avatar--xxs")}<span>${esc(vend ? vend.nome : "")}</span></span>
-        </div>
+        <div class="product-meta">${esc(meta)}</div>
+        <span class="product-price">${eur(a.prezzo)}</span>
+        <span class="product-ship" title="Totale articolo + spedizione standard (${eur(sped)})">${eur(totale)} con spedizione ${icon("i-info")}</span>
       </div>
     </article>`;
   }
@@ -383,7 +388,7 @@
     const disponibili = DB.articoliDisponibili();
     const totale = state.articoli.length;
     const utenti = state.utenti;
-    const ultimi = DB.cerca({ ordina: "recenti" }).slice(0, 8);
+    const ultimi = DB.cerca({ ordina: "recenti" }).slice(0, 12);
     const tagliePref = DB.tagliePreferiteDi(uid);
     const idsTaglie = new Set(tagliePref.map((t) => t.id_taglia));
     const perTaglia = tagliePref.length
@@ -770,7 +775,7 @@
       ? `<button type="button" class="icon-btn gallery-arrow gallery-arrow--prev" data-action="gallery-prev" aria-label="Foto precedente">${icon("i-arrow-left")}</button><button type="button" class="icon-btn gallery-arrow gallery-arrow--next" data-action="gallery-next" aria-label="Foto successiva">${icon("i-arrow-right")}</button>`
       : "";
     const flagFoto = !disp
-      ? `<span class="card-flag">Venduto</span>`
+      ? `<span class="card-flag card-flag--dark">Venduto</span>`
       : isOwn
         ? `<span class="card-flag card-flag--green">Il tuo annuncio</span>`
         : "";
