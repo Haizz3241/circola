@@ -46,6 +46,128 @@
       .replace(/[\u0300-\u036f]/g, "");
   }
 
+  /* ---------- hash password (SHA-256 con sale) ---------- */
+  const SHA_K = new Uint32Array([
+    0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+    0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+    0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+    0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+    0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+    0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+    0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+    0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2
+  ]);
+
+  function sha256Hex(testo) {
+    const bytes = new TextEncoder().encode(String(testo));
+    const len = bytes.length;
+    const totale = (((len + 9) + 63) >> 6) << 6;
+    const msg = new Uint8Array(totale);
+    msg.set(bytes);
+    msg[len] = 0x80;
+    const dv = new DataView(msg.buffer);
+    const bitLen = len * 8;
+    dv.setUint32(totale - 8, Math.floor(bitLen / 0x100000000), false);
+    dv.setUint32(totale - 4, bitLen >>> 0, false);
+    const H = new Uint32Array([0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19]);
+    const w = new Uint32Array(64);
+    const rotr = (x, n) => (x >>> n) | (x << (32 - n));
+    for (let off = 0; off < totale; off += 64) {
+      for (let i = 0; i < 16; i += 1) w[i] = dv.getUint32(off + i * 4, false);
+      for (let i = 16; i < 64; i += 1) {
+        const s0 = rotr(w[i - 15], 7) ^ rotr(w[i - 15], 18) ^ (w[i - 15] >>> 3);
+        const s1 = rotr(w[i - 2], 17) ^ rotr(w[i - 2], 19) ^ (w[i - 2] >>> 10);
+        w[i] = (w[i - 16] + s0 + w[i - 7] + s1) >>> 0;
+      }
+      let a = H[0], b = H[1], c = H[2], d = H[3], e = H[4], f = H[5], g = H[6], h = H[7];
+      for (let i = 0; i < 64; i += 1) {
+        const S1 = rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25);
+        const ch = (e & f) ^ (~e & g);
+        const t1 = (h + S1 + ch + SHA_K[i] + w[i]) >>> 0;
+        const S0 = rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22);
+        const maj = (a & b) ^ (a & c) ^ (b & c);
+        const t2 = (S0 + maj) >>> 0;
+        h = g; g = f; f = e; e = (d + t1) >>> 0;
+        d = c; c = b; b = a; a = (t1 + t2) >>> 0;
+      }
+      H[0] = (H[0] + a) >>> 0; H[1] = (H[1] + b) >>> 0; H[2] = (H[2] + c) >>> 0; H[3] = (H[3] + d) >>> 0;
+      H[4] = (H[4] + e) >>> 0; H[5] = (H[5] + f) >>> 0; H[6] = (H[6] + g) >>> 0; H[7] = (H[7] + h) >>> 0;
+    }
+    return Array.from(H, (x) => x.toString(16).padStart(8, "0")).join("");
+  }
+
+  const PASSWORD_PEPPER = "riuso::";
+
+  function calcolaHashPassword(password, salt) {
+    return `sha256$${salt}$${sha256Hex(`${salt}:${password}:${PASSWORD_PEPPER}`)}`;
+  }
+
+  function verificaPassword(password, salvato) {
+    const parti = String(salvato || "").split("$");
+    if (parti.length !== 3 || parti[0] !== "sha256") return false;
+    const atteso = calcolaHashPassword(String(password || ""), parti[1]);
+    if (atteso.length !== salvato.length) return false;
+    let diff = 0;
+    for (let i = 0; i < atteso.length; i += 1) diff |= atteso.charCodeAt(i) ^ salvato.charCodeAt(i);
+    return diff === 0;
+  }
+
+  function generaSalt() {
+    const a = new Uint8Array(8);
+    if (window.crypto && window.crypto.getRandomValues) window.crypto.getRandomValues(a);
+    else for (let i = 0; i < a.length; i += 1) a[i] = Math.floor(Math.random() * 256);
+    return Array.from(a, (b) => b.toString(16).padStart(2, "0")).join("");
+  }
+
+  /* ---------- validazione dei campi ---------- */
+  function normalizzaEmail(val) {
+    return String(val || "").trim().toLowerCase();
+  }
+
+  function erroreEmail(val) {
+    const e = String(val || "").trim();
+    if (!e) return "Inserisci l'email.";
+    if (/\s/.test(e)) return "L'email non può contenere spazi.";
+    if (e.length > 254) return "L'email è troppo lunga.";
+    if (!e.includes("@")) return "L'email deve contenere la @ (es. nome@esempio.com).";
+    const parti = e.split("@");
+    if (parti.length !== 2 || !parti[0] || !parti[1]) return "L'email non è valida: scrivi nome@esempio.com.";
+    const locale = parti[0];
+    const dominio = parti[1];
+    if (locale.length > 64) return "La parte prima della @ è troppo lunga.";
+    if (locale.startsWith(".") || locale.endsWith(".") || locale.includes("..")) return "L'email non è valida: controlla i punti prima della @.";
+    if (!/^[A-Za-z0-9!#$%&'*+/=?^_`{|}~.-]+$/.test(locale)) return "L'email contiene caratteri non validi prima della @.";
+    if (dominio.startsWith(".") || dominio.endsWith(".") || dominio.includes("..")) return "L'email non è valida: controlla il dominio dopo la @.";
+    if (!dominio.includes(".")) return "Dopo la @ manca il dominio con estensione (es. .com, .it).";
+    const etichette = dominio.split(".");
+    if (etichette.some((x) => !/^[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?$/.test(x))) return "Il dominio dell'email non è valido (es. esempio.com).";
+    const tld = etichette[etichette.length - 1];
+    if (!/^[A-Za-z]{2,24}$/.test(tld)) return "L'estensione del dominio non è valida: usa ad esempio .com o .it.";
+    return "";
+  }
+
+  function emailValida(val) {
+    return erroreEmail(val) === "";
+  }
+
+  function erroreUsername(val) {
+    const u = String(val || "").trim().toLowerCase();
+    if (!u) return "Scegli uno username.";
+    if (u.length < 3 || u.length > 20) return "Lo username deve avere tra 3 e 20 caratteri.";
+    if (!/^[a-z0-9][a-z0-9._]*$/.test(u) || u.endsWith(".") || u.includes("..")) return "Lo username può contenere solo lettere minuscole, numeri, punto e underscore (es. mario.rossi).";
+    return "";
+  }
+
+  function errorePassword(pw, pw2) {
+    const p = String(pw || "");
+    if (!p) return "Scegli una password.";
+    if (p.length < 8) return "La password deve avere almeno 8 caratteri.";
+    if (p.length > 72) return "La password è troppo lunga (massimo 72 caratteri).";
+    if (!/[A-Za-z]/.test(p) || !/[0-9]/.test(p)) return "La password deve contenere almeno una lettera e un numero.";
+    if (pw2 !== undefined && p !== String(pw2 || "")) return "Le due password non coincidono.";
+    return "";
+  }
+
   /* ---------- persistenza ---------- */
   function save() {
     try {
@@ -55,14 +177,18 @@
     }
   }
 
+  function clearSession() {
+    try {
+      localStorage.removeItem(SESSION_KEY);
+    } catch (err) {
+      /* ignora */
+    }
+  }
+
   function reset() {
     state = clone(window.RIUSO_SEED);
     save();
-    try {
-      localStorage.setItem(SESSION_KEY, JSON.stringify({ id_utente: "U01" }));
-    } catch (err) {
-      /* la sessione predefinita resta U01 anche senza localStorage */
-    }
+    clearSession();
     return state;
   }
 
@@ -71,8 +197,18 @@
       const raw = localStorage.getItem(DB_KEY);
       if (raw) {
         const parsed = JSON.parse(raw);
-        if (parsed && parsed.versione === 1 && Array.isArray(parsed.articoli) && Array.isArray(parsed.utenti)) {
+        if (parsed && (parsed.versione === 2 || parsed.versione === 1) && Array.isArray(parsed.articoli) && Array.isArray(parsed.utenti)) {
           state = parsed;
+          if (parsed.versione === 1) {
+            // migrazione dalla versione precedente: hash reali per gli account demo e logout forzato
+            window.RIUSO_SEED.utenti.forEach((su) => {
+              const u = state.utenti.find((x) => x.id_utente === su.id_utente);
+              if (u && (!u.password_hash || String(u.password_hash).startsWith("demo$"))) u.password_hash = su.password_hash;
+            });
+            state.versione = 2;
+            clearSession();
+            save();
+          }
           return;
         }
       }
@@ -91,26 +227,107 @@
     return state;
   }
 
-  /* ---------- sessione (account demo) ---------- */
+  /* ---------- sessione (login con email/username e password) ---------- */
   function getCurrentUserId() {
     ensureLoaded();
     try {
       const raw = localStorage.getItem(SESSION_KEY);
       if (raw) {
         const s = JSON.parse(raw);
-        if (s && state.utenti.some((u) => u.id_utente === s.id_utente)) return s.id_utente;
+        if (s && s.id_utente && state.utenti.some((u) => u.id_utente === s.id_utente)) return s.id_utente;
       }
     } catch (err) {
       /* ignora */
     }
-    return "U01";
+    return null;
+  }
+
+  function isAuthenticated() {
+    return !!getCurrentUserId();
   }
 
   function setCurrentUserId(id) {
     ensureLoaded();
     if (!state.utenti.some((u) => u.id_utente === id)) throw new Error("Utente non trovato.");
-    localStorage.setItem(SESSION_KEY, JSON.stringify({ id_utente: id }));
+    try {
+      localStorage.setItem(SESSION_KEY, JSON.stringify({ id_utente: id, dal: nowISO() }));
+    } catch (err) {
+      throw new Error("Impossibile salvare la sessione su questo dispositivo.");
+    }
     return id;
+  }
+
+  function logout() {
+    clearSession();
+  }
+
+  function utenteCorrente() {
+    const id = getCurrentUserId();
+    if (!id) throw new Error("Devi accedere per continuare.");
+    const u = utente(id);
+    if (!u) throw new Error("Account non trovato.");
+    return u;
+  }
+
+  function utenteCorrenteId() {
+    return utenteCorrente().id_utente;
+  }
+
+  function login(identificativo, password) {
+    ensureLoaded();
+    const id = String(identificativo || "").trim();
+    const pw = String(password || "");
+    if (!id) throw new Error("Inserisci l'email o lo username.");
+    if (!pw) throw new Error("Inserisci la password.");
+    const isEmail = id.includes("@");
+    if (isEmail) {
+      const err = erroreEmail(id);
+      if (err) throw new Error(err);
+    }
+    const chiave = id.toLowerCase();
+    const u = state.utenti.find((x) => (isEmail ? normalizzaEmail(x.email) === normalizzaEmail(chiave) : String(x.username).toLowerCase() === chiave));
+    if (!u || !verificaPassword(pw, u.password_hash)) throw new Error("Email/username o password non corretti.");
+    setCurrentUserId(u.id_utente);
+    return u;
+  }
+
+  function registra(dati) {
+    ensureLoaded();
+    const d = dati || {};
+    const nome = String(d.nome || "").trim();
+    const cognome = String(d.cognome || "").trim();
+    const username = String(d.username || "").trim().toLowerCase();
+    const email = normalizzaEmail(d.email);
+    const citta = String(d.citta || "").trim();
+    const password = String(d.password || "");
+    const password2 = String(d.password2 !== undefined ? d.password2 : password);
+    if (nome.length < 2) throw new Error("Inserisci il tuo nome (almeno 2 caratteri).");
+    if (cognome.length < 2) throw new Error("Inserisci il tuo cognome (almeno 2 caratteri).");
+    const errUser = erroreUsername(username);
+    if (errUser) throw new Error(errUser);
+    const errMail = erroreEmail(email);
+    if (errMail) throw new Error(errMail);
+    if (citta.length < 2) throw new Error("Indica la tua città.");
+    const errPw = errorePassword(password, password2);
+    if (errPw) throw new Error(errPw);
+    if (state.utenti.some((u) => normalizzaEmail(u.email) === email)) throw new Error("Esiste già un account con questa email: prova ad accedere.");
+    if (state.utenti.some((u) => String(u.username).toLowerCase() === username)) throw new Error("Questo username è già in uso: scegline un altro.");
+    const id = nextId("U", state.utenti, "id_utente");
+    const nuovo = {
+      id_utente: id,
+      username,
+      email,
+      password_hash: calcolaHashPassword(password, generaSalt()),
+      nome,
+      cognome,
+      citta,
+      data_iscrizione: todayISO(),
+      bio: String(d.bio || "").trim() || `Ciao! Sono ${nome} e sono su Riuso per dare una seconda vita alle cose.`
+    };
+    state.utenti.push(nuovo);
+    save();
+    setCurrentUserId(id);
+    return nuovo;
   }
 
   /* ---------- generatori di chiavi ---------- */
@@ -125,12 +342,13 @@
   }
 
   function nextNumeroOrdine() {
+    const anno = new Date().getFullYear();
     let max = 1040;
     state.ordini.forEach((o) => {
       const m = String(o.numero).match(/-(\d+)$/);
       if (m) max = Math.max(max, parseInt(m[1], 10));
     });
-    return "ORD-2026-" + (max + 1);
+    return `ORD-${anno}-${max + 1}`;
   }
 
   function nextTracking(corriere) {
@@ -244,6 +462,14 @@
 
   function indirizziDi(idUtente) {
     return state.indirizzi.filter((i) => i.id_utente === idUtente);
+  }
+
+  function indirizzoPredefinito(idUtente) {
+    return indirizziDi(idUtente)[0] || null;
+  }
+
+  function metodoPredefinito(idUtente) {
+    return metodiDi(idUtente)[0] || null;
   }
 
   function totaleOrdine(idOrdine) {
@@ -419,7 +645,7 @@
 
   function togglePreferito(idArticolo) {
     ensureLoaded();
-    const idUtente = getCurrentUserId();
+    const idUtente = utenteCorrenteId();
     const idx = state.preferiti.findIndex((p) => p.id_utente === idUtente && p.id_articolo === idArticolo);
     let aggiunto;
     if (idx >= 0) {
@@ -435,7 +661,7 @@
 
   function toggleTagliaPreferita(idTaglia) {
     ensureLoaded();
-    const idUtente = getCurrentUserId();
+    const idUtente = utenteCorrenteId();
     const idx = state.taglie_preferite.findIndex((t) => t.id_utente === idUtente && t.id_taglia === idTaglia);
     let aggiunta;
     if (idx >= 0) {
@@ -451,7 +677,7 @@
 
   function creaOfferta(idArticolo, importo) {
     ensureLoaded();
-    const idUtente = getCurrentUserId();
+    const idUtente = utenteCorrenteId();
     const art = articolo(idArticolo);
     const valore = round2(importo);
     if (!art) throw new Error("Articolo non trovato.");
@@ -478,7 +704,7 @@
     const off = state.offerte.find((o) => o.id_offerta === idOfferta);
     if (!off || off.stato !== "in attesa") throw new Error("Offerta non più valida.");
     const art = articolo(off.id_articolo);
-    if (!art || art.id_venditore !== getCurrentUserId()) throw new Error("Solo il venditore può rifiutare questa offerta.");
+    if (!art || art.id_venditore !== utenteCorrenteId()) throw new Error("Solo il venditore può rifiutare questa offerta.");
     off.stato = "rifiutata";
     save();
     return off;
@@ -488,7 +714,7 @@
     ensureLoaded();
     const off = state.offerte.find((o) => o.id_offerta === idOfferta);
     if (!off || off.stato !== "in attesa") throw new Error("Offerta non più valida.");
-    if (off.id_utente !== getCurrentUserId()) throw new Error("Puoi ritirare solo le tue offerte.");
+    if (off.id_utente !== utenteCorrenteId()) throw new Error("Puoi ritirare solo le tue offerte.");
     off.stato = "ritirata";
     save();
     return off;
@@ -550,7 +776,7 @@
 
   function creaOrdine({ idArticolo, idIndirizzo, idMetodo }) {
     ensureLoaded();
-    const idAcquirente = getCurrentUserId();
+    const idAcquirente = utenteCorrenteId();
     const art = articolo(idArticolo);
     if (!art) throw new Error("Articolo non trovato.");
     if (art.id_venditore === idAcquirente) throw new Error("Non puoi acquistare un tuo annuncio.");
@@ -570,12 +796,12 @@
     const off = state.offerte.find((o) => o.id_offerta === idOfferta);
     if (!off || off.stato !== "in attesa") throw new Error("Offerta non più valida.");
     const art = articolo(off.id_articolo);
-    if (!art || art.id_venditore !== getCurrentUserId()) throw new Error("Solo il venditore può accettare questa offerta.");
+    if (!art || art.id_venditore !== utenteCorrenteId()) throw new Error("Solo il venditore può accettare questa offerta.");
     if (!disponibile(art)) throw new Error("L'articolo non è più disponibile.");
     const acquirente = utente(off.id_utente);
     if (!acquirente) throw new Error("Acquirente non trovato.");
-    const ind = indirizziDi(acquirente.id_utente)[0];
-    const met = metodiDi(acquirente.id_utente)[0];
+    const ind = indirizzoPredefinito(acquirente.id_utente);
+    const met = metodoPredefinito(acquirente.id_utente);
     if (!ind || !met) throw new Error("L'acquirente non ha un indirizzo o un metodo di pagamento salvato.");
     const ord = creaOrdineInterno({
       articolo: art,
@@ -592,7 +818,7 @@
   function spedisciOrdine(idOrdine) {
     ensureLoaded();
     const ord = ordine(idOrdine);
-    const idUtente = getCurrentUserId();
+    const idUtente = utenteCorrenteId();
     if (!ord) throw new Error("Ordine non trovato.");
     if (ord.id_venditore !== idUtente) throw new Error("Solo il venditore può spedire l'ordine.");
     if (ord.stato !== "in preparazione") throw new Error("L'ordine è già stato spedito.");
@@ -610,7 +836,7 @@
   function consegnaOrdine(idOrdine) {
     ensureLoaded();
     const ord = ordine(idOrdine);
-    const idUtente = getCurrentUserId();
+    const idUtente = utenteCorrenteId();
     if (!ord) throw new Error("Ordine non trovato.");
     if (ord.id_acquirente !== idUtente) throw new Error("Solo l'acquirente può confermare la consegna.");
     if (ord.stato !== "spedito") throw new Error("L'ordine non risulta spedito.");
@@ -627,7 +853,7 @@
   function creaRecensione(idOrdine, voto, testo) {
     ensureLoaded();
     const ord = ordine(idOrdine);
-    const idUtente = getCurrentUserId();
+    const idUtente = utenteCorrenteId();
     const v = Number(voto);
     if (!ord) throw new Error("Ordine non trovato.");
     if (ord.id_acquirente !== idUtente) throw new Error("Solo chi ha acquistato può recensire l'ordine.");
@@ -651,7 +877,7 @@
 
   function pubblicaArticolo(dati) {
     ensureLoaded();
-    const idUtente = getCurrentUserId();
+    const idUtente = utenteCorrenteId();
     const titolo = String(dati.titolo || "").trim();
     const descrizione = String(dati.descrizione || "").trim();
     const prezzo = round2(dati.prezzo);
@@ -669,7 +895,7 @@
     if (!taglia(idTaglia)) throw new Error("Scegli una taglia.");
     if (!condizione) throw new Error("Scegli lo stato di conservazione.");
     if (!fotoUrls.length) throw new Error("Aggiungi almeno una foto.");
-    if (fotoUrls.length > 4) throw new Error("Puoi caricare al massimo 4 foto.");
+    if (fotoUrls.length > 5) throw new Error("Puoi caricare al massimo 5 foto.");
 
     const idArticolo = nextId("A", state.articoli, "id_articolo");
     const nuovo = {
@@ -700,6 +926,91 @@
     return nuovo;
   }
 
+  /* ---------- indirizzi e metodi di pagamento ---------- */
+  function creaIndirizzo(dati) {
+    ensureLoaded();
+    const idUtente = utenteCorrenteId();
+    const d = dati || {};
+    const intestatario = String(d.intestatario || "").trim();
+    const via = String(d.via || "").trim();
+    const civico = String(d.civico || "").trim();
+    const cap = String(d.cap || "").trim();
+    const citta = String(d.citta || "").trim();
+    const provincia = String(d.provincia || "").trim().toUpperCase();
+    const paese = String(d.paese || "").trim() || "Italia";
+    if (intestatario.length < 3) throw new Error("Inserisci l'intestatario dell'indirizzo.");
+    if (via.length < 3) throw new Error("Inserisci la via (almeno 3 caratteri).");
+    if (!/^[0-9A-Za-z/]{1,6}$/.test(civico)) throw new Error("Inserisci un numero civico valido.");
+    if (!/^\d{5}$/.test(cap)) throw new Error("Il CAP deve avere esattamente 5 cifre.");
+    if (citta.length < 2) throw new Error("Inserisci la città.");
+    if (!/^[A-Z]{2}$/.test(provincia)) throw new Error("La provincia deve avere 2 lettere (es. RN).");
+    const ind = {
+      id_indirizzo: nextId("I", state.indirizzi, "id_indirizzo"),
+      id_utente: idUtente,
+      intestatario,
+      via,
+      civico,
+      cap,
+      citta,
+      provincia,
+      paese
+    };
+    state.indirizzi.push(ind);
+    save();
+    return ind;
+  }
+
+  function luhn(numero) {
+    let somma = 0;
+    let alt = false;
+    for (let i = numero.length - 1; i >= 0; i -= 1) {
+      let n = Number(numero[i]);
+      if (alt) {
+        n *= 2;
+        if (n > 9) n -= 9;
+      }
+      somma += n;
+      alt = !alt;
+    }
+    return somma % 10 === 0;
+  }
+
+  function creaMetodo(dati) {
+    ensureLoaded();
+    const idUtente = utenteCorrenteId();
+    const d = dati || {};
+    const tipo = String(d.tipo || "").trim().toLowerCase();
+    const intestatario = String(d.intestatario || "").trim();
+    if (intestatario.length < 3) throw new Error("Inserisci l'intestatario del metodo di pagamento.");
+    if (tipo !== "carta" && tipo !== "paypal") throw new Error("Scegli il tipo di metodo di pagamento.");
+    let sottoclasse;
+    if (tipo === "carta") {
+      const numero = String(d.numero || "").replace(/[\s-]/g, "");
+      if (!/^\d{13,19}$/.test(numero)) throw new Error("Inserisci un numero di carta valido (13–19 cifre).");
+      if (!luhn(numero)) throw new Error("Il numero di carta non è valido: controlla le cifre.");
+      const circuito = String(d.circuito || "").trim() || "Carta";
+      const mese = Number(d.scadenza_mese);
+      const anno = Number(d.scadenza_anno);
+      const oggi = new Date();
+      if (!Number.isInteger(mese) || mese < 1 || mese > 12) throw new Error("Scegli il mese di scadenza della carta.");
+      if (!Number.isInteger(anno) || anno < oggi.getFullYear() || anno > oggi.getFullYear() + 15) throw new Error("Scegli un anno di scadenza valido.");
+      if (anno === oggi.getFullYear() && mese < oggi.getMonth() + 1) throw new Error("La carta risulta scaduta: controlla la data.");
+      sottoclasse = { circuito, ultime4: numero.slice(-4), scadenza_mese: mese, scadenza_anno: anno };
+    } else {
+      const email = normalizzaEmail(d.email_paypal);
+      const errMail = erroreEmail(email);
+      if (errMail) throw new Error(`Email PayPal: ${errMail.charAt(0).toLowerCase()}${errMail.slice(1)}`);
+      sottoclasse = { email_paypal: email };
+    }
+    const idMetodo = nextId("M", state.metodi_pagamento, "id_metodo");
+    const predefinito = metodiDi(idUtente).length === 0;
+    state.metodi_pagamento.push({ id_metodo: idMetodo, id_utente: idUtente, intestatario, predefinito });
+    if (tipo === "carta") state.carte.push({ id_metodo: idMetodo, ...sottoclasse });
+    else state.paypal.push({ id_metodo: idMetodo, ...sottoclasse });
+    save();
+    return metodo(idMetodo);
+  }
+
   /* ======================================================================
      EXPORT
      ====================================================================== */
@@ -709,9 +1020,19 @@
     load,
     reset,
     getState,
-    // sessione
+    // sessione e autenticazione
     getCurrentUserId,
     setCurrentUserId,
+    isAuthenticated,
+    login,
+    logout,
+    registra,
+    utenteCorrente,
+    erroreEmail,
+    emailValida,
+    erroreUsername,
+    errorePassword,
+    normalizzaEmail,
     // letture
     utente,
     categoria,
@@ -733,6 +1054,8 @@
     metodo,
     metodiDi,
     indirizziDi,
+    indirizzoPredefinito,
+    metodoPredefinito,
     totaleOrdine,
     ordiniDi,
     recensioniDiVenditore,
@@ -760,6 +1083,8 @@
     consegnaOrdine,
     creaRecensione,
     pubblicaArticolo,
+    creaIndirizzo,
+    creaMetodo,
     // utilità
     todayISO,
     nowISO,

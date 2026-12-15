@@ -18,7 +18,7 @@ Questo diario raccoglie le tappe del progetto, i log settimanali (ogni venerdì:
 | Database | 13 entità, 18 relazioni, 3 relazioni N:M, 1 entità debole (`Foto`), 1 generalizzazione (`MetodoPagamento` → `Carta`, `PayPal`); schema relazionale di 16 tabelle |
 | Viste dell'app | 11 (Esplora, Cerca, Dettaglio articolo, Vendi, Preferiti, Offerte, Ordini, Dettaglio ordine, Profilo, Profilo venditore, Database) |
 | Dati dimostrativi | 7 utenti, 27 articoli, 59 foto, 8 offerte, 8 ordini, 6 recensioni e le altre collezioni dello schema |
-| Materiali finali | App PWA, diagramma E/R completo e compatto (SVG/PNG), schema relazionale, documento PDF (21 pagine), video tutorial (circa 4 minuti), README, questo diario |
+| Materiali finali | App PWA, diagramma E/R completo e compatto (SVG/PNG), schema relazionale, documento PDF (24 pagine nella versione finale), video tutorial (circa 4 minuti), README, questo diario |
 | Pubblicazione | Repository GitHub pubblico + GitHub Pages |
 
 ---
@@ -105,9 +105,9 @@ Il progetto è stato sviluppato seguendo le scadenze indicate dalla traccia, lav
   - **Profilo** con indirizzi, metodi di pagamento, taglie preferite, recensioni ricevute, cambio tra i 7 account dimostrativi e ripristino dei dati;
   - **Profilo venditore** e pagina **Database** per esplorare le 16 tabelle dello schema con colonne, chiavi e record.
 - Scritta la logica dei dati in `db.js` (API `window.DB`) con persistenza in `localStorage` e dati dimostrativi in `data.js` (7 utenti, 27 articoli con 59 foto, 8 offerte, 8 ordini, 8 spedizioni, 8 pagamenti, 6 recensioni, più categorie, taglie, indirizzi, metodi di pagamento, preferiti).
-- Aggiunti manifest, icone PWA (192, 512, maskable, apple-touch, favicon), Service Worker con precache di 102 risorse e funzionamento offline.
-- Eseguiti i test automatici in Chrome headless: 99 test end-to-end superati, 14 test mobile superati, nessun overflow orizzontale da 360 px a 1366 px su 14 rotte.
-- Catturate le schermate finali (13 desktop e 8 mobile) e preparati diagrammi SVG/PNG, ritagli di dettaglio e schema relazionale.
+- Aggiunti manifest, icone PWA (192, 512, maskable, apple-touch, favicon), Service Worker con precache di 102 risorse (poi 109 con gli avatar) e funzionamento offline.
+- Eseguiti i test automatici in Chrome headless: 99 test end-to-end superati, 14 test mobile superati, nessun overflow orizzontale da 360 px a 1366 px su 14 rotte (poi 68 test di accesso e 106 end-to-end dopo la revisione).
+- Catturate le schermate finali (13 desktop e 8 mobile; poi 15 desktop e 10 mobile con accesso e registrazione) e preparati diagrammi SVG/PNG, ritagli di dettaglio e schema relazionale.
 
 **Difficoltà** — Il servizio offline e i percorsi relativi per GitHub Pages; la gestione delle foto caricate senza un server; la quantità di stati diversi di offerte e ordini.
 
@@ -119,14 +119,30 @@ Il progetto è stato sviluppato seguendo le scadenze indicate dalla traccia, lav
 
 **Che cosa ho fatto**
 
-- Ultimato il documento PDF (**21 pagine**): copertina, scheda del progetto, indice, analisi dei requisiti, diagramma E/R completo e compatto, tre ingrandimenti, glossario di entità e attributi, tabella delle 18 relazioni con cardinalità e traduzione logica, schema relazionale, architettura PWA e struttura del repository, schermate desktop e mobile, test, conclusioni, diario di bordo e crediti.
+- Ultimato il documento PDF (nella versione finale **24 pagine**): copertina, scheda del progetto, indice, analisi dei requisiti, diagramma E/R completo e compatto, tre ingrandimenti, glossario di entità e attributi, tabella delle 18 relazioni con cardinalità e traduzione logica, schema relazionale, architettura PWA e struttura del repository, schermate desktop e mobile, test, conclusioni, diario di bordo e crediti.
 - Registrato il **video tutorial** (circa 4 minuti, 1920×1080): cosa fa l'app, come si usa, com'è fatto il diagramma E/R. La voce narrante è sintetica (sintesi vocale in italiano) e il copione è in `video/script.md`.
 - Completato il `README.md` con descrizione, funzionalità, schema del database, istruzioni per l'uso e per l'esecuzione locale.
 - Verificata la coerenza dei dati, dei link e dei file; preparato il repository Git locale pronto per la pubblicazione su GitHub e l'attivazione di GitHub Pages.
 
 **Difficoltà** — Trovare un equilibrio tra completezza del documento e leggibilità (le immagini lunghe rischiavano di spezzare le pagine) e tra durata del video e quantità di contenuti.
 
-**Soluzione** — Impaginazione A4 con pagine landscape per i diagrammi, finestre ritagliate per gli screenshot più lunghi e didascalie esplicative; per il video, un copione diviso in 10 sequenze con diapositive dedicate e tempi verificati (durata complessiva tra 3 e 5 minuti).
+**Soluzione** — Impaginazione A4 con pagine landscape per i diagrammi, finestre ritagliate per gli screenshot più lunghi e didascalie esplicative; per il video, un copione diviso in 11 sequenze con diapositive dedicate e tempi verificati (durata complessiva tra 3 e 5 minuti).
+
+---
+
+### Martedì 15 dicembre 2026 — revisione, accesso obbligatorio e nuovo stile
+
+**Che cosa ho fatto**
+
+- **Revisione dei bug**: portato il limite delle foto di «Vendi» a 5 (coerente con i testi), corretto il numero d'ordine annuale, usata sempre la generalizzazione `MetodoPagamento → Carta / PayPal` per salvare i metodi, reso il toast non cliccabile (non copre più i pulsanti), corretti i layout mobili della hero e della ricerca.
+- **Accesso e registrazione**: aggiunte le viste **Accedi** e **Crea account** (`#/accedi`, `#/registrati`) e il controllo della sessione in `db.js`; senza sessione l'app mostra solo l'accesso. Le password sono salvate come **hash SHA-256 con sale** (`sha256$sale$hash`), mai in chiaro. La registrazione valida nome, cognome, username, città, password (almeno 8 caratteri con lettera e numero, ripetuta) ed **email** (deve contenere la `@` e un dominio con estensione valida come `.com`, `.it`, `.net`), con messaggi specifici campo per campo e controllo live mentre si digita.
+- **Nuovi account utilizzabili davvero**: dal Profilo si possono aggiungere indirizzi di spedizione (CAP di 5 cifre, provincia di 2 lettere) e metodi di pagamento (carta con algoritmo di Luhn e scadenza, salvando solo le ultime 4 cifre; PayPal con email validata). Un nuovo utente può così comprare e ricevere offerte accettate. Aggiunti anche logout e ripristino dati con chiusura della sessione; gli account demo restano disponibili con accesso rapido e password `Riuso2026`.
+- **Nuovo stile ispirato a Vinted**: interfaccia chiara con sfondi bianchi/grigi, accento teal `#007782`, tipografia Inter, header con barra di ricerca, schede prodotto essenziali con foto 3:4, categorie con foto reali, pagina di accesso con mosaico di foto. Aggiunte foto reali anche per gli **avatar** dei 7 profili demo (nuova cartella `assets/img/avatar/`).
+- **Test aggiornati**: 68 test di accesso/registrazione, 106 end-to-end, 14 mobile, nessun overflow su 16 rotte per 5 larghezze. Rigenerate le schermate (15 desktop + 10 mobile), aggiornati README, documento PDF, copione e video.
+
+**Difficoltà** — Rendere un'app senza server simile a un'app con login reale (sessione, hash delle password, validazioni) e mantenere coerenti dati e test dopo il cambio di stile.
+
+**Soluzione** — Livello di autenticazione in `db.js` con sale casuale, hash SHA-256 e sessione in `localStorage`; controlli di validazione condivisi tra interfaccia e dati; migrazione automatica dei dati dalla versione precedente; test automatici aggiornati per il nuovo flusso di accesso.
 
 ---
 
@@ -134,15 +150,16 @@ Il progetto è stato sviluppato seguendo le scadenze indicate dalla traccia, lav
 
 | Verifica | Esito |
 |---|---|
-| Test end-to-end (router, viste, filtri, preferiti, offerte, checkout, spedizione, consegna, recensione, pubblicazione articolo, cambio utente, Database, ripristino) | **99 superati, 0 falliti** |
+| Test accesso e registrazione (gate, login, logout, validazioni email/password, nuovo account, indirizzo, carta/PayPal, acquisto, reset, migrazione) | **68 superati, 0 falliti** |
+| Test end-to-end (router, viste, ricerca, filtri, preferiti, offerte, checkout, spedizione, consegna, recensione, pubblicazione articolo, cambio utente, Database, ripristino, PWA offline) | **106 superati, 0 falliti** |
 | Test mobile (navigazione inferiore, filtri, modali, azioni) | **14 superati, 0 falliti** |
-| Layout e overflow orizzontale (360, 390, 768, 1024, 1366 px su 14 rotte) | **Nessun overflow** |
+| Layout e overflow orizzontale (360, 390, 768, 1024, 1366 px su 16 rotte, incluse Accedi e Registrati) | **Nessun overflow** |
 | Coerenza classi CSS usate da `app.js` e presenti in `styles.css` | **OK** |
 | Sintassi JavaScript (`node --check` su `data.js`, `db.js`, `app.js`, `sw.js`) | **OK** |
-| Integrità dei dati (16 collezioni, riferimenti FK validi, disponibilità coerente con `id_ordine`, ordini con 1 o 2 articoli) | **OK** |
+| Integrità dei dati (16 collezioni, riferimenti FK validi, disponibilità coerente con `id_ordine`, ordini con 1 o 2 articoli, password solo come hash) | **OK** |
 | Diagramma E/R (13 entità, 18 relazioni, 36 cardinalità, 69 attributi, nessuna collisione) | **OK** |
-| PWA (manifest, Service Worker, 102 risorse in precache, navigazione offline, percorsi relativi) | **OK** |
-| Documento PDF (21 pagine, 29 immagini, nessuna immagine mancante) | **OK** |
+| PWA (manifest, Service Worker, 109 risorse in precache, navigazione offline, percorsi relativi) | **OK** |
+| Documento PDF (24 pagine, 33 immagini, nessuna immagine mancante) | **OK** |
 | Video tutorial (durata tra 3 e 5 minuti, 1920×1080, audio presente) | **OK** |
 
 ---
@@ -151,7 +168,7 @@ Il progetto è stato sviluppato seguendo le scadenze indicate dalla traccia, lav
 
 Il progetto mi ha permesso di seguire tutto il ciclo di vita di una piccola applicazione: dall'idea al modello concettuale, dal modello allo schema relazionale, fino all'interfaccia, ai test e alla pubblicazione. La parte più impegnativa è stata la progettazione del database, perché ogni relazione e cardinalità doveva poi funzionare davvero nelle schermate dell'app. La parte più soddisfacente è stata vedere che una modifica fatta nell'app (per esempio l'accettazione di un'offerta) si riflette subito nelle tabelle della pagina Database.
 
-Come sviluppi futuri immagino un backend reale con le stesse 16 tabelle, la registrazione degli utenti con password cifrate, una chat tra acquirente e venditore e notifiche push per offerte e ordini.
+Durante la revisione finale ho aggiunto l'accesso con registrazione e validazione dell'email, che mancava, e ho ridisegnato l'interfaccia prendendo spunto da Vinted. Come sviluppi futuri immagino un backend reale con le stesse 16 tabelle, l'autenticazione gestita lato server (ad esempio con hash più robusti come bcrypt/Argon2), una chat tra acquirente e venditore e notifiche push per offerte e ordini.
 
 ---
 

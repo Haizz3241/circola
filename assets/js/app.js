@@ -15,7 +15,21 @@
   const ui = {
     filtriAperti: false,
     galleria: { id: null, idx: 0 },
-    vendi: { foto: [] }
+    vendi: { foto: [] },
+    dopoAccesso: null
+  };
+
+  /* Account dimostrativi (accesso rapido dalla schermata di login) */
+  const ACCOUNT_DEMO = ["U01", "U02", "U03", "U04", "U05", "U06", "U07"];
+  const PASSWORD_DEMO = "Riuso2026";
+  const AVATAR_FOTO = {
+    U01: "assets/img/avatar/U01.jpg",
+    U02: "assets/img/avatar/U02.jpg",
+    U03: "assets/img/avatar/U03.jpg",
+    U04: "assets/img/avatar/U04.jpg",
+    U05: "assets/img/avatar/U05.jpg",
+    U06: "assets/img/avatar/U06.jpg",
+    U07: "assets/img/avatar/U07.jpg"
   };
 
   /* ======================================================================
@@ -78,9 +92,13 @@
 
   function avatarHtml(u, size) {
     if (!u) return "";
+    const cls = `avatar${size ? " " + size : ""}`;
+    if (AVATAR_FOTO[u.id_utente]) {
+      return `<span class="${cls} avatar--foto" aria-hidden="true"><img src="${AVATAR_FOTO[u.id_utente]}" alt="" loading="lazy" width="96" height="96"></span>`;
+    }
     const h = tintaAvatar(u.id_utente);
     const st = `background:hsl(${h} 38% 87%);color:hsl(${h} 36% 27%)`;
-    return `<span class="avatar${size ? " " + size : ""}" style="${st}" aria-hidden="true">${esc(iniziali(u))}</span>`;
+    return `<span class="${cls}" style="${st}" aria-hidden="true">${esc(iniziali(u))}</span>`;
   }
 
   function nomeCompleto(u) {
@@ -173,11 +191,14 @@
         <button type="button" class="fav-btn${fav ? " is-active" : ""}" data-action="toggle-preferito" data-id="${esc(a.id_articolo)}" aria-pressed="${fav}" aria-label="${fav ? "Rimuovi dai preferiti" : "Aggiungi ai preferiti"}: ${esc(a.titolo)}">${icon("i-heart")}</button>
       </figure>
       <div class="product-body">
+        <span class="product-price">${eur(a.prezzo)}</span>
         <a class="product-title" href="#/articolo/${esc(a.id_articolo)}">${esc(a.titolo)}</a>
-        <div class="product-meta"><span>${esc(cat ? cat.nome : "")}</span><span>·</span><span>Taglia ${esc(tag ? tag.etichetta : "—")}</span></div>
+        <div class="product-meta">
+          <span class="product-size">${tag ? `Taglia ${esc(tag.etichetta)}` : esc(cat ? cat.nome : "")}</span>
+          <span class="product-cond">${esc(a.stato_conservazione)}</span>
+        </div>
         <div class="product-foot">
-          <span class="product-price">${eur(a.prezzo)}</span>
-          <span class="mini-seller">${avatarHtml(vend)}<span>${esc(vend ? vend.nome : "")}</span></span>
+          <span class="mini-seller">${avatarHtml(vend, "avatar--xxs")}<span>${esc(vend ? vend.nome : "")}</span></span>
         </div>
       </div>
     </article>`;
@@ -267,18 +288,36 @@
   function mostraErroreModale(msg) {
     const box = document.getElementById("modalError");
     if (!box) {
-      toast(msg, "error");
+      if (msg) toast(msg, "error");
       return;
     }
-    box.textContent = msg;
-    box.hidden = false;
+    if (msg) {
+      box.textContent = msg;
+      box.hidden = false;
+    } else {
+      box.textContent = "";
+      box.hidden = true;
+    }
   }
 
   function aggiornaHeader() {
     const uid = DB.getCurrentUserId();
     const u = DB.utente(uid);
     const chip = document.getElementById("userChip");
-    if (chip && u) {
+    if (!uid || !u) {
+      if (chip) {
+        chip.hidden = true;
+        chip.innerHTML = "";
+      }
+      document.querySelectorAll(".nav-count").forEach((n) => {
+        n.textContent = "";
+      });
+      const badgeOut = document.getElementById("badgeAttivita");
+      if (badgeOut) badgeOut.hidden = true;
+      return;
+    }
+    if (chip) {
+      chip.hidden = false;
       chip.innerHTML = `${avatarHtml(u)}<span>${esc(u.nome)}</span>`;
       chip.setAttribute("aria-label", `Profilo di ${nomeCompleto(u)}`);
     }
@@ -302,6 +341,13 @@
   }
 
   function aggiornaNav(route) {
+    if (!DB.isAuthenticated()) {
+      document.querySelectorAll("[data-top], [data-bottom]").forEach((el) => {
+        el.classList.remove("is-active");
+        el.removeAttribute("aria-current");
+      });
+      return;
+    }
     const r = route.parts;
     const top = r[0] || "esplora";
     let topKey = "";
@@ -349,13 +395,21 @@
           .slice(0, 4)
       : [];
 
+    const FOTO_CATEGORIA = {
+      C01: "assets/img/prodotti/A18-1.jpg",
+      C02: "assets/img/prodotti/A16-1.jpg",
+      C03: "assets/img/prodotti/A03-1.jpg",
+      C04: "assets/img/prodotti/A20-2.jpg",
+      C05: "assets/img/prodotti/A21-1.jpg"
+    };
     const categorieHtml = state.categorie
       .map((c) => {
         const n = disponibili.filter((a) => a.id_categoria === c.id_categoria).length;
+        const img = FOTO_CATEGORIA[c.id_categoria] || "assets/img/prodotti/A13-1.jpg";
         return `<a class="cat-card" href="#/cerca?cat=${esc(c.id_categoria)}">
-          <div class="cat-card-top"><span class="cat-icon">${icon("i-" + c.icona)}</span><span class="cat-arrow">${icon("i-chevron-right")}</span></div>
-          <strong>${esc(c.nome)}</strong>
-          <small>${n} ${n === 1 ? "articolo disponibile" : "articoli disponibili"}</small>
+          <span class="cat-photo"><img src="${img}" alt="" loading="lazy" width="600" height="450"></span>
+          <span class="cat-info"><strong>${esc(c.nome)}</strong><small>${n} ${n === 1 ? "articolo disponibile" : "articoli disponibili"}</small></span>
+          <span class="cat-arrow">${icon("i-chevron-right")}</span>
         </a>`;
       })
       .join("");
@@ -382,32 +436,40 @@
             <span class="eyebrow">${icon("i-leaf")} Mercatino dell'usato · PWA</span>
             <h1 class="hero-title">Dai una seconda vita <em>alle cose</em>.</h1>
             <p class="hero-lead">Riuso è il mercatino semplice e sostenibile: scopri articoli usati ben tenuti, fai un'offerta o compra in pochi tocchi, e metti in vendita ciò che non usi più.</p>
+            <form class="hero-search" id="heroSearchForm" role="search" aria-label="Cerca articoli">
+              <input type="search" id="heroSearchInput" name="q" placeholder="Cerca: sneakers, giacca, lampada…" autocomplete="off" aria-label="Cerca articoli">
+              <button type="submit" class="btn btn--primary">${icon("i-search")} Cerca</button>
+            </form>
             <div class="hero-actions">
-              <a class="btn btn--primary btn--lg" href="#/cerca">${icon("i-search")} Cerca tra gli articoli</a>
               <a class="btn btn--outline btn--lg" href="#/vendi">${icon("i-plus")} Vendi un articolo</a>
+              <a class="btn btn--ghost btn--lg" href="#/cerca">${icon("i-grid")} Sfoglia tutto</a>
             </div>
             <div class="hero-trust">
               <div class="avatar-stack">${utenti.slice(0, 4).map((u) => avatarHtml(u)).join("")}</div>
-              <p><strong>${utenti.length} utenti demo · ${disponibili.length} articoli disponibili</strong><span>${totale - disponibili.length} già venduti · i dati restano sul tuo dispositivo</span></p>
+              <p><strong>${utenti.length} utenti registrati · ${disponibili.length} articoli disponibili</strong><span>${totale - disponibili.length} già venduti · i dati restano sul tuo dispositivo</span></p>
             </div>
           </div>
           <div class="hero-collage" aria-hidden="true">
-            <div class="collage-blob"></div>
-            <div class="collage-card cc-left">
-              <img src="assets/img/prodotti/A13-1.jpg" alt="" width="900" height="1125">
-              <div class="cc-tag"><strong>Maglione · ${eur(29)}</strong><span>${icon("i-heart")}</span></div>
-            </div>
-            <div class="collage-card cc-main">
-              <img src="assets/img/prodotti/A02-1.jpg" alt="" width="900" height="1125">
-              <div class="cc-tag"><strong>Giacca · ${eur(65)}</strong><span>${icon("i-heart")}</span></div>
-            </div>
-            <div class="collage-card cc-bottom">
-              <img src="assets/img/prodotti/A03-1.jpg" alt="" width="900" height="1125">
-              <div class="cc-tag"><strong>Borsa · ${eur(42)}</strong><span>${icon("i-heart")}</span></div>
+            <div class="hero-mosaic">
+              <div class="hm-card hm-a">
+                <img src="assets/img/prodotti/A13-1.jpg" alt="" width="900" height="1125">
+                <span class="hm-tag"><strong>${eur(29)}</strong><small>Maglione in lana</small></span>
+              </div>
+              <div class="hm-card hm-b">
+                <img src="assets/img/prodotti/A02-1.jpg" alt="" width="900" height="1125">
+                <span class="hm-tag"><strong>${eur(65)}</strong><small>Giacca in pelle</small></span>
+              </div>
+              <div class="hm-card hm-c">
+                <img src="assets/img/prodotti/A03-1.jpg" alt="" width="900" height="1125">
+              </div>
+              <div class="hm-card hm-d">
+                <img src="assets/img/prodotti/A16-1.jpg" alt="" width="900" height="1125">
+                <span class="hm-tag"><strong>${eur(44)}</strong><small>Sneakers bianche</small></span>
+              </div>
             </div>
             <div class="float-chip float-chip--top">
               <span class="fc-icon">${icon("i-shield")}</span>
-              <span><strong>Acquisto semplice</strong><small>dati demo, nessun addebito</small></span>
+              <span><strong>Acquisto semplice</strong><small>pagamento demo, nessun addebito</small></span>
             </div>
             <div class="float-chip float-chip--bottom">
               <span class="fc-icon fc-icon--accent">${icon("i-tag")}</span>
@@ -811,7 +873,7 @@
   /* ======================================================================
      VISTA: VENDI
      ====================================================================== */
-  const MAX_FOTO = 4;
+  const MAX_FOTO = 5;
 
   function vistaVendi() {
     const state = DB.getState();
@@ -825,18 +887,18 @@
           <div class="page-head">
             <span class="eyebrow">${icon("i-plus")} Vendi</span>
             <h1 class="page-title">Dai una seconda vita a <em>ciò che non usi</em></h1>
-            <p class="page-sub">Stai pubblicando come <strong>${esc(nomeCompleto(u))}</strong>. Compila il modulo: l'annuncio sarà visibile subito a tutti gli utenti demo.</p>
+            <p class="page-sub">Stai pubblicando come <strong>${esc(nomeCompleto(u))}</strong>. Compila il modulo: l'annuncio sarà visibile subito a tutti gli utenti.</p>
           </div>
 
           <form class="sell-layout" id="formVendi" data-form="vendi" novalidate>
             <div class="form-card">
               <div class="form-block">
-                <div class="form-block-head"><h2>1. Le foto</h2><p>La prima foto diventa la copertina dell'annuncio. Puoi caricarne fino a 4.</p></div>
+                <div class="form-block-head"><h2>1. Le foto</h2><p>La prima foto diventa la copertina dell'annuncio. Puoi caricarne fino a 5.</p></div>
                 <label class="upload-zone" id="uploadZone" for="fotoInput">
                   <input type="file" id="fotoInput" accept="image/*" multiple>
                   <span class="upload-icon">${icon("i-camera")}</span>
                   <strong>Trascina qui le foto o tocca per sceglierle</strong>
-                  <small>JPG, PNG o WebP · massimo 4 foto · <span id="uploadCount">${ui.vendi.foto.length} di ${MAX_FOTO}</span></small>
+                  <small>JPG, PNG o WebP · massimo 5 foto · <span id="uploadCount">${ui.vendi.foto.length} di ${MAX_FOTO}</span></small>
                 </label>
                 <div class="upload-previews" id="uploadPreviews"></div>
               </div>
@@ -1256,8 +1318,8 @@
         ${statoVuoto({
           icona: "i-shield",
           titolo: "Questo ordine non è tuo",
-          testo: `L'ordine ${o.numero} appartiene ad altri utenti. Stai usando l'account di ${nomeCompleto(u)}: cambia account dal profilo per visualizzarlo.`,
-          azione: `<div class="action-row"><a class="btn btn--primary" href="#/profilo">${icon("i-user")} Cambia account</a><a class="btn btn--outline" href="#/attivita/ordini">${icon("i-package")} I miei ordini</a></div>`
+          testo: `L'ordine ${o.numero} appartiene ad altri utenti. Stai usando l'account di ${nomeCompleto(u)}: esci e accedi con l'account giusto per visualizzarlo.`,
+          azione: `<div class="action-row"><button type="button" class="btn btn--primary" data-action="logout">${icon("i-logout")} Esci e cambia account</button><a class="btn btn--outline" href="#/attivita/ordini">${icon("i-package")} I miei ordini</a></div>`
         })}
       </section></div></div>`;
     }
@@ -1485,10 +1547,6 @@
           .join("")
       : `<p class="hint">Nessun metodo di pagamento salvato.</p>`;
 
-    const opzioniUtenti = state.utenti
-      .map((x) => `<option value="${esc(x.id_utente)}"${x.id_utente === uid ? " selected" : ""}>${esc(x.nome)} ${esc(x.cognome)} (@${esc(x.username)})</option>`)
-      .join("");
-
     return `<div class="view">
       <div class="container">
         <section class="page">
@@ -1505,13 +1563,12 @@
               </div>
               <p class="profile-bio">${esc(u.bio)}</p>
             </div>
-            <div class="account-switch">
-              <label for="accountSelect">Account demo · cambia utente</label>
-              <select id="accountSelect" class="input">${opzioniUtenti}</select>
+            <div class="profile-actions">
+              <button type="button" class="btn btn--outline" data-action="logout">${icon("i-logout")} Esci dall'account</button>
             </div>
           </div>
 
-          <div class="notice mb-18">${icon("i-info")}<div><strong>Stai usando un account demo</strong>Riuso non ha un server né un login: i dati sono condivisi tra tutti gli account su questo dispositivo. Cambia utente dal menu qui sopra per usare l'app come venditore o acquirente.</div></div>
+          <div class="notice mb-18">${icon("i-shield")}<div><strong>Account e dati su questo dispositivo</strong>Hai effettuato l'accesso come <b>${esc(u.email)}</b>. Account, password (salvate come hash SHA-256 con sale), annunci e ordini restano nel browser (localStorage) e non vengono inviati a nessun server. Esci per entrare con un altro account o crearne uno nuovo.</div></div>
 
           <div class="profile-grid">
             <div class="stack-col">
@@ -1528,11 +1585,11 @@
 
             <div class="stack-col">
               <div class="panel">
-                <div class="panel-head"><h2 class="panel-title">Indirizzi di spedizione</h2><span class="hint">${indirizzi.length}</span></div>
+                <div class="panel-head"><h2 class="panel-title">Indirizzi di spedizione <span class="hint">${indirizzi.length}</span></h2><button type="button" class="btn btn--soft btn--sm" data-action="apri-indirizzo">${icon("i-plus")} Aggiungi</button></div>
                 ${listaIndirizzi}
               </div>
               <div class="panel">
-                <div class="panel-head"><h2 class="panel-title">Metodi di pagamento</h2><span class="hint">${metodi.length}</span></div>
+                <div class="panel-head"><h2 class="panel-title">Metodi di pagamento <span class="hint">${metodi.length}</span></h2><button type="button" class="btn btn--soft btn--sm" data-action="apri-metodo">${icon("i-plus")} Aggiungi</button></div>
                 ${listaMetodi}
               </div>
               <div class="panel">
@@ -1546,7 +1603,7 @@
               </div>
               <div class="panel">
                 <div class="panel-head"><h2 class="panel-title">Dati demo</h2></div>
-                <p class="hint">Riuso salva tutto nel browser (localStorage) con la chiave <span class="cell-code">riuso_db_v1</span>: nessun dato viene inviato a un server.</p>
+                <p class="hint">Riuso salva tutto nel browser (localStorage) con la chiave <span class="cell-code">riuso_db_v1</span> e la sessione in <span class="cell-code">riuso_sessione_v1</span>: nessun dato viene inviato a un server.</p>
                 <div class="own-stats"><button type="button" class="btn btn--danger-soft btn--sm" data-action="apri-reset">${icon("i-refresh")} Reimposta dati demo</button></div>
               </div>
             </div>
@@ -1806,8 +1863,8 @@
     const totale = DB.round2(Number(a.prezzo) + costo);
     if (!indirizzi.length || !metodi.length) {
       apriModale(`<div class="modal-head"><div><h2 id="modalTitle">Dati mancanti</h2><p>Per comprare serve un indirizzo e un metodo di pagamento.</p></div><button type="button" class="modal-close" data-action="chiudi-modale" aria-label="Chiudi modale">${icon("i-close")}</button></div>
-        <div class="modal-body"><p class="hint">Nella demo ogni utente ha già indirizzi e metodi salvati: cambia account dal profilo.</p></div>
-        <div class="modal-foot"><button type="button" class="btn btn--primary" data-action="chiudi-modale">Chiudi</button></div>`);
+        <div class="modal-body"><p class="hint">Puoi aggiungere ${!indirizzi.length && !metodi.length ? "un indirizzo di spedizione e un metodo di pagamento" : !indirizzi.length ? "un indirizzo di spedizione" : "un metodo di pagamento"} dal tuo profilo in pochi secondi, poi torna qui a completare l'acquisto.</p></div>
+        <div class="modal-foot"><button type="button" class="btn btn--ghost" data-action="chiudi-modale">Chiudi</button><button type="button" class="btn btn--primary" data-action="vai-profilo">${icon("i-user")} Vai al profilo</button></div>`);
       return;
     }
     const optsInd = indirizzi
@@ -1880,8 +1937,8 @@
     }
     const a = DB.articolo(off.id_articolo);
     const offerente = DB.utente(off.id_utente);
-    const ind = DB.indirizziDi(off.id_utente)[0];
-    const met = DB.metodiDi(off.id_utente)[0];
+    const ind = DB.indirizzoPredefinito(off.id_utente);
+    const met = DB.metodoPredefinito(off.id_utente);
     const costo = DB.costoSpedizione(off.importo);
     const totale = DB.round2(Number(off.importo) + costo);
     apriModale(`<form class="modal-form" data-form="accetta" novalidate>
@@ -1937,8 +1994,64 @@
   function apriReset() {
     apriModale(`<form class="modal-form" data-form="reset">
       <div class="modal-head"><div><h2 id="modalTitle">Reimpostare i dati demo?</h2><p>L'operazione non si può annullare.</p></div><button type="button" class="modal-close" data-action="chiudi-modale" aria-label="Chiudi modale">${icon("i-close")}</button></div>
-      <div class="modal-body"><p class="detail-desc">Verranno eliminati annunci pubblicati, offerte, ordini, preferiti, recensioni e modifiche alle taglie. Il database torna ai dati iniziali e l'account attivo diventa <strong>Giulia Rossi</strong>.</p></div>
+      <div class="modal-body"><p class="detail-desc">Verranno eliminati account creati, annunci pubblicati, offerte, ordini, preferiti, recensioni e modifiche alle taglie. Il database torna ai dati iniziali e la sessione viene chiusa: bisognerà accedere di nuovo.</p></div>
       <div class="modal-foot"><button type="button" class="btn btn--ghost" data-action="chiudi-modale">Annulla</button><button type="submit" class="btn btn--danger">${icon("i-refresh")} Reimposta dati demo</button></div>
+    </form>`);
+  }
+
+  function apriIndirizzo() {
+    const u = DB.utente(DB.getCurrentUserId());
+    apriModale(`<form class="modal-form" data-form="indirizzo" novalidate>
+      <div class="modal-head"><div><h2 id="modalTitle">Nuovo indirizzo di spedizione</h2><p>Verrà salvato nella tabella <span class="cell-code">indirizzi</span> del tuo account.</p></div><button type="button" class="modal-close" data-action="chiudi-modale" aria-label="Chiudi modale">${icon("i-close")}</button></div>
+      <div class="modal-body">
+        <div class="form-grid">
+          <div class="field field--full"><label for="indIntestatario">Intestatario <span class="req">*</span></label><input class="input" id="indIntestatario" name="intestatario" type="text" maxlength="60" value="${esc(u ? nomeCompleto(u) : "")}" required autocomplete="name"></div>
+          <div class="field"><label for="indVia">Via o piazza <span class="req">*</span></label><input class="input" id="indVia" name="via" type="text" maxlength="80" placeholder="Es. Via Roma" required autocomplete="address-line1"></div>
+          <div class="field"><label for="indCivico">Civico <span class="req">*</span></label><input class="input" id="indCivico" name="civico" type="text" maxlength="6" placeholder="Es. 12" required></div>
+          <div class="field"><label for="indCap">CAP <span class="req">*</span></label><input class="input" id="indCap" name="cap" type="text" inputmode="numeric" maxlength="5" placeholder="5 cifre" required autocomplete="postal-code"></div>
+          <div class="field"><label for="indCitta">Città <span class="req">*</span></label><input class="input" id="indCitta" name="citta" type="text" maxlength="60" placeholder="Es. Rimini" value="${esc(u ? u.citta : "")}" required autocomplete="address-level2"></div>
+          <div class="field"><label for="indProvincia">Provincia <span class="req">*</span></label><input class="input" id="indProvincia" name="provincia" type="text" maxlength="2" placeholder="Es. RN" required autocomplete="address-level1"></div>
+          <div class="field"><label for="indPaese">Paese</label><input class="input" id="indPaese" name="paese" type="text" maxlength="40" value="Italia" autocomplete="country-name"></div>
+        </div>
+        <div class="form-error hint--spaced" id="modalError" role="alert" hidden></div>
+      </div>
+      <div class="modal-foot"><button type="button" class="btn btn--ghost" data-action="chiudi-modale">Annulla</button><button type="submit" class="btn btn--accent">${icon("i-plus")} Salva indirizzo</button></div>
+    </form>`);
+  }
+
+  function apriMetodo() {
+    const u = DB.utente(DB.getCurrentUserId());
+    const oggi = new Date();
+    const anno = oggi.getFullYear();
+    const anni = Array.from({ length: 11 }, (_, i) => anno + i);
+    const mesi = Array.from({ length: 12 }, (_, i) => i + 1);
+    const meseDefault = oggi.getMonth() + 1;
+    const annoDefault = anno + 2;
+    apriModale(`<form class="modal-form" data-form="metodo" novalidate>
+      <div class="modal-head"><div><h2 id="modalTitle">Nuovo metodo di pagamento</h2><p>La generalizzazione <span class="cell-code">MetodoPagamento</span> → Carta, PayPal.</p></div><button type="button" class="modal-close" data-action="chiudi-modale" aria-label="Chiudi modale">${icon("i-close")}</button></div>
+      <div class="modal-body">
+        <div class="form-grid">
+          <div class="field"><label for="metTipo">Tipo <span class="req">*</span></label><select class="input" id="metTipo" name="tipo"><option value="carta">Carta di credito o debito</option><option value="paypal">PayPal</option></select></div>
+          <div class="field"><label for="metIntestatario">Intestatario <span class="req">*</span></label><input class="input" id="metIntestatario" name="intestatario" type="text" maxlength="60" value="${esc(u ? nomeCompleto(u) : "")}" required autocomplete="cc-name"></div>
+        </div>
+        <div class="metodo-campi" data-tipo="carta">
+          <span class="modal-section-label">Dati della carta</span>
+          <div class="form-grid">
+            <div class="field"><label for="metCircuito">Circuito</label><select class="input" id="metCircuito" name="circuito"><option>Visa</option><option>Mastercard</option><option>American Express</option><option>PostePay</option><option>Altra carta</option></select></div>
+            <div class="field"><label for="metNumero">Numero carta <span class="req">*</span></label><input class="input" id="metNumero" name="numero" type="text" inputmode="numeric" maxlength="23" placeholder="4242 4242 4242 4242" autocomplete="cc-number"></div>
+            <div class="field"><label for="metMese">Mese di scadenza <span class="req">*</span></label><select class="input" id="metMese" name="scadenza_mese">${mesi.map((m) => `<option value="${m}"${m === meseDefault ? " selected" : ""}>${pad2(m)}</option>`).join("")}</select></div>
+            <div class="field"><label for="metAnno">Anno di scadenza <span class="req">*</span></label><select class="input" id="metAnno" name="scadenza_anno">${anni.map((a) => `<option value="${a}"${a === annoDefault ? " selected" : ""}>${a}</option>`).join("")}</select></div>
+          </div>
+          <p class="hint">Salviamo solo le ultime 4 cifre: il numero completo non viene memorizzato. Per i test puoi usare 4242 4242 4242 4242.</p>
+        </div>
+        <div class="metodo-campi" data-tipo="paypal" hidden>
+          <span class="modal-section-label">Dati PayPal</span>
+          <div class="field"><label for="metEmailPaypal">Email PayPal <span class="req">*</span></label><input class="input" id="metEmailPaypal" name="email_paypal" type="text" inputmode="email" maxlength="120" placeholder="nome@esempio.com" autocomplete="email"></div>
+          <p class="hint">Deve essere un indirizzo email valido, con @ e dominio con estensione (es. .com, .it).</p>
+        </div>
+        <div class="form-error hint--spaced" id="modalError" role="alert" hidden></div>
+      </div>
+      <div class="modal-foot"><button type="button" class="btn btn--ghost" data-action="chiudi-modale">Annulla</button><button type="submit" class="btn btn--accent">${icon("i-plus")} Salva metodo</button></div>
     </form>`);
   }
 
@@ -1971,6 +2084,202 @@
     document.querySelectorAll('.gallery-thumbs [data-action="gallery"]').forEach((b) => {
       b.classList.toggle("is-active", Number(b.dataset.index) === ui.galleria.idx);
     });
+  }
+
+  /* ======================================================================
+     VISTA: ACCESSO E REGISTRAZIONE
+     ====================================================================== */
+  function vistaAuth(modo) {
+    const state = DB.getState();
+    const registrazione = modo === "registrati";
+    const demo = ACCOUNT_DEMO.map((id) => state.utenti.find((u) => u.id_utente === id)).filter(Boolean);
+    const demoHtml = demo
+      .map((u) => `<button type="button" class="demo-account" data-action="demo-login" data-demo-user="${esc(u.id_utente)}">
+        ${avatarHtml(u, "avatar--sm")}
+        <span class="demo-account-info"><strong>${esc(nomeCompleto(u))}</strong><small>@${esc(u.username)} · ${esc(u.email)}</small></span>
+        ${icon("i-arrow-right", "chev")}
+      </button>`)
+      .join("");
+
+    const formLogin = `<form class="auth-form" id="loginForm" data-form="login" novalidate>
+      <div class="field">
+        <label for="loginIdentificativo">Email o username</label>
+        <input class="input" id="loginIdentificativo" name="identificativo" type="text" autocomplete="username" placeholder="nome@esempio.com" autocapitalize="none" spellcheck="false" required>
+      </div>
+      <div class="field">
+        <label for="loginPassword">Password</label>
+        <div class="input-pass">
+          <input class="input" id="loginPassword" name="password" type="password" autocomplete="current-password" placeholder="La tua password" required>
+          <button type="button" class="pass-toggle" data-action="toggle-password" data-target="loginPassword" aria-label="Mostra password" aria-pressed="false">${icon("i-eye")}</button>
+        </div>
+      </div>
+      <div class="form-error" id="loginError" role="alert" hidden></div>
+      <button type="submit" class="btn btn--accent btn--lg btn--wide">${icon("i-arrow-right")} Accedi</button>
+      <p class="auth-hint">Non hai un account? <a class="text-link" href="#/registrati">Creane uno gratis</a>.</p>
+    </form>
+    <div class="auth-demo">
+      <div class="auth-demo-head"><strong>Account dimostrativi</strong><span class="badge badge--green">${icon("i-sparkles")} Accesso rapido</span></div>
+      <p class="hint">Un clic per entrare come utente demo. Password per il login manuale: <span class="cell-code">${PASSWORD_DEMO}</span></p>
+      <div class="demo-list">${demoHtml}</div>
+    </div>`;
+
+    const formRegistrazione = `<form class="auth-form" id="registerForm" data-form="register" novalidate>
+      <div class="form-grid">
+        <div class="field">
+          <label for="regNome">Nome <span class="req">*</span></label>
+          <input class="input" id="regNome" name="nome" type="text" maxlength="40" autocomplete="given-name" placeholder="Es. Mario" required>
+          <small class="field-error" id="err-regNome" hidden></small>
+        </div>
+        <div class="field">
+          <label for="regCognome">Cognome <span class="req">*</span></label>
+          <input class="input" id="regCognome" name="cognome" type="text" maxlength="40" autocomplete="family-name" placeholder="Es. Rossi" required>
+          <small class="field-error" id="err-regCognome" hidden></small>
+        </div>
+        <div class="field field--full">
+          <label for="regUsername">Username <span class="req">*</span></label>
+          <input class="input" id="regUsername" name="username" type="text" maxlength="20" autocomplete="username" placeholder="Es. mario.rossi" autocapitalize="none" spellcheck="false" required>
+          <small class="field-hint">3–20 caratteri: lettere minuscole, numeri, punto e underscore.</small>
+          <small class="field-error" id="err-regUsername" hidden></small>
+        </div>
+        <div class="field field--full">
+          <label for="regEmail">Email <span class="req">*</span></label>
+          <input class="input" id="regEmail" name="email" type="text" inputmode="email" maxlength="254" autocomplete="email" placeholder="nome@esempio.com" autocapitalize="none" spellcheck="false" required>
+          <small class="field-hint">Deve contenere la @ e un dominio con estensione (es. .com, .it, .net).</small>
+          <small class="field-error" id="err-regEmail" hidden></small>
+        </div>
+        <div class="field field--full">
+          <label for="regCitta">Città <span class="req">*</span></label>
+          <input class="input" id="regCitta" name="citta" type="text" maxlength="60" autocomplete="address-level2" placeholder="Es. Rimini" required>
+          <small class="field-error" id="err-regCitta" hidden></small>
+        </div>
+        <div class="field">
+          <label for="regPassword">Password <span class="req">*</span></label>
+          <div class="input-pass">
+            <input class="input" id="regPassword" name="password" type="password" autocomplete="new-password" placeholder="Almeno 8 caratteri" required>
+            <button type="button" class="pass-toggle" data-action="toggle-password" data-target="regPassword" aria-label="Mostra password" aria-pressed="false">${icon("i-eye")}</button>
+          </div>
+          <small class="field-hint">Almeno 8 caratteri, con una lettera e un numero.</small>
+          <small class="field-error" id="err-regPassword" hidden></small>
+        </div>
+        <div class="field">
+          <label for="regPassword2">Ripeti password <span class="req">*</span></label>
+          <input class="input" id="regPassword2" name="password2" type="password" autocomplete="new-password" placeholder="Ripeti la password" required>
+          <small class="field-error" id="err-regPassword2" hidden></small>
+        </div>
+      </div>
+      <div class="form-error" id="registerError" role="alert" hidden></div>
+      <button type="submit" class="btn btn--accent btn--lg btn--wide">${icon("i-plus")} Crea account</button>
+      <p class="auth-hint">Hai già un account? <a class="text-link" href="#/accedi">Accedi</a> oppure <a class="text-link" href="#/accedi">usa un account demo</a>.</p>
+    </form>`;
+
+    return `<div class="view auth-view">
+      <div class="container auth-layout">
+        <aside class="auth-side">
+          <span class="eyebrow">${icon("i-leaf")} Mercatino dell'usato · PWA</span>
+          <h1 class="auth-title">Dai una seconda vita <em>alle cose</em>.</h1>
+          <p class="auth-lead">Compra, vendi e fai offerte in un mercatino semplice e sostenibile. Accedi con il tuo account o creane uno nuovo: bastano pochi secondi.</p>
+          <ul class="auth-points">
+            <li><span class="auth-point-icon">${icon("i-shield")}</span><span><strong>Account personale</strong><small>Login con email o username; password salvata solo come hash con sale.</small></span></li>
+            <li><span class="auth-point-icon">${icon("i-tag")}</span><span><strong>Compra, vendi, fai offerte</strong><small>16 tabelle, 13 entità e 18 relazioni del diagramma E/R.</small></span></li>
+            <li><span class="auth-point-icon">${icon("i-wifi-off")}</span><span><strong>PWA installabile e offline</strong><small>Funziona anche senza connessione dopo la prima visita.</small></span></li>
+          </ul>
+          <div class="auth-photos" aria-hidden="true">
+            <figure><img src="assets/img/prodotti/A13-1.jpg" alt="" loading="lazy"><figcaption>${eur(29)}</figcaption></figure>
+            <figure><img src="assets/img/prodotti/A02-1.jpg" alt="" loading="lazy"><figcaption>${eur(65)}</figcaption></figure>
+            <figure><img src="assets/img/prodotti/A03-1.jpg" alt="" loading="lazy"><figcaption>${eur(42)}</figcaption></figure>
+            <figure><img src="assets/img/prodotti/A16-1.jpg" alt="" loading="lazy"><figcaption>${eur(44)}</figcaption></figure>
+          </div>
+        </aside>
+
+        <section class="auth-card" aria-labelledby="authTitle">
+          <div class="auth-brand">
+            <span class="brand-mark"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#i-logo"></use></svg></span>
+            <div class="brand-text"><strong>Riuso</strong><small>mercatino dell'usato</small></div>
+          </div>
+          <h2 id="authTitle">${registrazione ? "Crea il tuo account" : "Bentornato su Riuso"}</h2>
+          <p class="auth-card-sub">${registrazione ? "Compila i campi: nome, username ed email vengono controllati prima di creare l'account." : "Accedi con la tua email (o username) e la password."}</p>
+          <nav class="auth-tabs" aria-label="Accesso o registrazione">
+            <a class="auth-tab${registrazione ? "" : " is-active"}" href="#/accedi"${registrazione ? "" : ' aria-current="page"'}>Accedi</a>
+            <a class="auth-tab${registrazione ? " is-active" : ""}" href="#/registrati"${registrazione ? ' aria-current="page"' : ""}>Crea account</a>
+          </nav>
+          ${registrazione ? formRegistrazione : formLogin}
+        </section>
+      </div>
+    </div>`;
+  }
+
+  function mostraErroreBox(id, msg) {
+    const box = document.getElementById(id);
+    if (!box) {
+      if (msg) toast(msg, "error");
+      return;
+    }
+    if (msg) {
+      box.innerHTML = `${icon("i-info")}<span>${esc(msg)}</span>`;
+      box.hidden = false;
+    } else {
+      box.hidden = true;
+      box.innerHTML = "";
+    }
+  }
+
+  function erroreCampoRegistrazione(id) {
+    const el = document.getElementById(id);
+    if (!el) return "";
+    const val = el.value;
+    switch (id) {
+      case "regNome": return val.trim().length < 2 ? "Inserisci il tuo nome (almeno 2 caratteri)." : "";
+      case "regCognome": return val.trim().length < 2 ? "Inserisci il tuo cognome (almeno 2 caratteri)." : "";
+      case "regUsername": return DB.erroreUsername(val);
+      case "regEmail": return DB.erroreEmail(val);
+      case "regCitta": return val.trim().length < 2 ? "Indica la tua città." : "";
+      case "regPassword": return DB.errorePassword(val);
+      case "regPassword2": {
+        const pw = (document.getElementById("regPassword") || {}).value || "";
+        if (!val) return "Ripeti la password.";
+        return val !== pw ? "Le due password non coincidono." : "";
+      }
+      default: return "";
+    }
+  }
+
+  function aggiornaErroreCampo(id, forza) {
+    const el = document.getElementById(id);
+    const box = document.getElementById("err-" + id);
+    if (!el || !box) return "";
+    if (!forza && el.dataset.touched !== "1") return "";
+    const msg = erroreCampoRegistrazione(id);
+    box.textContent = msg;
+    box.hidden = !msg;
+    el.classList.toggle("is-invalid", !!msg);
+    if (msg) el.setAttribute("aria-invalid", "true");
+    else el.removeAttribute("aria-invalid");
+    return msg;
+  }
+
+  function validaFormRegistrazione() {
+    const campi = ["regNome", "regCognome", "regUsername", "regEmail", "regCitta", "regPassword", "regPassword2"];
+    let primo = null;
+    let primoMsg = "";
+    campi.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.dataset.touched = "1";
+      const msg = aggiornaErroreCampo(id, true);
+      if (msg && !primo) {
+        primo = el;
+        primoMsg = msg;
+      }
+    });
+    return { primo, primoMsg };
+  }
+
+  function completaAccesso(u, messaggio) {
+    chiudiModale();
+    aggiornaHeader();
+    const dest = ui.dopoAccesso && ui.dopoAccesso.startsWith("#/") && !["#/accedi", "#/registrati"].includes(ui.dopoAccesso) ? ui.dopoAccesso : "#/esplora";
+    ui.dopoAccesso = null;
+    toast(messaggio || `Ciao ${u.nome}, bentornato su Riuso!`, "success");
+    vaiA(dest);
   }
 
   /* ======================================================================
@@ -2007,6 +2316,8 @@
 
   function titoloPerRoute(route, top, sub) {
     switch (top) {
+      case "accedi": return "Accedi — Riuso";
+      case "registrati": return "Crea account — Riuso";
       case "cerca": return "Cerca — Riuso";
       case "vendi": return "Vendi un articolo — Riuso";
       case "articolo": {
@@ -2037,6 +2348,10 @@
     const top = parts[0] || "esplora";
     const sub = parts[1] || "";
     switch (top) {
+      case "accedi":
+        return vistaAuth("accedi");
+      case "registrati":
+        return vistaAuth("registrati");
       case "esplora":
         return vistaEsplora();
       case "cerca":
@@ -2064,8 +2379,22 @@
   }
 
   function render(opts = {}) {
-    const route = parseHash();
-    const top = route.parts[0] || "esplora";
+    let route = parseHash();
+    let top = route.parts[0] || "esplora";
+    const autenticato = DB.isAuthenticated();
+    if (!autenticato) {
+      if (top !== "accedi" && top !== "registrati") {
+        if (location.hash && location.hash.startsWith("#/") && top !== "esplora") ui.dopoAccesso = location.hash;
+        history.replaceState(null, "", "#/accedi");
+        route = parseHash();
+        top = "accedi";
+      }
+    } else if (top === "accedi" || top === "registrati") {
+      history.replaceState(null, "", "#/esplora");
+      route = parseHash();
+      top = "esplora";
+    }
+    document.body.classList.toggle("is-auth", !autenticato);
     const sub = route.parts[1] || "";
     app.innerHTML = calcolaVista(route);
     aggiornaNav(route);
@@ -2242,6 +2571,53 @@
       case "chiudi-modale":
         chiudiModale();
         return;
+      case "demo-login": {
+        const uidDemo = el.dataset.demoUser || "";
+        const uDemo = DB.utente(uidDemo);
+        if (!uDemo || !ACCOUNT_DEMO.includes(uidDemo)) {
+          toast("Account demo non disponibile.", "error");
+          return;
+        }
+        try {
+          DB.setCurrentUserId(uidDemo);
+          completaAccesso(uDemo, `Accesso demo: ${nomeCompleto(uDemo)}`);
+        } catch (err) {
+          toast(err.message || "Accesso non riuscito.", "error");
+        }
+        return;
+      }
+      case "logout": {
+        DB.logout();
+        ui.dopoAccesso = null;
+        ui.vendi.foto = [];
+        ui.filtriAperti = false;
+        ui.galleria = { id: null, idx: 0 };
+        chiudiModale();
+        aggiornaHeader();
+        toast("Sei uscito dall'account", "info");
+        vaiA("#/accedi");
+        return;
+      }
+      case "toggle-password": {
+        const targetPw = document.getElementById(el.dataset.target || "");
+        if (!targetPw) return;
+        const mostra = targetPw.type === "password";
+        targetPw.type = mostra ? "text" : "password";
+        el.setAttribute("aria-pressed", String(mostra));
+        el.setAttribute("aria-label", mostra ? "Nascondi password" : "Mostra password");
+        el.innerHTML = icon(mostra ? "i-eye-off" : "i-eye");
+        return;
+      }
+      case "vai-profilo":
+        chiudiModale();
+        vaiA("#/profilo");
+        return;
+      case "apri-indirizzo":
+        apriIndirizzo();
+        return;
+      case "apri-metodo":
+        apriMetodo();
+        return;
       case "apri-reset":
         apriReset();
         return;
@@ -2352,6 +2728,83 @@
       return;
     }
     const fd = new FormData(form);
+    if (tipo === "login") {
+      mostraErroreBox("loginError", "");
+      try {
+        const u = DB.login(fd.get("identificativo"), fd.get("password"));
+        completaAccesso(u, `Bentornato, ${u.nome || u.username}!`);
+      } catch (err) {
+        mostraErroreBox("loginError", err.message || "Accesso non riuscito.");
+        const pw = document.getElementById("loginPassword");
+        if (pw) {
+          pw.focus();
+          pw.select();
+        }
+      }
+      return;
+    }
+    if (tipo === "register") {
+      mostraErroreBox("registerError", "");
+      const check = validaFormRegistrazione();
+      if (check.primo) {
+        mostraErroreBox("registerError", `Controlla i campi evidenziati: ${check.primoMsg}`);
+        check.primo.focus();
+        return;
+      }
+      try {
+        const nuovo = DB.registra({
+          nome: fd.get("nome"),
+          cognome: fd.get("cognome"),
+          username: fd.get("username"),
+          email: fd.get("email"),
+          citta: fd.get("citta"),
+          password: fd.get("password"),
+          password2: fd.get("password2")
+        });
+        completaAccesso(nuovo, `Account creato: benvenuto/a ${nuovo.nome}!`);
+      } catch (err) {
+        mostraErroreBox("registerError", err.message || "Impossibile creare l'account.");
+      }
+      return;
+    }
+    if (tipo === "indirizzo") {
+      try {
+        DB.creaIndirizzo({
+          intestatario: fd.get("intestatario"),
+          via: fd.get("via"),
+          civico: fd.get("civico"),
+          cap: fd.get("cap"),
+          citta: fd.get("citta"),
+          provincia: fd.get("provincia"),
+          paese: fd.get("paese")
+        });
+        chiudiModale();
+        toast("Indirizzo di spedizione salvato", "success");
+        render({ keepScroll: true });
+      } catch (err) {
+        mostraErroreModale(err.message || "Impossibile salvare l'indirizzo.");
+      }
+      return;
+    }
+    if (tipo === "metodo") {
+      try {
+        const creato = DB.creaMetodo({
+          tipo: fd.get("tipo"),
+          intestatario: fd.get("intestatario"),
+          circuito: fd.get("circuito"),
+          numero: fd.get("numero"),
+          scadenza_mese: fd.get("scadenza_mese"),
+          scadenza_anno: fd.get("scadenza_anno"),
+          email_paypal: fd.get("email_paypal")
+        });
+        chiudiModale();
+        toast(`Metodo di pagamento aggiunto: ${creato.etichetta}`, "success");
+        render({ keepScroll: true });
+      } catch (err) {
+        mostraErroreModale(err.message || "Impossibile salvare il metodo di pagamento.");
+      }
+      return;
+    }
     if (tipo === "checkout") {
       try {
         const ord = DB.creaOrdine({
@@ -2415,15 +2868,11 @@
       chiudiModale();
       ui.vendi.foto = [];
       ui.filtriAperti = false;
+      ui.dopoAccesso = null;
       navDepth = 0;
       aggiornaHeader();
-      toast("Dati demo reimpostati", "success");
-      if (location.hash === "#/esplora" || !location.hash) {
-        render();
-        window.scrollTo(0, 0);
-      } else {
-        vaiA("#/esplora");
-      }
+      toast("Dati demo reimpostati: accedi di nuovo", "success");
+      vaiA("#/accedi");
     }
   });
 
@@ -2476,6 +2925,19 @@
       onSearchControl(e);
       return;
     }
+    if (t.closest && t.closest("#registerForm") && t.id && t.id.startsWith("reg")) {
+      if (t.value.trim().length > 0 || t.dataset.touched === "1") {
+        t.dataset.touched = "1";
+        aggiornaErroreCampo(t.id, false);
+      }
+      if (t.id === "regPassword") aggiornaErroreCampo("regPassword2", false);
+      if (t.id === "regPassword2") aggiornaErroreCampo("regPassword2", false);
+      mostraErroreBox("registerError", "");
+      return;
+    }
+    if (t.id === "loginIdentificativo" || t.id === "loginPassword") {
+      mostraErroreBox("loginError", "");
+    }
     if (t.id === "vDescrizione") {
       const c = document.getElementById("vDescrizioneCount");
       if (c) c.textContent = String(t.value.length);
@@ -2486,6 +2948,26 @@
     }
   });
 
+  document.addEventListener("focusout", (e) => {
+    const t = e.target;
+    if (t && t.closest && t.closest("#registerForm") && t.id && t.id.startsWith("reg")) {
+      t.dataset.touched = "1";
+      aggiornaErroreCampo(t.id, true);
+    }
+  });
+
+  document.addEventListener("submit", (e) => {
+    const f = e.target;
+    if (f && (f.id === "headerSearchForm" || f.id === "heroSearchForm")) {
+      e.preventDefault();
+      const inp = f.querySelector('input[type="search"]');
+      const q = inp ? inp.value.trim() : "";
+      ui.filtriAperti = false;
+      vaiA(q ? `#/cerca?q=${encodeURIComponent(q)}` : "#/cerca");
+      if (inp) inp.value = "";
+    }
+  });
+
   document.addEventListener("change", (e) => {
     const t = e.target;
     if (!t) return;
@@ -2493,16 +2975,12 @@
       onSearchControl(e);
       return;
     }
-    if (t.id === "accountSelect") {
-      try {
-        DB.setCurrentUserId(t.value);
-        const u = DB.utente(t.value);
-        chiudiModale();
-        render({ keepScroll: true });
-        toast(`Account attivo: ${nomeCompleto(u)}`, "success");
-      } catch (err) {
-        toast(err.message || "Impossibile cambiare account.", "error");
-      }
+    if (t.id === "metTipo") {
+      const tipo = t.value;
+      document.querySelectorAll(".metodo-campi").forEach((box) => {
+        box.hidden = box.dataset.tipo !== tipo;
+      });
+      mostraErroreModale("");
       return;
     }
     if (t.id === "fotoInput") {

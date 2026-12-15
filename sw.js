@@ -6,7 +6,7 @@
    tutte le "pagine" sono servite da index.html anche senza connessione.
    ========================================================================== */
 
-const CACHE = "riuso-v1";
+const CACHE = "riuso-v2";
 
 const PRECACHE = [
   "./",
@@ -110,7 +110,14 @@ const PRECACHE = [
   "./assets/img/prodotti/A26-t.jpg",
   "./assets/img/prodotti/A27-1.jpg",
   "./assets/img/prodotti/A27-2.jpg",
-  "./assets/img/prodotti/A27-t.jpg"
+  "./assets/img/prodotti/A27-t.jpg",
+  "./assets/img/avatar/U01.jpg",
+  "./assets/img/avatar/U02.jpg",
+  "./assets/img/avatar/U03.jpg",
+  "./assets/img/avatar/U04.jpg",
+  "./assets/img/avatar/U05.jpg",
+  "./assets/img/avatar/U06.jpg",
+  "./assets/img/avatar/U07.jpg"
 ];
 
 self.addEventListener("install", (event) => {

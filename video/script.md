@@ -1,8 +1,9 @@
 # Riuso — Tutorial · Copione e note di realizzazione
 
 **Video:** `video/Tutorial_Riuso.mp4`
-**Durata:** 4 minuti e 22 secondi (262 s) · **Formato:** 1920×1080, 25 fps, H.264 + AAC stereo 48 kHz
+**Durata:** 4 minuti e 37 secondi (277 s) · **Formato:** 1920×1080, 25 fps, H.264 + AAC stereo 48 kHz
 **Tema:** D — Vendita dell'usato · Progetto individuale di informatica · Classe 5G · a.s. 2026/2027
+**Autore:** Giulio Ottaviani · **Docente:** Prof. Buccino
 **Contenuti richiesti:** che cosa fa l'app, come si usa, com'è fatto il diagramma E/R.
 
 > **Nota sulla voce.** La voce narrante è **sintetica**: è stata generata con la sintesi vocale italiana *Microsoft Elsa Desktop* (SAPI) a partire dai testi di questo copione. Diapositive, schermate e diagrammi sono originali del progetto Riuso.
@@ -13,41 +14,41 @@
 
 | # | Inizio | Fine | Durata | Sezione | Diapositiva | Contenuto |
 |---|---|---|---|---|---|---|
-| 1 | 0:00 | 0:16 | 16,4 s | Introduzione | Titolo | Titolo, logo, sintesi del tutorial |
-| 2 | 0:16 | 0:52 | 35,2 s | L'app | Che cos'è Riuso | PWA, 11 viste, 16 collezioni, offline |
-| 3 | 0:52 | 1:13 | 20,9 s | L'app | Esplora e Cerca | Filtri, ordinamento, ricerca testuale |
-| 4 | 1:13 | 1:38 | 25,9 s | L'app | Dettaglio, preferiti e offerte | Galleria, preferiti, offerte, ordine |
-| 5 | 1:38 | 2:03 | 24,1 s | L'app | Comprare, spedire, recensire | Checkout, spedizione, tracking, recensione |
-| 6 | 2:03 | 2:27 | 24,3 s | L'app | Vendere e gestire il profilo | Pubblicazione con foto, profilo, account demo |
-| 7 | 2:27 | 2:46 | 19,1 s | L'app | Il database dentro l'app | Le 16 tabelle nella pagina Database |
-| 8 | 2:46 | 3:17 | 30,7 s | Diagramma E/R | Entità, relazioni e cardinalità | Notazione Chen, 13 entità, 18 relazioni, 36 cardinalità |
-| 9 | 3:17 | 3:40 | 23,7 s | Diagramma E/R | Relazioni N:M ed entità debole | preferisce, offre, taglie preferite; Foto |
-| 10 | 3:40 | 3:53 | 13,0 s | Diagramma E/R | La generalizzazione MetodoPagamento | ISA totale ed esclusiva: Carta, PayPal |
-| 11 | 3:53 | 4:22 | 28,3 s | Conclusione | Dalle tabelle alla PWA | Schema relazionale a 16 tabelle e chiusura |
+| 1 | 0:00 | 0:20 | 19,5 s | Introduzione | Titolo | Titolo, logo, sintesi del tutorial, autore e docente |
+| 2 | 0:20 | 1:03 | 43,5 s | L'app | Che cos'è Riuso | PWA, 13 viste, accesso e registrazione, 16 collezioni, 109 risorse offline |
+| 3 | 1:03 | 1:24 | 20,9 s | L'app | Esplora e Cerca | Ricerca da hero/header, filtri, ordinamento, ricerca testuale |
+| 4 | 1:24 | 1:50 | 25,9 s | L'app | Dettaglio, preferiti e offerte | Galleria, preferiti, offerte, ordine |
+| 5 | 1:50 | 2:14 | 24,1 s | L'app | Comprare, spedire, recensire | Checkout, spedizione, tracking, recensione |
+| 6 | 2:14 | 2:42 | 27,6 s | L'app | Vendere e gestire il profilo | Pubblicazione con foto, profilo, aggiunta indirizzo/metodo, logout |
+| 7 | 2:42 | 3:01 | 19,1 s | L'app | Il database dentro l'app | Le 16 tabelle nella pagina Database |
+| 8 | 3:01 | 3:31 | 30,7 s | Diagramma E/R | Entità, relazioni e cardinalità | Notazione Chen, 13 entità, 18 relazioni, 36 cardinalità |
+| 9 | 3:31 | 3:55 | 23,7 s | Diagramma E/R | Relazioni N:M ed entità debole | preferisce, offre, taglie preferite; Foto |
+| 10 | 3:55 | 4:08 | 13,0 s | Diagramma E/R | La generalizzazione MetodoPagamento | ISA totale ed esclusiva: Carta, PayPal |
+| 11 | 4:08 | 4:36 | 28,3 s | Conclusione | Dalle tabelle alla PWA | Schema relazionale a 16 tabelle e chiusura |
 
 ---
 
 ## 2. Copione scena per scena
 
-### Scena 1 — Titolo (0:00 – 0:16)
+### Scena 1 — Titolo (0:00 – 0:20)
 
-**Diapositiva.** Sfondo verde bosco con motivo a puntini; logo Riuso; titolo «Riuso» in Fraunces, sottotitolo «Mercatino dell'usato»; descrizione del tutorial; chip «Tema D · Vendita dell'usato», «PWA installabile e offline», «13 entità · 18 relazioni · 16 tabelle»; a destra la schermata Esplora in una finestra del browser e il dettaglio articolo su smartphone. In alto i badge «102 risorse offline» e «16 tabelle E/R». In basso: «Docente: Prof. Buccino · Anno scolastico 2026/2027».
+**Diapositiva.** Sfondo teal scuro con motivo a puntini; logo Riuso; titolo «Riuso» in Inter, sottotitolo «Mercatino dell'usato»; descrizione del tutorial (che cosa fa, come si usa con accesso e registrazione, il diagramma E/R); chip «Tema D · Vendita dell'usato», «PWA installabile e offline», «13 entità · 18 relazioni · 16 tabelle»; a destra la schermata Esplora in una finestra del browser e il dettaglio articolo su smartphone. In alto i badge «109 risorse offline» e «16 tabelle E/R». In basso: «Autore: Giulio Ottaviani · Docente: Prof. Buccino · a.s. 2026/2027».
 
 **Voce narrante.**
-> Benvenuti in Riuso, il mercatino dell'usato. Questo tutorial presenta il progetto di informatica per il tema D, la vendita dell'usato: vedremo che cosa fa l'app, come si usa e com'è fatto il diagramma Entità-Relazione alla base del database.
+> Benvenuti in Riuso, il mercatino dell'usato. Questo tutorial presenta il progetto di informatica per il tema D, la vendita dell'usato: vedremo che cosa fa l'app, come si usa accedendo con il proprio account o creandone uno nuovo, e com'è fatto il diagramma Entità-Relazione alla base del database.
 
 ---
 
-### Scena 2 — Che cos'è Riuso (0:16 – 0:52)
+### Scena 2 — Che cos'è Riuso (0:20 – 1:03)
 
-**Diapositiva.** Kicker «L'app in breve», titolo «Che cos'è Riuso». Punti: PWA che si installa dal browser; solo HTML, CSS e JavaScript; 11 viste in 5 sezioni; dati in `localStorage` in 16 collezioni; Service Worker con 102 risorse in cache. In basso i numeri chiave: 11 viste, 16 tabelle, 102 risorse offline, 7 account demo. A destra: schermata Esplora desktop e mobile, badge «Funziona offline».
+**Diapositiva.** Kicker «L'app in breve», titolo «Che cos'è Riuso». Punti: PWA che si installa dal browser; solo HTML, CSS e JavaScript; 13 viste (accesso, registrazione e 11 viste dell'app); accesso con email o username, password con hash e sale; dati in `localStorage` in 16 collezioni; Service Worker con 109 risorse in cache. In basso i numeri chiave: 13 viste, 16 tabelle, 109 risorse offline, 7 account demo. A destra: schermata Esplora desktop e mobile, badge «Funziona offline».
 
 **Voce narrante.**
-> Riuso è una web app progressiva, cioè una PWA: si installa sul telefono o sul computer direttamente dal browser, come un'app normale. È costruita con HTML, CSS e JavaScript, senza framework, e comprende undici viste, tra cui Esplora, Cerca, il dettaglio degli articoli, Vendi, Offerte, Ordini e la pagina Database. I dati sono salvati nel browser in sedici collezioni che seguono lo schema del database. Il Service Worker mette in cache centodue risorse, così l'app funziona anche offline.
+> Riuso è una web app progressiva, cioè una PWA: si installa sul telefono o sul computer direttamente dal browser, come un'app normale. È costruita con HTML, CSS e JavaScript, senza framework, e comprende tredici viste, tra cui l'accesso e la registrazione, Esplora, Cerca, il dettaglio degli articoli, Vendi, Offerte, Ordini e la pagina Database. Per entrare si usa uno dei sette account dimostrativi oppure si crea un nuovo account con email e password. I dati sono salvati nel browser in sedici collezioni che seguono lo schema del database. Il Service Worker mette in cache centonove risorse, così l'app funziona anche offline.
 
 ---
 
-### Scena 3 — Esplora e Cerca (0:52 – 1:13)
+### Scena 3 — Esplora e Cerca (1:03 – 1:24)
 
 **Diapositiva.** Titolo «Esplora e Cerca». Punti: griglia degli articoli disponibili; filtri per categoria, taglia, condizione e prezzo; ordinamento per recenti, prezzo, nome; ricerca testuale su titolo, descrizione, marca e colore; filtri attivi visibili e rimovibili. A destra: schermata Cerca desktop con la barra di ricerca, il pannello Filtri e la griglia dei risultati; accanto la versione mobile.
 
@@ -56,7 +57,7 @@
 
 ---
 
-### Scena 4 — Dettaglio, preferiti e offerte (1:13 – 1:38)
+### Scena 4 — Dettaglio, preferiti e offerte (1:24 – 1:50)
 
 **Diapositiva.** Titolo «Dettaglio, preferiti e offerte». Punti: galleria foto, prezzo, condizioni, taglia e venditore; azioni Preferiti, Fai un'offerta, Compra ora, Contatta; offerte ricevute e inviate (accetta, rifiuta, ritira); l'offerta accettata crea l'ordine. A destra: dettaglio articolo desktop e, in primo piano, la modale «Fai un'offerta»; etichetta «Offerta → tabella offerte».
 
@@ -65,7 +66,7 @@
 
 ---
 
-### Scena 5 — Comprare, spedire, recensire (1:38 – 2:03)
+### Scena 5 — Comprare, spedire, recensire (1:50 – 2:14)
 
 **Diapositiva.** Titolo «Comprare, spedire, recensire». Punti: checkout con indirizzo, metodo (carta o PayPal) e riepilogo costi; spedizione calcolata dal subtotale; stati dell'ordine in preparazione → spedito → consegnato; venditore spedisce con tracking, acquirente conferma la consegna; recensione da 1 a 5 stelle. A destra: modale di checkout e dettaglio ordine con timeline, articoli, spedizione, pagamento e recensione; etichetta «Spedizione calcolata dal subtotale».
 
@@ -74,25 +75,25 @@
 
 ---
 
-### Scena 6 — Vendere e gestire il profilo (2:03 – 2:27)
+### Scena 6 — Vendere e gestire il profilo (2:14 – 2:42)
 
-**Diapositiva.** Titolo «Vendere e gestire il profilo». Punti: Vendi con titolo, descrizione, prezzo, categoria, taglia; fino a 5 foto caricate dal dispositivo e compresse nel browser; Profilo con indirizzi, metodi di pagamento, taglie preferite, recensioni; 7 account dimostrativi e ripristino dei dati. A destra: modulo Vendi su desktop e su smartphone.
+**Diapositiva.** Titolo «Vendere e gestire il profilo». Punti: Vendi con titolo, descrizione, prezzo, categoria, taglia; fino a 5 foto caricate dal dispositivo e compresse nel browser; Profilo con indirizzi, metodi di pagamento, taglie preferite, recensioni; Aggiungi indirizzo e metodo (carta o PayPal), Esci dall'account; 7 account dimostrativi e ripristino dei dati iniziali. A destra: modulo Vendi su desktop e su smartphone.
 
 **Voce narrante.**
-> Con la pagina Vendi si pubblica un nuovo annuncio: titolo, descrizione, prezzo, categoria, taglia e fino a cinque foto caricate dal dispositivo, che vengono ridimensionate nel browser. Nel Profilo si trovano indirizzi, metodi di pagamento, taglie preferite e recensioni ricevute; si può anche cambiare account tra i sette dimostrativi e ripristinare i dati iniziali.
+> Con la pagina Vendi si pubblica un nuovo annuncio: titolo, descrizione, prezzo, categoria, taglia e fino a cinque foto caricate dal dispositivo, che vengono ridimensionate nel browser. Nel Profilo si trovano indirizzi, metodi di pagamento, taglie preferite e recensioni ricevute; da qui si può uscire dall'account per entrare con un altro utente, aggiungere un indirizzo o un metodo di pagamento e ripristinare i dati iniziali.
 
 ---
 
-### Scena 7 — Il database dentro l'app (2:27 – 2:46)
+### Scena 7 — Il database dentro l'app (2:42 – 3:01)
 
-**Diapositiva.** Titolo «Il database dentro l'app». Punti: 16 tabelle in una pagina dedicata; tipo E/R, descrizione, colonne e chiavi; celle PK/FK evidenziate; record aggiornati subito. A destra: due schemate della pagina Database — tabella `articoli` (entità) e tabella `foto` (entità debole, 59 record, chiave composta `(id_articolo, numero)`) — e un riquadro che spiega il legame tra modello e applicazione.
+**Diapositiva.** Titolo «Il database dentro l'app». Punti: 16 tabelle in una pagina dedicata; tipo E/R, descrizione, colonne e chiavi; celle PK/FK evidenziate; record aggiornati subito. A destra: due schermate della pagina Database — tabella `articoli` (entità) e tabella `foto` (entità debole, 59 record, chiave composta `(id_articolo, numero)`) — e un riquadro che spiega il legame tra modello e applicazione.
 
 **Voce narrante.**
 > La pagina Database rende visibile il modello dei dati: per ognuna delle sedici tabelle mostra il tipo previsto dal diagramma Entità-Relazione, le colonne con chiavi primarie ed esterne e tutti i record. È il modo più diretto per verificare che ogni azione dell'app, come un'offerta accettata, modifichi le tabelle giuste.
 
 ---
 
-### Scena 8 — Entità, relazioni e cardinalità (2:46 – 3:17)
+### Scena 8 — Entità, relazioni e cardinalità (3:01 – 3:31)
 
 **Diapositiva.** Kicker «Il diagramma E/R · 1 di 3», titolo «Entità, relazioni e cardinalità». Punti: notazione Chen (rettangoli = entità, rombi = relazioni, ellissi = attributi); 13 entità, 18 relazioni, 36 cardinalità; cardinalità `(min,max)` accanto a ogni entità; esempio Utente `(0,N)` — pubblica — `(1,1)` Articolo; versione sintetica, diagramma completo con 69 attributi e schema relazionale. A destra: diagramma E/R compatto con legenda.
 
@@ -101,7 +102,7 @@
 
 ---
 
-### Scena 9 — Relazioni N:M ed entità debole (3:17 – 3:40)
+### Scena 9 — Relazioni N:M ed entità debole (3:31 – 3:55)
 
 **Diapositiva.** Kicker «Il diagramma E/R · 2 di 3», titolo «Relazioni N:M ed entità debole». Punti: 3 relazioni N:M (preferisce, offre, taglie preferite) con i loro attributi (`data_aggiunta`; `id_offerta`, `importo`, `data_ora`, `stato`); nello schema relazionale diventano tabelle; Foto è un'entità debole (doppio rettangolo); relazione identificante possiede e chiave parziale `numero` → PK `(id_articolo, numero)`. A destra: ingrandimento del diagramma con Utente, Articolo, Taglia, Foto, le relazioni N:M e gli attributi di relazione in ambra.
 
@@ -110,7 +111,7 @@
 
 ---
 
-### Scena 10 — La generalizzazione MetodoPagamento (3:40 – 3:53)
+### Scena 10 — La generalizzazione MetodoPagamento (3:55 – 4:08)
 
 **Diapositiva.** Kicker «Il diagramma E/R · 3 di 3», titolo «La generalizzazione MetodoPagamento». Punti: superclasse MetodoPagamento (`id_metodo`, intestatario, predefinito); sottoclassi Carta (circuito, ultime4, scadenze) e PayPal (`email_paypal`); generalizzazione totale ed esclusiva; nello schema `carte` e `paypal` con PK/FK `id_metodo`. A destra: ingrandimento del triangolo ISA con MetodoPagamento, Carta e PayPal, due schede con gli attributi delle sottoclassi e la nota «Totale ed esclusiva».
 
@@ -119,9 +120,9 @@
 
 ---
 
-### Scena 11 — Dalle tabelle alla PWA (3:53 – 4:22)
+### Scena 11 — Dalle tabelle alla PWA (4:08 – 4:36)
 
-**Diapositiva.** Kicker «Conclusione», titolo «Dalle tabelle alla PWA». Punti: relazioni 1:N → chiavi esterne; N:M → tabelle proprie; generalizzazione → sottoclassi con la stessa chiave; Foto con chiave composta; online su GitHub Pages, installabile e offline; PDF, README e video completano il progetto. A destra: schema relazionale completo delle 16 tabelle e riquadro verde «Grazie per l'attenzione! — PDF · README · Video».
+**Diapositiva.** Kicker «Conclusione», titolo «Dalle tabelle alla PWA». Punti: relazioni 1:N → chiavi esterne; N:M → tabelle proprie; generalizzazione → sottoclassi con la stessa chiave; Foto con chiave composta; online su GitHub Pages, installabile e offline; PDF, README e video completano il progetto. A destra: schema relazionale completo delle 16 tabelle e riquadro teal «Grazie per l'attenzione! — PDF · README · Video».
 
 **Voce narrante.**
 > Infine, dall'Entità-Relazione si ricavano le sedici tabelle dello schema relazionale: le relazioni uno a molti diventano chiavi esterne, le relazioni molti a molti diventano tabelle proprie e l'ereditarietà si traduce in due sottoclassi con la stessa chiave. Riuso è pubblicata su GitHub Pages, è installabile e funziona offline; il documento PDF, il README e questo video completano il progetto. Grazie per l'attenzione!
@@ -130,9 +131,9 @@
 
 ## 3. Note di realizzazione
 
-- **Diapositive:** 11 diapositive 1920×1080 disegnate in HTML/CSS con i caratteri del progetto (Fraunces e Inter) e i colori del design system di Riuso; le schermate dell'app e i diagrammi (compatto, dettagli E/R, schema relazionale) provengono da `docs/`.
+- **Diapositive:** 11 diapositive 1920×1080 disegnate in HTML/CSS con il carattere Inter e il tema di Riuso 2.0 (fondo chiaro, accento teal `#007782`, titolo su fondo teal scuro); le schermate dell'app e i diagrammi (compatto, dettagli E/R, schema relazionale) provengono da `docs/`.
 - **Voce:** una traccia audio WAV per ciascuna scena, generata con sintesi vocale italiana (voce *Microsoft Elsa Desktop*, SAPI), a velocità leggermente sostenuta; ciascuna traccia è stata normalizzata a circa −16 LUFS (picco massimo −1,5 dBTP) e separata dalla scena successiva con brevi pause (0,4–0,5 s, più lunghe all'inizio e alla fine).
-- **Montaggio:** ogni scena è un fermo immagine con dissolvenza in entrata e in uscita (0,3 s; 0,55 s in apertura, 0,95 s in chiusura) e la relativa voce; le 11 scene sono unite in un unico flusso H.264/AAC a 25 fps con `faststart` per la riproduzione web. Risoluzione 1920×1080, audio AAC stereo 48 kHz 192 kbps, durata complessiva 4:22, file circa 35 MB.
+- **Montaggio:** ogni scena è un fermo immagine con dissolvenza in entrata e in uscita (0,3 s; 0,55 s in apertura, 0,95 s in chiusura) e la relativa voce; le 11 scene sono unite in un unico flusso H.264/AAC a 25 fps con `faststart` per la riproduzione web. Risoluzione 1920×1080, audio AAC stereo 48 kHz 192 kbps, durata complessiva 4:37, file circa 35 MB.
 - **Perché la voce è sintetica:** il video è stato prodotto con strumenti automatici di sintesi vocale; la scelta è dichiarata nel README, nel documento PDF e in questa nota.
 - **Riferimenti:** il testo del video è coerente con il documento PDF (`docs/Documento_Riuso.pdf`), con il diagramma E/R (`docs/diagramma-er.png`) e con il codice dell'app.
 

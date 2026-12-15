@@ -39,7 +39,7 @@ Riuso è una **web app progressiva (PWA) installabile** per vendere, cercare e c
 
 Ogni anno molti oggetti ancora in buone condizioni restano inutilizzati: capi di abbigliamento, scarpe, borse, libri, complementi d'arredo. **Riuso** dà loro una seconda vita: chi non li usa più li pubblica con foto, descrizione, categoria e taglia; chi li cerca li esplora, li salva tra i preferiti, fa un'offerta o compra subito, scegliendo indirizzo e metodo di pagamento. Il venditore gestisce le offerte ricevute, spedisce gli ordini e riceve recensioni.
 
-Il nome **Riuso** è corto e italiano, il sottotitolo *«Mercatino dell'usato»* spiega subito il servizio. L'identità visiva è calda e artigianale (carta crema, verde bosco, terracotta, ambra), con i caratteri **Fraunces** per i titoli e **Inter** per i testi.
+Il nome **Riuso** è corto e italiano, il sottotitolo *«Mercatino dell'usato»* spiega subito il servizio. L'identità visiva segue uno stile **pulito e orientato ai prodotti**, ispirato ai marketplace come Vinted: sfondi bianchi e grigi neutri, accento **teal** (`#007782`), angoli contenuti, foto grandi e protagonisti, schede prodotto essenziali (prezzo, titolo, taglia, condizioni, venditore) e tipografia **Inter**. Le foto sono reali (Unsplash) e sono state usate anche per gli avatar degli utenti, le copertine delle categorie e la schermata di accesso.
 
 **Obiettivi della traccia e come sono stati raggiunti**
 
@@ -48,13 +48,14 @@ Il nome **Riuso** è corto e italiano, il sottotitolo *«Mercatino dell'usato»*
 | Tema D «Vendita dell'usato» | Mercatino online di seconda mano, in italiano |
 | Database documentato con diagramma E/R | 13 entità, 18 relazioni, 3 relazioni N:M, 1 entità debole, 1 generalizzazione; diagramma completo, compatto e schema relazionale |
 | Dati organizzati secondo l'E/R | 16 collezioni in `data.js`, gestite dall'API `DB` in `db.js` ed esplorabili dalla pagina **Database** dell'app |
-| PWA installabile con almeno 3 pagine | 11 viste (Esplora, Cerca, Dettaglio articolo, Vendi, Preferiti, Offerte, Ordini, Dettaglio ordine, Profilo, Profilo venditore, Database), manifest e Service Worker con funzionamento offline |
+| PWA installabile con almeno 3 pagine | 13 viste: 11 dell'app (Esplora, Cerca, Dettaglio articolo, Vendi, Preferiti, Offerte, Ordini, Dettaglio ordine, Profilo, Profilo venditore, Database) più **Accedi** e **Crea account**, con manifest e Service Worker per l'uso offline |
 | Repository pubblico, README, app online | Repository GitHub + GitHub Pages |
 | Documento PDF e video tutorial 3–5 min | `docs/Documento_Riuso.pdf` e `video/Tutorial_Riuso.mp4` |
 
 ## Funzionalità
 
-- **Esplora** — elenco degli articoli disponibili con filtri per categoria, taglia, condizione e prezzo, ordinamento (recenti, prezzo, nome) e schede con foto, prezzo, taglia e venditore.
+- **Accesso e registrazione** — senza sessione l'app mostra la schermata **Accedi / Crea account** e nasconde la navigazione. Si entra con email o username e password; in fase di registrazione vengono controllati nome, cognome, username, città, password (almeno 8 caratteri con lettera e numero, ripetuta) ed **email** (deve contenere la `@` e un dominio con estensione valida, ad esempio `.com`, `.it`, `.net`), con messaggi di errore specifici campo per campo. Le password non sono mai salvate in chiaro: si memorizza un hash **SHA-256 con sale** diverso per ogni utente. Dalla schermata di accesso si può entrare anche con un clic in uno dei **7 account dimostrativi** (password demo `Riuso2026`).
+- **Esplora** — homepage con ricerca immediata (nella hero e nell'header), cinque categorie con foto reali, articoli disponibili con schede foto/prezzo/titolo/taglia/condizioni/venditore, sezione «Scelte per le tue taglie» e ultimi arrivi.
 - **Cerca** — ricerca testuale su titolo, descrizione, marca e colore, combinata con i filtri; filtri attivi riepilogati in chip rimovibili.
 - **Dettaglio articolo** — galleria fotografica con più immagini e miniature, descrizione, condizioni, taglia, categoria, scheda del venditore, articoli simili e azioni: *Preferiti*, *Fai un'offerta*, *Compra ora*, *Contatta*.
 - **Vendi** — pubblicazione di un nuovo articolo con titolo, descrizione, prezzo, condizione, marca, colore, categoria, taglia e fino a 5 foto caricate dal dispositivo (ridimensionate nel browser e salvate come data URL JPEG).
@@ -62,7 +63,7 @@ Il nome **Riuso** è corto e italiano, il sottotitolo *«Mercatino dell'usato»*
 - **Offerte** — offerta su un articolo; il venditore può accettarla o rifiutarla, l'acquirente può ritirarla. L'accettazione genera l'ordine e la spedizione.
 - **Ordini e pagamenti** — checkout con indirizzo e metodo di pagamento (carta o PayPal), spedizione calcolata dal subtotale, ordini come acquirente e come venditore, avanzamento di stato *in preparazione → spedito → consegnato*, dettaglio con pagamento, spedizione e codice di tracking.
 - **Recensioni** — dopo la consegna l'acquirente recensisce l'ordine (1–5 stelle + testo); le recensioni compaiono sul profilo del venditore.
-- **Profilo** — dati e statistiche, indirizzi, metodi di pagamento, taglie preferite personalizzabili, recensioni ricevute, cambio account dimostrativo e ripristino dei dati iniziali.
+- **Profilo** — dati e statistiche, taglie preferite personalizzabili, recensioni ricevute, **aggiunta di indirizzi di spedizione** (via, civico, CAP di 5 cifre, città, provincia di 2 lettere) e **metodi di pagamento** (carta con controllo del numero tramite algoritmo di Luhn e scadenza, salvando solo le ultime 4 cifre; PayPal con email validata con @ e dominio), uscita dall'account (*Esci*) e ripristino dei dati iniziali. Un account appena creato parte senza indirizzi né metodi: il checkout lo invita ad aggiungerli dal Profilo.
 - **Database** — browser delle 16 tabelle dello schema: descrizione, tipo previsto dall'E/R, colonne con chiavi PK/FK e tutti i record.
 
 **Regole applicative principali**
@@ -115,18 +116,20 @@ Lo schema completo con tutte le colonne, le chiavi e le note è in [`docs/schema
 
 - **Tecnologie**: HTML5, CSS3 e JavaScript vanilla, senza framework né passaggi di build.
 - **Architettura**: `index.html` (shell, sprite delle icone SVG, modali, toast), `app.js` (router hash, viste, form, eventi, PWA), `db.js` (API `window.DB` per leggere e scrivere le 16 collezioni), `data.js` (dataset dimostrativo e `RIUSO_SCHEMA`).
-- **Persistenza**: `localStorage` (chiave `riuso_db_v1`); al primo avvio viene caricato il dataset dimostrativo.
-- **PWA**: `manifest.webmanifest` con nome, colori, icone 192/512/maskable, `display: standalone`, scorciatoie e `start_url` relativo; Service Worker (`sw.js`) che alla prima visita mette in cache 102 risorse (pagina, stili, script, font, icone e tutte le foto) e serve l'app anche offline.
+- **Persistenza**: `localStorage` con tre chiavi: `riuso_db_v1` (le 16 collezioni, versione 2 dello schema), `riuso_sessione_v1` (l'utente che ha effettuato l'accesso) e la cache del Service Worker. Al primo avvio viene caricato il dataset dimostrativo; eventuali dati della versione precedente vengono migrati automaticamente (hash aggiornati e sessione chiusa).
+- **PWA**: `manifest.webmanifest` con nome, colori (`theme_color` `#007782`), icone 192/512/maskable, `display: standalone`, scorciatoie e `start_url` relativo; Service Worker (`sw.js`, cache `riuso-v2`) che alla prima visita mette in cache **109 risorse** (pagina, stili, script, font, icone, foto degli articoli e avatar) e serve l'app anche offline.
 - **Compatibilità GitHub Pages**: tutti i percorsi sono relativi, il routing usa l'hash (`#/pagina`), è presente il file `.nojekyll`.
 - **Responsive e accessibilità**: navigazione superiore su desktop (Esplora, Cerca, Vendi, Preferiti, Offerte, Ordini, Database + chip utente) e inferiore su mobile (Esplora, Cerca, Vendi, Attività, Profilo); skip-link, `aria-label`, focus visibile, modali chiuse con Esc, messaggi toast. Nessuno scorrimento orizzontale da 360 px in su.
 - **Installazione**: su Chrome/Edge desktop o Android si usa il pulsante **Installa** nell'header (quando il browser lo propone) o l'icona di installazione nella barra dell'indirizzo; su iOS: Condividi → *Aggiungi a Home*.
 
 ### Schermate
 
-Le schermate finali (13 desktop + 8 mobile) sono in [`docs/screenshots/`](docs/screenshots):
+Le schermate finali (15 desktop + 10 mobile) sono in [`docs/screenshots/`](docs/screenshots):
 
 | Desktop | Mobile |
 |---|---|
+| `00-accedi.jpg` — Accesso | `m-00-accedi.jpg` |
+| `00b-registrati.jpg` — Crea account | `m-00b-registrati.jpg` |
 | `01-esplora.jpg` — Esplora | `m-01-esplora.jpg` |
 | `02-cerca.jpg` — Cerca | `m-02-cerca.jpg` |
 | `03-dettaglio.jpg` — Dettaglio articolo | `m-03-dettaglio.jpg` |
@@ -141,30 +144,37 @@ Le schermate finali (13 desktop + 8 mobile) sono in [`docs/screenshots/`](docs/s
 | `12-venditore.jpg` — Profilo venditore | |
 | `13-modale-checkout.jpg` — Modale checkout | |
 
-## Come si usa (dati dimostrativi)
+## Come si usa (accesso, registrazione e dati dimostrativi)
 
-Non c'è un backend né un login: l'app simula la sessione con **7 account dimostrativi**, selezionabili dal menu del chip utente in alto a destra (o dal Profilo). L'account predefinito è **Giulia Rossi (U01)**.
+L'app non ha un server: account, password (come hash con sale) e dati restano nel browser (`localStorage`). **Per usare Riuso bisogna accedere o creare un account**: senza sessione si vede la schermata *Accedi*, con la scheda *Crea account* per registrarsi. Uscire dall'account si fa dal **Profilo → Esci dall'account**; dopo il logout si può entrare con un altro utente o crearne uno nuovo.
 
-| Account | Utente | Città |
-|---|---|---|
-| U01 | Giulia Rossi *(predefinito)* | Rimini |
-| U02 | Marco Bianchi | Bologna |
-| U03 | Sara Conti | Milano |
-| U04 | Luca Ferrari | Verona |
-| U05 | Elena Greco | Firenze |
-| U06 | Davide Romano | Torino |
-| U07 | Chiara Marino | Ravenna |
+Si può accedere in tre modi:
+
+1. **Account dimostrativo con un clic** — nella schermata di accesso la sezione *Account dimostrativi* elenca i 7 utenti del dataset; un clic entra subito come quell'utente.
+2. **Email o username + password** — per gli account dimostrativi la password è **`Riuso2026`** (ad esempio `giulia.rossi@example.it` oppure `giulia.rossi`).
+3. **Nuovo account** — scheda *Crea account*: nome, cognome, username, email (con `@` e dominio, es. `.com` o `.it`), città, password (almeno 8 caratteri con una lettera e un numero) e conferma. Dopo la registrazione si entra subito e, dal Profilo, si possono aggiungere indirizzo di spedizione e metodo di pagamento per poter comprare.
+
+| Account | Utente | Email dimostrativa | Città |
+|---|---|---|---|
+| U01 | Giulia Rossi | `giulia.rossi@example.it` | Rimini |
+| U02 | Marco Bianchi | `marco.bianchi@example.it` | Bologna |
+| U03 | Sara Conti | `sara.conti@example.it` | Milano |
+| U04 | Luca Ferrari | `luca.ferrari@example.it` | Verona |
+| U05 | Elena Greco | `elena.greco@example.it` | Firenze |
+| U06 | Davide Romano | `davide.romano@example.it` | Torino |
+| U07 | Chiara Marino | `chiara.marino@example.it` | Ravenna |
 
 **Percorso dimostrativo suggerito**
 
-1. Apri **Esplora**, filtra per categoria o taglia e apri un articolo disponibile (ad esempio *Giacca in pelle nera*).
-2. Aggiungi l'articolo ai **Preferiti** o invia un'**offerta** dal pulsante *Fai un'offerta*.
-3. Cambia account in **Sara Conti (U03)** o in un altro venditore dell'articolo scelto: in **Offerte → Ricevute** accetta l'offerta (viene creato l'ordine e la spedizione) oppure prova *Compra ora* come acquirente.
-4. In **Ordini** apri il nuovo ordine: come venditore premi *Segna come spedito*, poi torna all'acquirente e premi *Conferma consegna*; infine lascia una **recensione**.
-5. Vai su **Vendi** per pubblicare un annuncio con foto; su **Database** per esplorare le 16 tabelle e vedere riflesse le modifiche.
-6. Per tornare ai dati iniziali: **Profilo → Ripristina dati dimostrativi** (la sessione torna a Giulia Rossi).
+1. Apri l'app: si parte da **Accedi**. Entra con un account demo (un clic su *Giulia Rossi*) oppure crea un nuovo account compilando il modulo di registrazione e prova le validazioni di email e password.
+2. In **Esplora**, usa la ricerca (hero o header), filtra per categoria o taglia e apri un articolo disponibile (ad esempio *Giacca in pelle nera*).
+3. Aggiungi l'articolo ai **Preferiti** o invia un'**offerta** dal pulsante *Fai un'offerta*.
+4. Dal **Profilo → Esci dall'account** entra come **Sara Conti (U03)** o come venditore dell'articolo scelto: in **Offerte → Ricevute** accetta l'offerta (viene creato l'ordine e la spedizione) oppure prova *Compra ora* come acquirente.
+5. In **Ordini** apri il nuovo ordine: come venditore premi *Spedisci ordine*, poi torna all'acquirente e premi *Conferma consegna*; infine lascia una **recensione**.
+6. Vai su **Vendi** per pubblicare un annuncio con foto (fino a 5); su **Database** per esplorare le 16 tabelle e vedere riflesse le modifiche. Se hai creato un nuovo account, dal **Profilo** aggiungi prima un indirizzo e un metodo di pagamento (carta o PayPal).
+7. Per tornare ai dati iniziali: **Profilo → Reimposta dati demo** (gli account creati vengono eliminati, la sessione viene chiusa e si torna alla schermata di accesso).
 
-> I dati sono salvati solo nel browser su cui usi l'app (`localStorage`). Le foto caricate con «Vendi» sono ridimensionate nel browser e salvate come data URL JPEG.
+> I dati sono salvati solo nel browser su cui usi l'app (`localStorage`). Le foto caricate con «Vendi» sono ridimensionate nel browser e salvate come data URL JPEG. Le password non vengono mai memorizzate in chiaro.
 
 ## Struttura del repository
 
@@ -172,19 +182,21 @@ Non c'è un backend né un login: l'app simula la sessione con **7 account dimos
 riuso/
 ├── index.html                  shell dell'app, sprite icone SVG, modali e toast
 ├── manifest.webmanifest        manifest PWA (nome, icone, colori, scorciatoie)
-├── sw.js                       Service Worker (precache di 102 risorse, offline)
+├── sw.js                       Service Worker (precache di 109 risorse, offline)
 ├── .nojekyll                   evita l'elaborazione Jekyll su GitHub Pages
 ├── README.md                   questo file
 ├── assets/
-│   ├── css/styles.css          design system, stili delle viste e responsive (~4.300 righe)
+│   ├── css/styles.css          design system, tema ispirato a Vinted, stili delle viste e responsive
 │   ├── js/data.js              dataset dimostrativo + RIUSO_SCHEMA (16 tabelle)
-│   ├── js/db.js                API window.DB (persistenza, query, azioni sui dati)
-│   ├── js/app.js               router hash, viste, form, modali, PWA
-│   ├── fonts/                  Fraunces e Inter (licenza SIL OFL)
+│   ├── js/db.js                API window.DB (persistenza, autenticazione, validazioni, query, azioni sui dati)
+│   ├── js/app.js               router hash, viste (incluse Accedi e Crea account), form, modali, PWA
+│   ├── fonts/                  Inter e Fraunces (licenza SIL OFL)
 │   ├── icons/                  logo SVG, icone PWA 192/512/maskable, apple-touch, favicon
-│   └── img/prodotti/           86 immagini: 27 articoli con foto, varianti e miniature
+│   └── img/
+│       ├── prodotti/           86 immagini: 27 articoli con foto, varianti e miniature
+│       └── avatar/             7 foto reali dei profili dimostrativi (U01…U07)
 ├── docs/
-│   ├── Documento_Riuso.pdf     documento di progetto (21 pagine)
+│   ├── Documento_Riuso.pdf     documento di progetto (24 pagine)
 │   ├── diagramma-er.svg/.png           diagramma E/R completo (notazione Chen)
 │   ├── diagramma-er-compatto.svg/.png  diagramma E/R solo entità e relazioni
 │   ├── schema-relazionale.svg/.png     schema logico delle 16 tabelle
@@ -221,26 +233,27 @@ Durante lo sviluppo l'applicazione è stata verificata con test automatici in Ch
 
 | Verifica | Esito | Cosa controlla |
 |---|---|---|
-| Test end-to-end | **99 superati, 0 falliti** | Router e viste, filtri e ricerca, preferiti, offerte (invio, accetta, rifiuta, ritirata), checkout, spedizione e consegna, recensione, pubblicazione articolo con foto, cambio utente, pagina Database, ripristino dati |
-| Test mobile | **14 superati, 0 falliti** | Navigazione inferiore, filtri, modali e azioni principali su viewport da smartphone |
-| Layout e overflow | **0 overflow** | Nessuno scorrimento orizzontale su 14 rotte per 5 larghezze (360, 390, 768, 1024, 1366 px) |
-| Coerenza classi CSS | **OK** | Ogni classe usata da `app.js` esiste in `styles.css` |
+| Test accesso e registrazione | **68 superati, 0 falliti** | Gate senza sessione, login con email/username e password, errori su credenziali e formato email, logout, persistenza sessione, validazione campo per campo di email (`@`, dominio, estensione), username e password, registrazione nuovo account (U08), assenza di duplicati, aggiunta indirizzo e carta/PayPal (Luhn, scadenza, email PayPal), primo acquisto del nuovo utente, reset e migrazione dei dati |
+| Test end-to-end | **106 superati, 0 falliti** | Router e viste, ricerca da hero e header, filtri e ricerca, preferiti, offerte (invio, accetta, rifiuta, ritirata), checkout, spedizione e consegna, recensione, pubblicazione articolo con foto, cambio utente, pagina Database, ripristino dati, PWA offline |
+| Test mobile | **14 superati, 0 falliti** | Navigazione inferiore, filtri, modali e azioni principali su viewport da smartphone (390×844) |
+| Layout e overflow | **0 overflow** | Nessuno scorrimento orizzontale su 16 rotte (14 dell'app + Accedi e Registrati) per 5 larghezze (360, 390, 768, 1024, 1366 px) |
+| Coerenza classi CSS | **OK** | Le classi usate da `app.js` esistono in `styles.css` |
 | Sintassi JavaScript | **OK** | `node --check` su `data.js`, `db.js`, `app.js`, `sw.js` |
-| Dati e integrità | **OK** | Conteggi delle 16 collezioni, ordini con 1 o 2 articoli, disponibilità coerente con `id_ordine`, riferimenti FK validi, foto per tutti gli articoli |
-| PWA | **OK** | Manifest valido, Service Worker registrato, 102 risorse in precache, navigazione offline con fallback su `index.html`, percorsi relativi |
+| Dati e integrità | **OK** | Conteggi delle 16 collezioni, ordini con 1 o 2 articoli, disponibilità coerente con `id_ordine`, riferimenti FK validi, foto per tutti gli articoli, password solo come hash `sha256$sale$…` |
+| PWA | **OK** | Manifest valido, Service Worker registrato, 109 risorse in precache, navigazione offline con fallback su `index.html`, percorsi relativi |
 
-I test automatici sono stati eseguiti in locale durante lo sviluppo; gli script e i relativi esiti sono riassunti nel capitolo 9 del documento PDF.
+I test automatici (Puppeteer/Chrome headless) sono stati eseguiti in locale durante lo sviluppo; gli script e i relativi esiti sono riassunti nel capitolo 9 del documento PDF.
 
 ## Documento, video e diario
 
-- **Documento PDF** — [`docs/Documento_Riuso.pdf`](docs/Documento_Riuso.pdf): 21 pagine A4 con copertina, scheda del progetto, indice, tema, requisiti, diagramma E/R completo e compatto, ingrandimenti, glossario di entità e attributi, tabella delle 18 relazioni con cardinalità e traduzione logica, schema relazionale, architettura dell'app, schermate desktop e mobile, test, conclusioni, diario di bordo e crediti.
-- **Video tutorial** — [`video/Tutorial_Riuso.mp4`](video/Tutorial_Riuso.mp4) (circa 4 minuti, 1920×1080): cosa fa l'app, come si usa, com'è fatto il diagramma E/R. Il copione è in [`video/script.md`](video/script.md). La voce narrante è **sintetica** (sintesi vocale in italiano).
+- **Documento PDF** — [`docs/Documento_Riuso.pdf`](docs/Documento_Riuso.pdf): documento A4 (pagine landscape per i diagrammi) con copertina, scheda del progetto, indice, tema, requisiti, diagramma E/R completo e compatto, ingrandimenti, glossario di entità e attributi, tabella delle 18 relazioni con cardinalità e traduzione logica, schema relazionale, architettura dell'app, accesso e registrazione, schermate desktop e mobile, test, conclusioni, diario di bordo e crediti.
+- **Video tutorial** — [`video/Tutorial_Riuso.mp4`](video/Tutorial_Riuso.mp4) (4 minuti e 37 secondi, 1920×1080): cosa fa l'app, come si usa, com'è fatto il diagramma E/R. Il copione è in [`video/script.md`](video/script.md). La voce narrante è **sintetica** (sintesi vocale in italiano).
 - **Diario di bordo** — [`docs/diario-di-bordo.md`](docs/diario-di-bordo.md): tappe della traccia, log settimanali, difficoltà e conclusioni.
 
 ## Crediti, licenze e note
 
-- **Foto degli articoli**: immagini dimostrative da [Unsplash](https://unsplash.com) (licenza Unsplash), scaricate in locale e ottimizzate in più varianti.
-- **Caratteri**: Fraunces e Inter, distribuiti con [SIL Open Font License](https://openfontlicense.org/).
+- **Foto**: immagini reali da [Unsplash](https://unsplash.com) (licenza Unsplash) per gli articoli, gli avatar dei profili dimostrativi e le copertine delle categorie, scaricate in locale e ottimizzate in più varianti.
+- **Caratteri**: Inter e Fraunces, distribuiti con [SIL Open Font License](https://openfontlicense.org/). L'interfaccia usa Inter; i file di Fraunces restano inclusi nel progetto.
 - **Icone**: sprite SVG e logo realizzati a mano per il progetto.
 - **Voce del video**: sintesi vocale in italiano (voce sintetica); le diapositive e le schermate sono dell'app Riuso.
 - **Sviluppo**: il progetto è stato realizzato con l'assistenza di strumenti di intelligenza artificiale, con verifica e revisione di codice, diagrammi, test e contenuti. Il presente README e il documento PDF sono stati aggiornati il 15/12/2026.
