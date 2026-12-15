@@ -1,0 +1,56 @@
+{
+  "name": "Riuso — Mercatino dell'usato",
+  "short_name": "Riuso",
+  "description": "Il mercatino dell'usato semplice e sostenibile: scopri articoli di seconda mano, fai offerte, compra e vendi. Funziona anche offline.",
+  "lang": "it",
+  "dir": "ltr",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#F6F1E7",
+  "theme_color": "#1F5A45",
+  "categories": ["shopping", "lifestyle"],
+  "icons": [
+    {
+      "src": "assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Cerca articoli",
+      "short_name": "Cerca",
+      "url": "./#/cerca",
+      "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Vendi un articolo",
+      "short_name": "Vendi",
+      "url": "./#/vendi",
+      "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "I miei preferiti",
+      "short_name": "Preferiti",
+      "url": "./#/attivita/preferiti",
+      "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}

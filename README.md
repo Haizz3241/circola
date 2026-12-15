@@ -1,0 +1,250 @@
+# Riuso — Mercatino dell'usato
+
+**Progetto individuale di informatica · Classe 5G · Tema D «Vendita dell'usato»**
+Autore: **Giulio Ottaviani** · Anno scolastico 2026/2027 · Docente: Prof. Buccino
+
+Riuso è una **web app progressiva (PWA) installabile** per vendere, cercare e comprare oggetti di seconda mano. Il progetto parte dalla progettazione di una base di dati completa (diagramma Entità-Relazione con 13 entità, 18 relazioni, 3 relazioni N:M, 1 entità debole e 1 generalizzazione) e arriva a un'applicazione funzionante, pubblicata online e utilizzabile anche offline.
+
+| | |
+|---|---|
+| **App online (GitHub Pages)** | https://haizz3241.github.io/riuso/ |
+| **Repository GitHub** | https://github.com/Haizz3241/riuso |
+| **Documento PDF** | [`docs/Documento_Riuso.pdf`](docs/Documento_Riuso.pdf) |
+| **Diagramma E/R completo** | [`docs/diagramma-er.svg`](docs/diagramma-er.svg) · [`docs/diagramma-er.png`](docs/diagramma-er.png) |
+| **Diagramma E/R compatto** | [`docs/diagramma-er-compatto.svg`](docs/diagramma-er-compatto.svg) · [`docs/diagramma-er-compatto.png`](docs/diagramma-er-compatto.png) |
+| **Schema relazionale (16 tabelle)** | [`docs/schema-relazionale.svg`](docs/schema-relazionale.svg) · [`docs/schema-relazionale.png`](docs/schema-relazionale.png) |
+| **Video tutorial (3–5 min)** | [`video/Tutorial_Riuso.mp4`](video/Tutorial_Riuso.mp4) · copione in [`video/script.md`](video/script.md) |
+| **Diario di bordo** | [`docs/diario-di-bordo.md`](docs/diario-di-bordo.md) |
+
+![Schermata di Esplora](docs/screenshots/01-esplora.jpg)
+
+---
+
+## Indice
+
+- [Il tema e l'idea](#il-tema-e-lidea)
+- [Funzionalità](#funzionalità)
+- [Database e diagramma E/R](#database-e-diagramma-er)
+- [L'applicazione PWA](#lapplicazione-pwa)
+- [Come si usa (dati dimostrativi)](#come-si-usa-dati-dimostrativi)
+- [Struttura del repository](#struttura-del-repository)
+- [Eseguire il progetto in locale](#eseguire-il-progetto-in-locale)
+- [Test e verifiche](#test-e-verifiche)
+- [Documento, video e diario](#documento-video-e-diario)
+- [Crediti, licenze e note](#crediti-licenze-e-note)
+
+---
+
+## Il tema e l'idea
+
+Ogni anno molti oggetti ancora in buone condizioni restano inutilizzati: capi di abbigliamento, scarpe, borse, libri, complementi d'arredo. **Riuso** dà loro una seconda vita: chi non li usa più li pubblica con foto, descrizione, categoria e taglia; chi li cerca li esplora, li salva tra i preferiti, fa un'offerta o compra subito, scegliendo indirizzo e metodo di pagamento. Il venditore gestisce le offerte ricevute, spedisce gli ordini e riceve recensioni.
+
+Il nome **Riuso** è corto e italiano, il sottotitolo *«Mercatino dell'usato»* spiega subito il servizio. L'identità visiva è calda e artigianale (carta crema, verde bosco, terracotta, ambra), con i caratteri **Fraunces** per i titoli e **Inter** per i testi.
+
+**Obiettivi della traccia e come sono stati raggiunti**
+
+| Obiettivo | Risultato |
+|---|---|
+| Tema D «Vendita dell'usato» | Mercatino online di seconda mano, in italiano |
+| Database documentato con diagramma E/R | 13 entità, 18 relazioni, 3 relazioni N:M, 1 entità debole, 1 generalizzazione; diagramma completo, compatto e schema relazionale |
+| Dati organizzati secondo l'E/R | 16 collezioni in `data.js`, gestite dall'API `DB` in `db.js` ed esplorabili dalla pagina **Database** dell'app |
+| PWA installabile con almeno 3 pagine | 11 viste (Esplora, Cerca, Dettaglio articolo, Vendi, Preferiti, Offerte, Ordini, Dettaglio ordine, Profilo, Profilo venditore, Database), manifest e Service Worker con funzionamento offline |
+| Repository pubblico, README, app online | Repository GitHub + GitHub Pages |
+| Documento PDF e video tutorial 3–5 min | `docs/Documento_Riuso.pdf` e `video/Tutorial_Riuso.mp4` |
+
+## Funzionalità
+
+- **Esplora** — elenco degli articoli disponibili con filtri per categoria, taglia, condizione e prezzo, ordinamento (recenti, prezzo, nome) e schede con foto, prezzo, taglia e venditore.
+- **Cerca** — ricerca testuale su titolo, descrizione, marca e colore, combinata con i filtri; filtri attivi riepilogati in chip rimovibili.
+- **Dettaglio articolo** — galleria fotografica con più immagini e miniature, descrizione, condizioni, taglia, categoria, scheda del venditore, articoli simili e azioni: *Preferiti*, *Fai un'offerta*, *Compra ora*, *Contatta*.
+- **Vendi** — pubblicazione di un nuovo articolo con titolo, descrizione, prezzo, condizione, marca, colore, categoria, taglia e fino a 5 foto caricate dal dispositivo (ridimensionate nel browser e salvate come data URL JPEG).
+- **Preferiti** — articoli salvati dall'utente con data di aggiunta e rimozione rapida.
+- **Offerte** — offerta su un articolo; il venditore può accettarla o rifiutarla, l'acquirente può ritirarla. L'accettazione genera l'ordine e la spedizione.
+- **Ordini e pagamenti** — checkout con indirizzo e metodo di pagamento (carta o PayPal), spedizione calcolata dal subtotale, ordini come acquirente e come venditore, avanzamento di stato *in preparazione → spedito → consegnato*, dettaglio con pagamento, spedizione e codice di tracking.
+- **Recensioni** — dopo la consegna l'acquirente recensisce l'ordine (1–5 stelle + testo); le recensioni compaiono sul profilo del venditore.
+- **Profilo** — dati e statistiche, indirizzi, metodi di pagamento, taglie preferite personalizzabili, recensioni ricevute, cambio account dimostrativo e ripristino dei dati iniziali.
+- **Database** — browser delle 16 tabelle dello schema: descrizione, tipo previsto dall'E/R, colonne con chiavi PK/FK e tutti i record.
+
+**Regole applicative principali**
+
+- Un articolo è disponibile se e solo se `id_ordine` è `NULL`.
+- Stati dell'ordine: `in preparazione`, `spedito`, `consegnato`. Il venditore può spedire un ordine in preparazione; l'acquirente può confermare la consegna di un ordine spedito e poi recensirlo.
+- Stati dell'offerta: `in attesa`, `accettata`, `rifiutata`, `ritirata`.
+- Costo di spedizione in base al subtotale: **4,90 €** sotto 20 €, **5,90 €** da 20 €, **6,90 €** da 50 €, **14,90 €** da 100 € in su.
+
+## Database e diagramma E/R
+
+Il diagramma è in **notazione Chen**: rettangoli per le entità, rettangolo doppio per l'entità debole, rombi per le relazioni (doppio e terracotta per la relazione identificante), ellissi per gli attributi (sottolineati se chiave primaria, tratteggiati se chiave parziale), triangolo per la generalizzazione. Accanto a ogni entità compare la cardinalità `(min,max)`: quante istanze della relazione possono coinvolgere una istanza dell'entità.
+
+![Diagramma E/R completo](docs/diagramma-er.png)
+
+**Sintesi del modello**
+
+- **13 entità**: Utente, Categoria, Taglia, Articolo, Foto, Ordine, Indirizzo, Spedizione, Pagamento, MetodoPagamento, Carta, PayPal, Recensione.
+- **18 relazioni**: pubblica, preferisce, offre, taglie preferite, classificato, ha taglia, possiede, contiene, acquista, vende, registra, spedito a, riguarda, salda, utilizza, dispone di, scrive, valuta.
+- **3 relazioni N:M**: `preferisce` (Utente–Articolo, con `data_aggiunta`), `offre` (Utente–Articolo, con `id_offerta`, `importo`, `data_ora`, `stato`), `taglie preferite` (Utente–Taglia).
+- **1 entità debole**: `Foto`, identificata dalla relazione `possiede` con chiave composta `(id_articolo, numero)`; `numero` è la chiave parziale.
+- **1 generalizzazione**: `MetodoPagamento` → `Carta`, `PayPal` (ISA totale ed esclusiva).
+
+**Schema relazionale — 16 tabelle**
+
+| Tabella | Tipo | Chiave primaria | Chiavi esterne / note |
+|---|---|---|---|
+| `utenti` | Entità | `id_utente` | username, email, password_hash, nome, cognome, citta, data_iscrizione, bio |
+| `categorie` | Entità | `id_categoria` | nome, descrizione, icona |
+| `taglie` | Entità | `id_taglia` | etichetta, sistema, ordine |
+| `articoli` | Entità | `id_articolo` | `id_venditore` → utenti, `id_categoria` → categorie, `id_taglia` → taglie, `id_ordine` → ordini (nullable) |
+| `foto` | Entità debole | `id_articolo`, `numero` | `id_articolo` → articoli; chiave parziale `numero` |
+| `ordini` | Entità | `id_ordine` | `id_acquirente` → utenti, `id_venditore` → utenti, `id_indirizzo` → indirizzi |
+| `indirizzi` | Entità | `id_indirizzo` | `id_utente` → utenti |
+| `spedizioni` | Entità | `id_spedizione` | `id_ordine` → ordini (1:1) |
+| `pagamenti` | Entità | `id_pagamento` | `id_ordine` → ordini (1:1), `id_metodo` → metodi_pagamento |
+| `metodi_pagamento` | Generalizzazione | `id_metodo` | `id_utente` → utenti |
+| `carte` | Sottoclasse | `id_metodo` (PK, FK) | → metodi_pagamento |
+| `paypal` | Sottoclasse | `id_metodo` (PK, FK) | → metodi_pagamento |
+| `recensioni` | Entità | `id_recensione` | `id_autore` → utenti, `id_ordine` → ordini (1:1) |
+| `preferiti` | N:M | `id_utente`, `id_articolo` | entrambe FK; attributo `data_aggiunta` |
+| `offerte` | N:M | `id_offerta` | `id_utente` → utenti, `id_articolo` → articoli; `importo`, `data_ora`, `stato` |
+| `taglie_preferite` | N:M | `id_utente`, `id_taglia` | entrambe FK |
+
+Lo schema completo con tutte le colonne, le chiavi e le note è in [`docs/schema-relazionale.svg`](docs/schema-relazionale.svg) (e `.png`). Il passaggio da E/R a schema relazionale è descritto nel capitolo 6 del documento PDF.
+
+**Dataset dimostrativo** (in `assets/js/data.js`, 16 collezioni): 7 utenti, 5 categorie, 14 taglie, 27 articoli (18 disponibili), 59 foto, 20 preferiti, 14 taglie preferite, 8 offerte, 8 ordini, 8 indirizzi, 8 metodi di pagamento (4 carte e 4 PayPal), 8 pagamenti, 8 spedizioni, 6 recensioni.
+
+## L'applicazione PWA
+
+- **Tecnologie**: HTML5, CSS3 e JavaScript vanilla, senza framework né passaggi di build.
+- **Architettura**: `index.html` (shell, sprite delle icone SVG, modali, toast), `app.js` (router hash, viste, form, eventi, PWA), `db.js` (API `window.DB` per leggere e scrivere le 16 collezioni), `data.js` (dataset dimostrativo e `RIUSO_SCHEMA`).
+- **Persistenza**: `localStorage` (chiave `riuso_db_v1`); al primo avvio viene caricato il dataset dimostrativo.
+- **PWA**: `manifest.webmanifest` con nome, colori, icone 192/512/maskable, `display: standalone`, scorciatoie e `start_url` relativo; Service Worker (`sw.js`) che alla prima visita mette in cache 102 risorse (pagina, stili, script, font, icone e tutte le foto) e serve l'app anche offline.
+- **Compatibilità GitHub Pages**: tutti i percorsi sono relativi, il routing usa l'hash (`#/pagina`), è presente il file `.nojekyll`.
+- **Responsive e accessibilità**: navigazione superiore su desktop (Esplora, Cerca, Vendi, Preferiti, Offerte, Ordini, Database + chip utente) e inferiore su mobile (Esplora, Cerca, Vendi, Attività, Profilo); skip-link, `aria-label`, focus visibile, modali chiuse con Esc, messaggi toast. Nessuno scorrimento orizzontale da 360 px in su.
+- **Installazione**: su Chrome/Edge desktop o Android si usa il pulsante **Installa** nell'header (quando il browser lo propone) o l'icona di installazione nella barra dell'indirizzo; su iOS: Condividi → *Aggiungi a Home*.
+
+### Schermate
+
+Le schermate finali (13 desktop + 8 mobile) sono in [`docs/screenshots/`](docs/screenshots):
+
+| Desktop | Mobile |
+|---|---|
+| `01-esplora.jpg` — Esplora | `m-01-esplora.jpg` |
+| `02-cerca.jpg` — Cerca | `m-02-cerca.jpg` |
+| `03-dettaglio.jpg` — Dettaglio articolo | `m-03-dettaglio.jpg` |
+| `04-vendi.jpg` — Vendi | `m-06-vendi.jpg` |
+| `05-offerte.jpg` — Offerte | `m-04-offerte.jpg` |
+| `06-ordini.jpg` — Ordini | `m-05-ordine.jpg` |
+| `07-ordine-dettaglio.jpg` — Dettaglio ordine | `m-08-modale-offerta.jpg` |
+| `08-profilo.jpg` — Profilo | `m-07-database.jpg` |
+| `09-database.jpg` — Database: Articolo | |
+| `10-database-foto.jpg` — Database: Foto | |
+| `11-modale-offerta.jpg` — Modale offerta | |
+| `12-venditore.jpg` — Profilo venditore | |
+| `13-modale-checkout.jpg` — Modale checkout | |
+
+## Come si usa (dati dimostrativi)
+
+Non c'è un backend né un login: l'app simula la sessione con **7 account dimostrativi**, selezionabili dal menu del chip utente in alto a destra (o dal Profilo). L'account predefinito è **Giulia Rossi (U01)**.
+
+| Account | Utente | Città |
+|---|---|---|
+| U01 | Giulia Rossi *(predefinito)* | Rimini |
+| U02 | Marco Bianchi | Bologna |
+| U03 | Sara Conti | Milano |
+| U04 | Luca Ferrari | Verona |
+| U05 | Elena Greco | Firenze |
+| U06 | Davide Romano | Torino |
+| U07 | Chiara Marino | Ravenna |
+
+**Percorso dimostrativo suggerito**
+
+1. Apri **Esplora**, filtra per categoria o taglia e apri un articolo disponibile (ad esempio *Giacca in pelle nera*).
+2. Aggiungi l'articolo ai **Preferiti** o invia un'**offerta** dal pulsante *Fai un'offerta*.
+3. Cambia account in **Sara Conti (U03)** o in un altro venditore dell'articolo scelto: in **Offerte → Ricevute** accetta l'offerta (viene creato l'ordine e la spedizione) oppure prova *Compra ora* come acquirente.
+4. In **Ordini** apri il nuovo ordine: come venditore premi *Segna come spedito*, poi torna all'acquirente e premi *Conferma consegna*; infine lascia una **recensione**.
+5. Vai su **Vendi** per pubblicare un annuncio con foto; su **Database** per esplorare le 16 tabelle e vedere riflesse le modifiche.
+6. Per tornare ai dati iniziali: **Profilo → Ripristina dati dimostrativi** (la sessione torna a Giulia Rossi).
+
+> I dati sono salvati solo nel browser su cui usi l'app (`localStorage`). Le foto caricate con «Vendi» sono ridimensionate nel browser e salvate come data URL JPEG.
+
+## Struttura del repository
+
+```text
+riuso/
+├── index.html                  shell dell'app, sprite icone SVG, modali e toast
+├── manifest.webmanifest        manifest PWA (nome, icone, colori, scorciatoie)
+├── sw.js                       Service Worker (precache di 102 risorse, offline)
+├── .nojekyll                   evita l'elaborazione Jekyll su GitHub Pages
+├── README.md                   questo file
+├── assets/
+│   ├── css/styles.css          design system, stili delle viste e responsive (~4.300 righe)
+│   ├── js/data.js              dataset dimostrativo + RIUSO_SCHEMA (16 tabelle)
+│   ├── js/db.js                API window.DB (persistenza, query, azioni sui dati)
+│   ├── js/app.js               router hash, viste, form, modali, PWA
+│   ├── fonts/                  Fraunces e Inter (licenza SIL OFL)
+│   ├── icons/                  logo SVG, icone PWA 192/512/maskable, apple-touch, favicon
+│   └── img/prodotti/           86 immagini: 27 articoli con foto, varianti e miniature
+├── docs/
+│   ├── Documento_Riuso.pdf     documento di progetto (21 pagine)
+│   ├── diagramma-er.svg/.png           diagramma E/R completo (notazione Chen)
+│   ├── diagramma-er-compatto.svg/.png  diagramma E/R solo entità e relazioni
+│   ├── schema-relazionale.svg/.png     schema logico delle 16 tabelle
+│   ├── dettaglio-*.png                 tre ingrandimenti del diagramma E/R
+│   ├── screenshots/                    schermate desktop e mobile
+│   ├── diario-di-bordo.md              tappe e log settimanali
+│   └── ...
+└── video/
+    ├── Tutorial_Riuso.mp4      video tutorial (circa 4 minuti)
+    └── script.md               copione e note di realizzazione
+```
+
+## Eseguire il progetto in locale
+
+Il progetto non richiede installazione di dipendenze né build. Poiché usa un Service Worker e `fetch`/cache, va servito da un **server statico** (non aprire `index.html` con `file://`).
+
+Con Node.js:
+
+```bash
+npx serve .
+```
+
+Oppure con Python 3:
+
+```bash
+python -m http.server 8080
+```
+
+Poi apri `http://localhost:3000` (o `http://localhost:8080`, secondo il server scelto). In alternativa si può usare l'estensione *Live Server* di VS Code. Su GitHub Pages non serve alcuna configurazione: il sito è statico e pubblicato dalla root del branch `main`.
+
+## Test e verifiche
+
+Durante lo sviluppo l'applicazione è stata verificata con test automatici in Chrome headless (Puppeteer) e con controlli statici:
+
+| Verifica | Esito | Cosa controlla |
+|---|---|---|
+| Test end-to-end | **99 superati, 0 falliti** | Router e viste, filtri e ricerca, preferiti, offerte (invio, accetta, rifiuta, ritirata), checkout, spedizione e consegna, recensione, pubblicazione articolo con foto, cambio utente, pagina Database, ripristino dati |
+| Test mobile | **14 superati, 0 falliti** | Navigazione inferiore, filtri, modali e azioni principali su viewport da smartphone |
+| Layout e overflow | **0 overflow** | Nessuno scorrimento orizzontale su 14 rotte per 5 larghezze (360, 390, 768, 1024, 1366 px) |
+| Coerenza classi CSS | **OK** | Ogni classe usata da `app.js` esiste in `styles.css` |
+| Sintassi JavaScript | **OK** | `node --check` su `data.js`, `db.js`, `app.js`, `sw.js` |
+| Dati e integrità | **OK** | Conteggi delle 16 collezioni, ordini con 1 o 2 articoli, disponibilità coerente con `id_ordine`, riferimenti FK validi, foto per tutti gli articoli |
+| PWA | **OK** | Manifest valido, Service Worker registrato, 102 risorse in precache, navigazione offline con fallback su `index.html`, percorsi relativi |
+
+I test automatici sono stati eseguiti in locale durante lo sviluppo; gli script e i relativi esiti sono riassunti nel capitolo 9 del documento PDF.
+
+## Documento, video e diario
+
+- **Documento PDF** — [`docs/Documento_Riuso.pdf`](docs/Documento_Riuso.pdf): 21 pagine A4 con copertina, scheda del progetto, indice, tema, requisiti, diagramma E/R completo e compatto, ingrandimenti, glossario di entità e attributi, tabella delle 18 relazioni con cardinalità e traduzione logica, schema relazionale, architettura dell'app, schermate desktop e mobile, test, conclusioni, diario di bordo e crediti.
+- **Video tutorial** — [`video/Tutorial_Riuso.mp4`](video/Tutorial_Riuso.mp4) (circa 4 minuti, 1920×1080): cosa fa l'app, come si usa, com'è fatto il diagramma E/R. Il copione è in [`video/script.md`](video/script.md). La voce narrante è **sintetica** (sintesi vocale in italiano).
+- **Diario di bordo** — [`docs/diario-di-bordo.md`](docs/diario-di-bordo.md): tappe della traccia, log settimanali, difficoltà e conclusioni.
+
+## Crediti, licenze e note
+
+- **Foto degli articoli**: immagini dimostrative da [Unsplash](https://unsplash.com) (licenza Unsplash), scaricate in locale e ottimizzate in più varianti.
+- **Caratteri**: Fraunces e Inter, distribuiti con [SIL Open Font License](https://openfontlicense.org/).
+- **Icone**: sprite SVG e logo realizzati a mano per il progetto.
+- **Voce del video**: sintesi vocale in italiano (voce sintetica); le diapositive e le schermate sono dell'app Riuso.
+- **Sviluppo**: il progetto è stato realizzato con l'assistenza di strumenti di intelligenza artificiale, con verifica e revisione di codice, diagrammi, test e contenuti. Il presente README e il documento PDF sono stati aggiornati il 15/12/2026.
+
+---
+
+*Riuso — Mercatino dell'usato · Progetto individuale di informatica · Classe 5G · a.s. 2026/2027*

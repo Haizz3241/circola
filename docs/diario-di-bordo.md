@@ -1,0 +1,158 @@
+# Diario di bordo — Riuso, mercatino dell'usato
+
+**Progetto individuale di informatica · Classe 5G · a.s. 2026/2027 · Docente: Prof. Buccino**
+**Studente: Giulio Ottaviani · Tema D — Vendita dell'usato · Chiusura dei materiali: 15/12/2026**
+
+Questo diario raccoglie le tappe del progetto, i log settimanali (ogni venerdì: che cosa è stato fatto), le difficoltà incontrate con le relative soluzioni e le verifiche finali.
+
+---
+
+## 1. Scheda del progetto
+
+| Voce | Contenuto |
+|---|---|
+| Nome dell'app | **Riuso — Mercatino dell'usato** |
+| Tema della traccia | D. Vendita dell'usato |
+| Tipo di prodotto | Web app progressiva (PWA) installabile e funzionante offline |
+| Tecnologie | HTML5, CSS3, JavaScript vanilla, `localStorage`, Web App Manifest, Service Worker |
+| Database | 13 entità, 18 relazioni, 3 relazioni N:M, 1 entità debole (`Foto`), 1 generalizzazione (`MetodoPagamento` → `Carta`, `PayPal`); schema relazionale di 16 tabelle |
+| Viste dell'app | 11 (Esplora, Cerca, Dettaglio articolo, Vendi, Preferiti, Offerte, Ordini, Dettaglio ordine, Profilo, Profilo venditore, Database) |
+| Dati dimostrativi | 7 utenti, 27 articoli, 59 foto, 8 offerte, 8 ordini, 6 recensioni e le altre collezioni dello schema |
+| Materiali finali | App PWA, diagramma E/R completo e compatto (SVG/PNG), schema relazionale, documento PDF (21 pagine), video tutorial (circa 4 minuti), README, questo diario |
+| Pubblicazione | Repository GitHub pubblico + GitHub Pages |
+
+---
+
+## 2. Come è stato organizzato il lavoro
+
+Il progetto è stato sviluppato seguendo le scadenze indicate dalla traccia, lavorando per tappe: prima l'analisi e la progettazione del database, poi l'applicazione, infine i materiali da consegnare. Ogni scelta fatta nella progettazione (entità, relazioni, cardinalità) è stata poi riportata nel codice: le 16 collezioni di `assets/js/data.js` corrispondono alle 16 tabelle dello schema relazionale e tutte le schermate leggono e scrivono i dati attraverso l'API `DB` di `assets/js/db.js`.
+
+### Tappe e scadenze
+
+| Tappa | Data prevista | Risultato |
+|---|---|---|
+| Scelta del tema | 18/11 | Tema D «Vendita dell'usato»; nome, logo e identità visiva «Riuso» (palette calda: carta crema, verde bosco, terracotta, ambra; caratteri Fraunces e Inter) |
+| Descrizione ed entità candidate | 20/11 | Analisi dei requisiti, attori (utente acquirente/venditore), funzionalità principali, elenco delle entità candidate |
+| Entità e attributi | 25/11 | 13 entità con attributi e chiavi; scelta dell'entità debole `Foto` e della generalizzazione `MetodoPagamento`; relazioni N:M |
+| Diagramma E/R v1 | 27/11 | Prima versione del diagramma in notazione Chen, prime cardinalità |
+| Diagramma E/R definitivo | 04/12 | Revisione di cardinalità e attributi di relazione; diagramma completo (69 attributi, 18 relazioni, 36 cardinalità), diagramma compatto e schema relazionale |
+| Prima versione app online | 09/12 | App PWA funzionante: tutte le viste, dati dimostrativi, Service Worker, test automatici |
+| Prodotto finale | 10/12 | Diagrammi definitivi, documento PDF, video tutorial, README, diario di bordo, repository e pubblicazione |
+| Presentazione | 10–11/12 | Esposizione del progetto con video tutorial e diagramma E/R |
+| Chiusura e revisione dei materiali | 15/12 | Controllo finale di PDF, video, README, coerenza dei dati e dei link |
+
+> Le date della colonna «Data prevista» sono le scadenze della traccia. La versione definitiva dei materiali è stata chiusa il 15/12/2026.
+
+---
+
+## 3. Log settimanali (venerdì)
+
+### Venerdì 20 novembre 2026
+
+**Che cosa ho fatto**
+
+- Scelto il tema D «Vendita dell'usato» e definito il nome **Riuso** con il sottotitolo «Mercatino dell'usato».
+- Scritta l'analisi dei requisiti: un unico attore (utente registrato) che può essere sia acquirente sia venditore; elencate le funzionalità: esplorazione con filtri, ricerca, dettaglio con foto, pubblicazione di un annuncio, preferiti, offerte, ordini con pagamenti e spedizioni, recensioni, profilo.
+- Preparata l'identità visiva: logo, palette di colori, caratteri (Fraunces per i titoli, Inter per i testi) e icona dell'app.
+- Elencate le entità candidate e individuate le relazioni principali del mercatino.
+
+**Difficoltà** — Capire quali informazioni modellare come entità e quali come attributi o relazioni: per esempio l'offerta non è un semplice attributo dell'articolo, perché lega un utente, un articolo, un importo e uno stato.
+
+**Soluzione** — Disegnato prima un elenco di casi d'uso (un utente pubblica un articolo, un altro lo mette tra i preferiti, gli fa un'offerta, lo compra, il venditore spedisce, l'acquirente recensisce) e ricavato da questi le entità.
+
+---
+
+### Venerdì 27 novembre 2026
+
+**Che cosa ho fatto**
+
+- Definite entità e attributi con chiavi primarie: Utente, Categoria, Taglia, Articolo, Ordine, Indirizzo, Spedizione, Pagamento, MetodoPagamento, Recensione.
+- Scelta l'entità debole **Foto**: un articolo possiede da una a più foto, numerate progressivamente; la foto non ha senso senza l'articolo, quindi la sua chiave è composta da `(id_articolo, numero)`, con `numero` chiave parziale.
+- Progettata la generalizzazione **MetodoPagamento** con le sottoclassi **Carta** e **PayPal**: totale (ogni metodo è o carta o PayPal) ed esclusiva (non può essere entrambe).
+- Individuate le relazioni N:M: `preferisce` (Utente–Articolo, con `data_aggiunta`), `offre` (Utente–Articolo, con `importo`, `data_ora`, `stato`) e `taglie preferite` (Utente–Taglia).
+- Realizzata la prima versione del diagramma E/R in notazione Chen e verificato che tutte le relazioni avessero cardinalità coerenti con i casi d'uso.
+
+**Difficoltà** — Le cardinalità di alcune relazioni non erano immediate: `contiene` tra Ordine e Articolo, e `registra` tra Utente e Indirizzo. Inoltre il diagramma diventava difficile da leggere man mano che si aggiungevano attributi e relazioni.
+
+**Soluzione** — Ragionato su esempi concreti (un ordine può contenere uno o due articoli; un articolo appartiene a un solo ordine o a nessuno; un indirizzo può essere usato per più spedizioni). Organizzato il diagramma per zone: a sinistra Utente, Articolo, Categoria, Taglia e Foto; in alto a destra Categoria; al centro Ordine; in basso MetodoPagamento, Carta, PayPal e Recensione.
+
+---
+
+### Venerdì 4 dicembre 2026
+
+**Che cosa ho fatto**
+
+- Rivisto e reso definitivo il diagramma E/R: verificato ogni cardinalità (36 in totale, tutte mostrate come coppia `min,max` accanto all'entità), controllato che non ci fossero sovrapposizioni tra forme, etichette e attributi.
+- Aggiunti gli attributi delle relazioni N:M (`id_offerta`, `importo`, `data_ora`, `stato` per `offre`; `data_aggiunta` per `preferisce`).
+- Tradotto il modello concettuale nello **schema relazionale** di 16 tabelle: le relazioni 1:N diventano chiavi esterne, le relazioni N:M diventano tabelle con le chiavi delle entità collegate, l'entità debole `foto` ha chiave composta `(id_articolo, numero)`, la generalizzazione diventa la tabella `metodi_pagamento` con le sottoclassi `carte` e `paypal` che condividono la chiave `id_metodo`.
+- Preparata anche una versione compatta del diagramma (solo entità, relazioni e cardinalità) per la presentazione.
+
+**Difficoltà** — La relazione `contiene` tra Ordine e Articolo: nel modello concettuale un ordine contiene 1..N articoli e un articolo può appartenere a 0..1 ordine; nello schema relazionale conviene mettere la chiave esterna `id_ordine` in `articoli` (nullable) invece di creare una tabella di appoggio.
+
+**Soluzione** — Scelta la chiave esterna nullable `articoli.id_ordine`: un articolo è disponibile se e solo se `id_ordine` è `NULL`. Questa regola è poi diventata il controllo usato dall'app per sapere se un articolo è ancora in vendita.
+
+---
+
+### Venerdì 11 dicembre 2026
+
+**Che cosa ho fatto**
+
+- Completata l'applicazione PWA:
+  - **Esplora** e **Cerca** con filtri per categoria, taglia, condizione e prezzo, ordinamento e ricerca testuale;
+  - **Dettaglio articolo** con galleria foto, venditore, articoli correlati, preferiti, offerta e «Compra ora»;
+  - **Vendi** con caricamento di fino a 5 foto dal dispositivo, ridimensionate nel browser e salvate come data URL JPEG;
+  - **Preferiti**, **Offerte** (inviate e ricevute, accetta/rifiuta/ritira), **Ordini** (acquisti e vendite, stati in preparazione → spedito → consegnato, tracking, spedizione e pagamento), **Recensioni**;
+  - **Profilo** con indirizzi, metodi di pagamento, taglie preferite, recensioni ricevute, cambio tra i 7 account dimostrativi e ripristino dei dati;
+  - **Profilo venditore** e pagina **Database** per esplorare le 16 tabelle dello schema con colonne, chiavi e record.
+- Scritta la logica dei dati in `db.js` (API `window.DB`) con persistenza in `localStorage` e dati dimostrativi in `data.js` (7 utenti, 27 articoli con 59 foto, 8 offerte, 8 ordini, 8 spedizioni, 8 pagamenti, 6 recensioni, più categorie, taglie, indirizzi, metodi di pagamento, preferiti).
+- Aggiunti manifest, icone PWA (192, 512, maskable, apple-touch, favicon), Service Worker con precache di 102 risorse e funzionamento offline.
+- Eseguiti i test automatici in Chrome headless: 99 test end-to-end superati, 14 test mobile superati, nessun overflow orizzontale da 360 px a 1366 px su 14 rotte.
+- Catturate le schermate finali (13 desktop e 8 mobile) e preparati diagrammi SVG/PNG, ritagli di dettaglio e schema relazionale.
+
+**Difficoltà** — Il servizio offline e i percorsi relativi per GitHub Pages; la gestione delle foto caricate senza un server; la quantità di stati diversi di offerte e ordini.
+
+**Soluzione** — Percorsi relativi, hash routing (`#/pagina`) e Service Worker con fallback su `index.html`; foto compresse con `canvas` e salvate come stringhe nel `localStorage`; stati espliciti e coerenti tra offerte, ordini, spedizioni e pagamenti, con azioni mostrate solo all'utente giusto (venditore o acquirente).
+
+---
+
+### Martedì 15 dicembre 2026 — chiusura dei materiali
+
+**Che cosa ho fatto**
+
+- Ultimato il documento PDF (**21 pagine**): copertina, scheda del progetto, indice, analisi dei requisiti, diagramma E/R completo e compatto, tre ingrandimenti, glossario di entità e attributi, tabella delle 18 relazioni con cardinalità e traduzione logica, schema relazionale, architettura PWA e struttura del repository, schermate desktop e mobile, test, conclusioni, diario di bordo e crediti.
+- Registrato il **video tutorial** (circa 4 minuti, 1920×1080): cosa fa l'app, come si usa, com'è fatto il diagramma E/R. La voce narrante è sintetica (sintesi vocale in italiano) e il copione è in `video/script.md`.
+- Completato il `README.md` con descrizione, funzionalità, schema del database, istruzioni per l'uso e per l'esecuzione locale.
+- Verificata la coerenza dei dati, dei link e dei file; preparato il repository Git locale pronto per la pubblicazione su GitHub e l'attivazione di GitHub Pages.
+
+**Difficoltà** — Trovare un equilibrio tra completezza del documento e leggibilità (le immagini lunghe rischiavano di spezzare le pagine) e tra durata del video e quantità di contenuti.
+
+**Soluzione** — Impaginazione A4 con pagine landscape per i diagrammi, finestre ritagliate per gli screenshot più lunghi e didascalie esplicative; per il video, un copione diviso in 10 sequenze con diapositive dedicate e tempi verificati (durata complessiva tra 3 e 5 minuti).
+
+---
+
+## 4. Verifiche finali
+
+| Verifica | Esito |
+|---|---|
+| Test end-to-end (router, viste, filtri, preferiti, offerte, checkout, spedizione, consegna, recensione, pubblicazione articolo, cambio utente, Database, ripristino) | **99 superati, 0 falliti** |
+| Test mobile (navigazione inferiore, filtri, modali, azioni) | **14 superati, 0 falliti** |
+| Layout e overflow orizzontale (360, 390, 768, 1024, 1366 px su 14 rotte) | **Nessun overflow** |
+| Coerenza classi CSS usate da `app.js` e presenti in `styles.css` | **OK** |
+| Sintassi JavaScript (`node --check` su `data.js`, `db.js`, `app.js`, `sw.js`) | **OK** |
+| Integrità dei dati (16 collezioni, riferimenti FK validi, disponibilità coerente con `id_ordine`, ordini con 1 o 2 articoli) | **OK** |
+| Diagramma E/R (13 entità, 18 relazioni, 36 cardinalità, 69 attributi, nessuna collisione) | **OK** |
+| PWA (manifest, Service Worker, 102 risorse in precache, navigazione offline, percorsi relativi) | **OK** |
+| Documento PDF (21 pagine, 29 immagini, nessuna immagine mancante) | **OK** |
+| Video tutorial (durata tra 3 e 5 minuti, 1920×1080, audio presente) | **OK** |
+
+---
+
+## 5. Considerazioni personali
+
+Il progetto mi ha permesso di seguire tutto il ciclo di vita di una piccola applicazione: dall'idea al modello concettuale, dal modello allo schema relazionale, fino all'interfaccia, ai test e alla pubblicazione. La parte più impegnativa è stata la progettazione del database, perché ogni relazione e cardinalità doveva poi funzionare davvero nelle schermate dell'app. La parte più soddisfacente è stata vedere che una modifica fatta nell'app (per esempio l'accettazione di un'offerta) si riflette subito nelle tabelle della pagina Database.
+
+Come sviluppi futuri immagino un backend reale con le stesse 16 tabelle, la registrazione degli utenti con password cifrate, una chat tra acquirente e venditore e notifiche push per offerte e ordini.
+
+---
+
+*Riuso — Mercatino dell'usato · Diario di bordo · Classe 5G · a.s. 2026/2027*
