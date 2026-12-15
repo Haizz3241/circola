@@ -5877,76 +5877,27 @@ body.is-auth .app-main {
 .pass-toggle .icon {
   font-size: 1.05rem;
 }
-.auth-demo {
-  margin-top: 18px;
-  padding-top: 16px;
-  border-top: 1px solid var(--line);
-}
-.auth-demo-head {
+.auth-note {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 5px;
-}
-.auth-demo-head strong {
-  font-size: 0.88rem;
-  font-weight: 700;
-}
-.auth-demo > .hint {
-  margin-bottom: 9px;
-}
-.demo-list {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 6px;
-}
-.demo-account {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 7px 8px;
+  align-items: flex-start;
+  gap: 9px;
+  margin-top: 2px;
+  padding: 10px 12px;
   border-radius: 9px;
+  background: var(--surface-2);
   border: 1px solid var(--line);
-  background: #fff;
-  text-align: left;
-  transition: border-color 0.18s, background 0.18s;
-  min-width: 0;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--ink-2);
 }
-.demo-account:hover {
-  border-color: var(--green);
-  background: var(--green-50);
+.auth-note .icon {
+  color: var(--green);
+  font-size: 1.05rem;
+  margin-top: 1px;
 }
-.demo-account .avatar {
-  width: 28px;
-  height: 28px;
-  font-size: 0.64rem;
-}
-.demo-account-info {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  flex: 1;
-  line-height: 1.25;
-}
-.demo-account-info strong {
-  font-size: 0.78rem;
+.auth-note b {
+  color: var(--ink);
   font-weight: 700;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.demo-account-info small {
-  font-size: 0.68rem;
-  color: var(--muted);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.demo-account .chev {
-  font-size: 0.9rem;
-  color: var(--muted);
-  flex-shrink: 0;
 }
 
 /* ---------- Responsive del tema ---------- */
@@ -6102,9 +6053,6 @@ body.is-auth .app-main {
   .auth-card h2 {
     font-size: 1.35rem;
   }
-  .demo-list {
-    grid-template-columns: 1fr 1fr;
-  }
   .modal-foot .btn {
     flex: 1 1 auto;
   }
@@ -6121,9 +6069,6 @@ body.is-auth .app-main {
 @media (max-width: 420px) {
   .auth-form .form-grid {
     grid-template-columns: minmax(0, 1fr);
-  }
-  .demo-list {
-    grid-template-columns: 1fr;
   }
   .hero-actions {
     flex-direction: row;

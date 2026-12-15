@@ -6,7 +6,7 @@
    tutte le "pagine" sono servite da index.html anche senza connessione.
    ========================================================================== */
 
-const CACHE = "riuso-v2";
+const CACHE = "riuso-v3";
 
 const PRECACHE = [
   "./",

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Riuso — dati demo e metadati del modello E/R
+   Riuso — dati iniziali del catalogo e metadati del modello E/R
    Progetto individuale di informatica — classe 5G
    --------------------------------------------------------------------------
    I dati qui sotto rappresentano un database dimostrativo completo.
@@ -12,7 +12,7 @@ window.RIUSO_SEED = (() => {
       id_utente: "U01",
       username: "giulia.rossi",
       email: "giulia.rossi@example.it",
-      password_hash: "sha256$rs-u01-2026$b03aac60ed901cacc94c5e26a6cdce3c80923784061e6bc38152572c5fbf7fa0",
+      password_hash: "!disabilitato",
       nome: "Giulia",
       cognome: "Rossi",
       citta: "Rimini",
@@ -23,7 +23,7 @@ window.RIUSO_SEED = (() => {
       id_utente: "U02",
       username: "marco.bianchi",
       email: "marco.bianchi@example.it",
-      password_hash: "sha256$rs-u02-2026$418753c81ea5bb3f43e5d0714b55eec3eae2c46e5e24c9001dfc042dc7ae7647",
+      password_hash: "!disabilitato",
       nome: "Marco",
       cognome: "Bianchi",
       citta: "Bologna",
@@ -34,7 +34,7 @@ window.RIUSO_SEED = (() => {
       id_utente: "U03",
       username: "sara.conti",
       email: "sara.conti@example.it",
-      password_hash: "sha256$rs-u03-2026$b2296d0b7fff42ea9c03c37f9b0b0e2801155086ec09cab5679195c99f7234a4",
+      password_hash: "!disabilitato",
       nome: "Sara",
       cognome: "Conti",
       citta: "Milano",
@@ -45,7 +45,7 @@ window.RIUSO_SEED = (() => {
       id_utente: "U04",
       username: "luca.ferrari",
       email: "luca.ferrari@example.it",
-      password_hash: "sha256$rs-u04-2026$8c3b33ba90c1db435f38daae06418a8b49fcfd631640b1cc658095cd1033a19b",
+      password_hash: "!disabilitato",
       nome: "Luca",
       cognome: "Ferrari",
       citta: "Verona",
@@ -56,7 +56,7 @@ window.RIUSO_SEED = (() => {
       id_utente: "U05",
       username: "elena.greco",
       email: "elena.greco@example.it",
-      password_hash: "sha256$rs-u05-2026$e1fb8d247267902b1f83433cba6f77821935a512b9c8eedffec70db45945f40a",
+      password_hash: "!disabilitato",
       nome: "Elena",
       cognome: "Greco",
       citta: "Firenze",
@@ -67,7 +67,7 @@ window.RIUSO_SEED = (() => {
       id_utente: "U06",
       username: "davide.romano",
       email: "davide.romano@example.it",
-      password_hash: "sha256$rs-u06-2026$0d62d982a7465a98dbc3fef675079fa7ed223e2f91494d72aa2d306003adb8ae",
+      password_hash: "!disabilitato",
       nome: "Davide",
       cognome: "Romano",
       citta: "Torino",
@@ -78,7 +78,7 @@ window.RIUSO_SEED = (() => {
       id_utente: "U07",
       username: "chiara.marino",
       email: "chiara.marino@example.it",
-      password_hash: "sha256$rs-u07-2026$883b9cd06446cba0e3fdb872be6c6c13b1663ea51c0310e43f59281b754c5460",
+      password_hash: "!disabilitato",
       nome: "Chiara",
       cognome: "Marino",
       citta: "Ravenna",
@@ -676,7 +676,7 @@ window.RIUSO_SEED = (() => {
   ];
 
   return {
-    versione: 2,
+    versione: 3,
     utenti,
     categorie,
     taglie,

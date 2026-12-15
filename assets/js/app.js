@@ -19,9 +19,7 @@
     dopoAccesso: null
   };
 
-  /* Account dimostrativi (accesso rapido dalla schermata di login) */
-  const ACCOUNT_DEMO = ["U01", "U02", "U03", "U04", "U05", "U06", "U07"];
-  const PASSWORD_DEMO = "Riuso2026";
+  /* Foto dei profili del catalogo iniziale (U01…U07); i nuovi account usano le iniziali */
   const AVATAR_FOTO = {
     U01: "assets/img/avatar/U01.jpg",
     U02: "assets/img/avatar/U02.jpg",
@@ -469,7 +467,7 @@
             </div>
             <div class="float-chip float-chip--top">
               <span class="fc-icon">${icon("i-shield")}</span>
-              <span><strong>Acquisto semplice</strong><small>pagamento demo, nessun addebito</small></span>
+              <span><strong>Acquisto semplice</strong><small>pagamento simulato, nessun addebito</small></span>
             </div>
             <div class="float-chip float-chip--bottom">
               <span class="fc-icon fc-icon--accent">${icon("i-tag")}</span>
@@ -1602,9 +1600,9 @@
                 </div>
               </div>
               <div class="panel">
-                <div class="panel-head"><h2 class="panel-title">Dati demo</h2></div>
-                <p class="hint">Riuso salva tutto nel browser (localStorage) con la chiave <span class="cell-code">riuso_db_v1</span> e la sessione in <span class="cell-code">riuso_sessione_v1</span>: nessun dato viene inviato a un server.</p>
-                <div class="own-stats"><button type="button" class="btn btn--danger-soft btn--sm" data-action="apri-reset">${icon("i-refresh")} Reimposta dati demo</button></div>
+                <div class="panel-head"><h2 class="panel-title">Dati e ripristino</h2></div>
+                <p class="hint">Riuso salva tutto nel browser (localStorage) con la chiave <span class="cell-code">riuso_db_v1</span> e la sessione in <span class="cell-code">riuso_sessione_v1</span>: nessun dato viene inviato a un server. Reimpostando i dati iniziali torni al catalogo di partenza e la sessione viene chiusa.</p>
+                <div class="own-stats"><button type="button" class="btn btn--danger-soft btn--sm" data-action="apri-reset">${icon("i-refresh")} Reimposta dati iniziali</button></div>
               </div>
             </div>
           </div>
@@ -1649,7 +1647,7 @@
             </div>
           </div>
 
-          ${isSelf ? `<div class="notice mb-18">${icon("i-info")}<div><strong>Questa è la tua pagina pubblica</strong>È così che gli altri utenti vedono il tuo profilo. Gestisci annunci, taglie preferite e dati demo dal tuo profilo.<div class="own-stats"><a class="btn btn--soft btn--sm" href="#/profilo">${icon("i-user")} Vai al mio profilo</a></div></div></div>` : ""}
+          ${isSelf ? `<div class="notice mb-18">${icon("i-info")}<div><strong>Questa è la tua pagina pubblica</strong>È così che gli altri utenti vedono il tuo profilo. Gestisci annunci, taglie preferite e dati del tuo account dal tuo profilo.<div class="own-stats"><a class="btn btn--soft btn--sm" href="#/profilo">${icon("i-user")} Vai al mio profilo</a></div></div></div>` : ""}
 
           <div class="stack">
             <section aria-labelledby="titolo-annunci-venditore">
@@ -1993,9 +1991,9 @@
 
   function apriReset() {
     apriModale(`<form class="modal-form" data-form="reset">
-      <div class="modal-head"><div><h2 id="modalTitle">Reimpostare i dati demo?</h2><p>L'operazione non si può annullare.</p></div><button type="button" class="modal-close" data-action="chiudi-modale" aria-label="Chiudi modale">${icon("i-close")}</button></div>
-      <div class="modal-body"><p class="detail-desc">Verranno eliminati account creati, annunci pubblicati, offerte, ordini, preferiti, recensioni e modifiche alle taglie. Il database torna ai dati iniziali e la sessione viene chiusa: bisognerà accedere di nuovo.</p></div>
-      <div class="modal-foot"><button type="button" class="btn btn--ghost" data-action="chiudi-modale">Annulla</button><button type="submit" class="btn btn--danger">${icon("i-refresh")} Reimposta dati demo</button></div>
+      <div class="modal-head"><div><h2 id="modalTitle">Reimpostare i dati iniziali?</h2><p>L'operazione non si può annullare.</p></div><button type="button" class="modal-close" data-action="chiudi-modale" aria-label="Chiudi modale">${icon("i-close")}</button></div>
+      <div class="modal-body"><p class="detail-desc">Verranno eliminati gli account creati con la registrazione, gli annunci pubblicati, le offerte, gli ordini, i preferiti, le recensioni e le modifiche alle taglie. Il database torna ai dati iniziali del catalogo e la sessione viene chiusa: bisognerà accedere di nuovo o registrarsi.</p></div>
+      <div class="modal-foot"><button type="button" class="btn btn--ghost" data-action="chiudi-modale">Annulla</button><button type="submit" class="btn btn--danger">${icon("i-refresh")} Reimposta dati iniziali</button></div>
     </form>`);
   }
 
@@ -2062,7 +2060,7 @@
           <li><span class="tip-icon">${icon("i-install")}</span><span><strong>Chrome o Edge su computer</strong><br>Fai clic sull'icona di installazione nella barra dell'indirizzo, oppure menu ⋮ → «Installa Riuso».</span></li>
           <li><span class="tip-icon">${icon("i-plus")}</span><span><strong>Chrome su Android</strong><br>Menu ⋮ → «Installa app» o «Aggiungi alla schermata Home».</span></li>
           <li><span class="tip-icon">${icon("i-share")}</span><span><strong>Safari su iPhone e iPad</strong><br>Tocca Condividi → «Aggiungi a Home».</span></li>
-          <li><span class="tip-icon">${icon("i-wifi-off")}</span><span><strong>Dopo la prima visita</strong><br>L'app e i dati demo restano disponibili anche senza connessione.</span></li>
+          <li><span class="tip-icon">${icon("i-wifi-off")}</span><span><strong>Dopo la prima visita</strong><br>L'app, il catalogo e gli account registrati restano disponibili anche senza connessione.</span></li>
         </ul>
       </div>
       <div class="modal-foot"><button type="button" class="btn btn--primary" data-action="chiudi-modale">Ho capito</button></div>`);
@@ -2090,16 +2088,7 @@
      VISTA: ACCESSO E REGISTRAZIONE
      ====================================================================== */
   function vistaAuth(modo) {
-    const state = DB.getState();
     const registrazione = modo === "registrati";
-    const demo = ACCOUNT_DEMO.map((id) => state.utenti.find((u) => u.id_utente === id)).filter(Boolean);
-    const demoHtml = demo
-      .map((u) => `<button type="button" class="demo-account" data-action="demo-login" data-demo-user="${esc(u.id_utente)}">
-        ${avatarHtml(u, "avatar--sm")}
-        <span class="demo-account-info"><strong>${esc(nomeCompleto(u))}</strong><small>@${esc(u.username)} · ${esc(u.email)}</small></span>
-        ${icon("i-arrow-right", "chev")}
-      </button>`)
-      .join("");
 
     const formLogin = `<form class="auth-form" id="loginForm" data-form="login" novalidate>
       <div class="field">
@@ -2115,13 +2104,9 @@
       </div>
       <div class="form-error" id="loginError" role="alert" hidden></div>
       <button type="submit" class="btn btn--accent btn--lg btn--wide">${icon("i-arrow-right")} Accedi</button>
+      <div class="auth-note">${icon("i-info")}<span><b>Nessun account predefinito.</b> Gli account si creano solo con la registrazione e vengono salvati nel database dell'app, su questo dispositivo.</span></div>
       <p class="auth-hint">Non hai un account? <a class="text-link" href="#/registrati">Creane uno gratis</a>.</p>
-    </form>
-    <div class="auth-demo">
-      <div class="auth-demo-head"><strong>Account dimostrativi</strong><span class="badge badge--green">${icon("i-sparkles")} Accesso rapido</span></div>
-      <p class="hint">Un clic per entrare come utente demo. Password per il login manuale: <span class="cell-code">${PASSWORD_DEMO}</span></p>
-      <div class="demo-list">${demoHtml}</div>
-    </div>`;
+    </form>`;
 
     const formRegistrazione = `<form class="auth-form" id="registerForm" data-form="register" novalidate>
       <div class="form-grid">
@@ -2169,7 +2154,7 @@
       </div>
       <div class="form-error" id="registerError" role="alert" hidden></div>
       <button type="submit" class="btn btn--accent btn--lg btn--wide">${icon("i-plus")} Crea account</button>
-      <p class="auth-hint">Hai già un account? <a class="text-link" href="#/accedi">Accedi</a> oppure <a class="text-link" href="#/accedi">usa un account demo</a>.</p>
+      <p class="auth-hint">Hai già un account? <a class="text-link" href="#/accedi">Accedi</a>.</p>
     </form>`;
 
     return `<div class="view auth-view">
@@ -2179,7 +2164,7 @@
           <h1 class="auth-title">Dai una seconda vita <em>alle cose</em>.</h1>
           <p class="auth-lead">Compra, vendi e fai offerte in un mercatino semplice e sostenibile. Accedi con il tuo account o creane uno nuovo: bastano pochi secondi.</p>
           <ul class="auth-points">
-            <li><span class="auth-point-icon">${icon("i-shield")}</span><span><strong>Account personale</strong><small>Login con email o username; password salvata solo come hash con sale.</small></span></li>
+            <li><span class="auth-point-icon">${icon("i-shield")}</span><span><strong>Account personale</strong><small>Registrazione con email, username e password; password salvata solo come hash con sale.</small></span></li>
             <li><span class="auth-point-icon">${icon("i-tag")}</span><span><strong>Compra, vendi, fai offerte</strong><small>16 tabelle, 13 entità e 18 relazioni del diagramma E/R.</small></span></li>
             <li><span class="auth-point-icon">${icon("i-wifi-off")}</span><span><strong>PWA installabile e offline</strong><small>Funziona anche senza connessione dopo la prima visita.</small></span></li>
           </ul>
@@ -2571,21 +2556,6 @@
       case "chiudi-modale":
         chiudiModale();
         return;
-      case "demo-login": {
-        const uidDemo = el.dataset.demoUser || "";
-        const uDemo = DB.utente(uidDemo);
-        if (!uDemo || !ACCOUNT_DEMO.includes(uidDemo)) {
-          toast("Account demo non disponibile.", "error");
-          return;
-        }
-        try {
-          DB.setCurrentUserId(uidDemo);
-          completaAccesso(uDemo, `Accesso demo: ${nomeCompleto(uDemo)}`);
-        } catch (err) {
-          toast(err.message || "Accesso non riuscito.", "error");
-        }
-        return;
-      }
       case "logout": {
         DB.logout();
         ui.dopoAccesso = null;
@@ -2871,7 +2841,7 @@
       ui.dopoAccesso = null;
       navDepth = 0;
       aggiornaHeader();
-      toast("Dati demo reimpostati: accedi di nuovo", "success");
+      toast("Dati iniziali ripristinati: accedi di nuovo o registrati", "success");
       vaiA("#/accedi");
     }
   });

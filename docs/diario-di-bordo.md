@@ -16,9 +16,9 @@ Questo diario raccoglie le tappe del progetto, i log settimanali (ogni venerdì:
 | Tipo di prodotto | Web app progressiva (PWA) installabile e funzionante offline |
 | Tecnologie | HTML5, CSS3, JavaScript vanilla, `localStorage`, Web App Manifest, Service Worker |
 | Database | 13 entità, 18 relazioni, 3 relazioni N:M, 1 entità debole (`Foto`), 1 generalizzazione (`MetodoPagamento` → `Carta`, `PayPal`); schema relazionale di 16 tabelle |
-| Viste dell'app | 11 (Esplora, Cerca, Dettaglio articolo, Vendi, Preferiti, Offerte, Ordini, Dettaglio ordine, Profilo, Profilo venditore, Database) |
-| Dati dimostrativi | 7 utenti, 27 articoli, 59 foto, 8 offerte, 8 ordini, 6 recensioni e le altre collezioni dello schema |
-| Materiali finali | App PWA, diagramma E/R completo e compatto (SVG/PNG), schema relazionale, documento PDF (24 pagine nella versione finale), video tutorial (circa 4 minuti), README, questo diario |
+| Viste dell'app | 13: 11 dell'app (Esplora, Cerca, Dettaglio articolo, Vendi, Preferiti, Offerte, Ordini, Dettaglio ordine, Profilo, Profilo venditore, Database) più **Accedi** e **Crea account** |
+| Dati iniziali | 7 utenti del catalogo (U01–U07, senza password di accesso), 27 articoli, 59 foto, 8 offerte, 8 ordini, 6 recensioni e le altre collezioni dello schema; gli account creati con la registrazione si aggiungono a `utenti` (U08, U09, …) |
+| Materiali finali | App PWA, diagramma E/R completo e compatto (SVG/PNG), schema relazionale, documento PDF (24 pagine nella versione finale), video tutorial (circa 4 minuti e mezzo), README, questo diario |
 | Pubblicazione | Repository GitHub pubblico + GitHub Pages |
 
 ---
@@ -102,7 +102,7 @@ Il progetto è stato sviluppato seguendo le scadenze indicate dalla traccia, lav
   - **Dettaglio articolo** con galleria foto, venditore, articoli correlati, preferiti, offerta e «Compra ora»;
   - **Vendi** con caricamento di fino a 5 foto dal dispositivo, ridimensionate nel browser e salvate come data URL JPEG;
   - **Preferiti**, **Offerte** (inviate e ricevute, accetta/rifiuta/ritira), **Ordini** (acquisti e vendite, stati in preparazione → spedito → consegnato, tracking, spedizione e pagamento), **Recensioni**;
-  - **Profilo** con indirizzi, metodi di pagamento, taglie preferite, recensioni ricevute, cambio tra i 7 account dimostrativi e ripristino dei dati;
+  - **Profilo** con indirizzi, metodi di pagamento, taglie preferite, recensioni ricevute e ripristino dei dati (in seguito aggiunti aggiunta indirizzi/metodi e logout);
   - **Profilo venditore** e pagina **Database** per esplorare le 16 tabelle dello schema con colonne, chiavi e record.
 - Scritta la logica dei dati in `db.js` (API `window.DB`) con persistenza in `localStorage` e dati dimostrativi in `data.js` (7 utenti, 27 articoli con 59 foto, 8 offerte, 8 ordini, 8 spedizioni, 8 pagamenti, 6 recensioni, più categorie, taglie, indirizzi, metodi di pagamento, preferiti).
 - Aggiunti manifest, icone PWA (192, 512, maskable, apple-touch, favicon), Service Worker con precache di 102 risorse (poi 109 con gli avatar) e funzionamento offline.
@@ -136,9 +136,10 @@ Il progetto è stato sviluppato seguendo le scadenze indicate dalla traccia, lav
 
 - **Revisione dei bug**: portato il limite delle foto di «Vendi» a 5 (coerente con i testi), corretto il numero d'ordine annuale, usata sempre la generalizzazione `MetodoPagamento → Carta / PayPal` per salvare i metodi, reso il toast non cliccabile (non copre più i pulsanti), corretti i layout mobili della hero e della ricerca.
 - **Accesso e registrazione**: aggiunte le viste **Accedi** e **Crea account** (`#/accedi`, `#/registrati`) e il controllo della sessione in `db.js`; senza sessione l'app mostra solo l'accesso. Le password sono salvate come **hash SHA-256 con sale** (`sha256$sale$hash`), mai in chiaro. La registrazione valida nome, cognome, username, città, password (almeno 8 caratteri con lettera e numero, ripetuta) ed **email** (deve contenere la `@` e un dominio con estensione valida come `.com`, `.it`, `.net`), con messaggi specifici campo per campo e controllo live mentre si digita.
-- **Nuovi account utilizzabili davvero**: dal Profilo si possono aggiungere indirizzi di spedizione (CAP di 5 cifre, provincia di 2 lettere) e metodi di pagamento (carta con algoritmo di Luhn e scadenza, salvando solo le ultime 4 cifre; PayPal con email validata). Un nuovo utente può così comprare e ricevere offerte accettate. Aggiunti anche logout e ripristino dati con chiusura della sessione; gli account demo restano disponibili con accesso rapido e password `Riuso2026`.
-- **Nuovo stile ispirato a Vinted**: interfaccia chiara con sfondi bianchi/grigi, accento teal `#007782`, tipografia Inter, header con barra di ricerca, schede prodotto essenziali con foto 3:4, categorie con foto reali, pagina di accesso con mosaico di foto. Aggiunte foto reali anche per gli **avatar** dei 7 profili demo (nuova cartella `assets/img/avatar/`).
-- **Test aggiornati**: 68 test di accesso/registrazione, 106 end-to-end, 14 mobile, nessun overflow su 16 rotte per 5 larghezze. Rigenerate le schermate (15 desktop + 10 mobile), aggiornati README, documento PDF, copione e video.
+- **Nessun account demo**: la schermata iniziale è solo **Accedi / Crea account**. Gli account si creano esclusivamente con la registrazione e vengono salvati nella collezione `utenti` del database dell'app (`localStorage`, chiave `riuso_db_v1`): il primo account creato è U08. Gli utenti U01–U07 del catalogo iniziale restano come venditori/acquirenti di partenza (titolari di articoli, ordini e recensioni) ma non hanno una password di accesso (`password_hash = "!disabilitato"`) e non possono essere usati per entrare.
+- **Nuovi account utilizzabili davvero**: dal Profilo si possono aggiungere indirizzi di spedizione (CAP di 5 cifre, provincia di 2 lettere) e metodi di pagamento (carta con algoritmo di Luhn e scadenza, salvando solo le ultime 4 cifre; PayPal con email validata). Un nuovo utente può così comprare e ricevere offerte accettate. Aggiunti anche logout e ripristino dei dati iniziali con chiusura della sessione.
+- **Nuovo stile ispirato a Vinted**: interfaccia chiara con sfondi bianchi/grigi, accento teal `#007782`, tipografia Inter, header con barra di ricerca, schede prodotto essenziali con foto 3:4, categorie con foto reali, pagina di accesso con mosaico di foto. Aggiunte foto reali anche per gli **avatar** dei 7 profili del catalogo iniziale (nuova cartella `assets/img/avatar/`).
+- **Test aggiornati**: 79 test di accesso/registrazione (inclusi assenza di account demo e migrazione v2→v3), 107 end-to-end, 14 mobile, nessun overflow su 16 rotte per 5 larghezze. Rigenerate le schermate (15 desktop + 10 mobile), aggiornati README, documento PDF, copione e video (cache del Service Worker portata a `riuso-v3`).
 
 **Difficoltà** — Rendere un'app senza server simile a un'app con login reale (sessione, hash delle password, validazioni) e mantenere coerenti dati e test dopo il cambio di stile.
 
@@ -150,8 +151,8 @@ Il progetto è stato sviluppato seguendo le scadenze indicate dalla traccia, lav
 
 | Verifica | Esito |
 |---|---|
-| Test accesso e registrazione (gate, login, logout, validazioni email/password, nuovo account, indirizzo, carta/PayPal, acquisto, reset, migrazione) | **68 superati, 0 falliti** |
-| Test end-to-end (router, viste, ricerca, filtri, preferiti, offerte, checkout, spedizione, consegna, recensione, pubblicazione articolo, cambio utente, Database, ripristino, PWA offline) | **106 superati, 0 falliti** |
+| Test accesso e registrazione (gate, assenza di account demo, login, logout, validazioni email/password, nuovo account salvato nel database, indirizzo, carta/PayPal, acquisto, reset, migrazione v2→v3) | **79 superati, 0 falliti** |
+| Test end-to-end (router, viste, ricerca, filtri, preferiti, offerte, checkout, spedizione, consegna, recensione, pubblicazione articolo, sessione di test per gli utenti del catalogo, Database, ripristino, PWA offline) | **107 superati, 0 falliti** |
 | Test mobile (navigazione inferiore, filtri, modali, azioni) | **14 superati, 0 falliti** |
 | Layout e overflow orizzontale (360, 390, 768, 1024, 1366 px su 16 rotte, incluse Accedi e Registrati) | **Nessun overflow** |
 | Coerenza classi CSS usate da `app.js` e presenti in `styles.css` | **OK** |

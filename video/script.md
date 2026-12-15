@@ -1,7 +1,7 @@
 # Riuso — Tutorial · Copione e note di realizzazione
 
 **Video:** `video/Tutorial_Riuso.mp4`
-**Durata:** 4 minuti e 37 secondi (277 s) · **Formato:** 1920×1080, 25 fps, H.264 + AAC stereo 48 kHz
+**Durata:** 4 minuti e 39 secondi (279 s) · **Formato:** 1920×1080, 25 fps, H.264 + AAC stereo 48 kHz
 **Tema:** D — Vendita dell'usato · Progetto individuale di informatica · Classe 5G · a.s. 2026/2027
 **Autore:** Giulio Ottaviani · **Docente:** Prof. Buccino
 **Contenuti richiesti:** che cosa fa l'app, come si usa, com'è fatto il diagramma E/R.
@@ -15,16 +15,16 @@
 | # | Inizio | Fine | Durata | Sezione | Diapositiva | Contenuto |
 |---|---|---|---|---|---|---|
 | 1 | 0:00 | 0:20 | 19,5 s | Introduzione | Titolo | Titolo, logo, sintesi del tutorial, autore e docente |
-| 2 | 0:20 | 1:03 | 43,5 s | L'app | Che cos'è Riuso | PWA, 13 viste, accesso e registrazione, 16 collezioni, 109 risorse offline |
-| 3 | 1:03 | 1:24 | 20,9 s | L'app | Esplora e Cerca | Ricerca da hero/header, filtri, ordinamento, ricerca testuale |
-| 4 | 1:24 | 1:50 | 25,9 s | L'app | Dettaglio, preferiti e offerte | Galleria, preferiti, offerte, ordine |
-| 5 | 1:50 | 2:14 | 24,1 s | L'app | Comprare, spedire, recensire | Checkout, spedizione, tracking, recensione |
-| 6 | 2:14 | 2:42 | 27,6 s | L'app | Vendere e gestire il profilo | Pubblicazione con foto, profilo, aggiunta indirizzo/metodo, logout |
-| 7 | 2:42 | 3:01 | 19,1 s | L'app | Il database dentro l'app | Le 16 tabelle nella pagina Database |
-| 8 | 3:01 | 3:31 | 30,7 s | Diagramma E/R | Entità, relazioni e cardinalità | Notazione Chen, 13 entità, 18 relazioni, 36 cardinalità |
-| 9 | 3:31 | 3:55 | 23,7 s | Diagramma E/R | Relazioni N:M ed entità debole | preferisce, offre, taglie preferite; Foto |
-| 10 | 3:55 | 4:08 | 13,0 s | Diagramma E/R | La generalizzazione MetodoPagamento | ISA totale ed esclusiva: Carta, PayPal |
-| 11 | 4:08 | 4:36 | 28,3 s | Conclusione | Dalle tabelle alla PWA | Schema relazionale a 16 tabelle e chiusura |
+| 2 | 0:20 | 1:06 | 46,2 s | L'app | Che cos'è Riuso | PWA, 13 viste, nessun account demo (registrazione e accesso), 16 collezioni, 109 risorse offline |
+| 3 | 1:06 | 1:27 | 20,9 s | L'app | Esplora e Cerca | Ricerca da hero/header, filtri, ordinamento, ricerca testuale |
+| 4 | 1:27 | 1:53 | 25,9 s | L'app | Dettaglio, preferiti e offerte | Galleria, preferiti, offerte, ordine |
+| 5 | 1:53 | 2:17 | 24,1 s | L'app | Comprare, spedire, recensire | Checkout, spedizione, tracking, recensione |
+| 6 | 2:17 | 2:44 | 27,6 s | L'app | Vendere e gestire il profilo | Pubblicazione con foto, profilo, aggiunta indirizzo/metodo, logout |
+| 7 | 2:44 | 3:03 | 19,1 s | L'app | Il database dentro l'app | Le 16 tabelle nella pagina Database |
+| 8 | 3:03 | 3:34 | 30,7 s | Diagramma E/R | Entità, relazioni e cardinalità | Notazione Chen, 13 entità, 18 relazioni, 36 cardinalità |
+| 9 | 3:34 | 3:58 | 23,7 s | Diagramma E/R | Relazioni N:M ed entità debole | preferisce, offre, taglie preferite; Foto |
+| 10 | 3:58 | 4:11 | 13,0 s | Diagramma E/R | La generalizzazione MetodoPagamento | ISA totale ed esclusiva: Carta, PayPal |
+| 11 | 4:11 | 4:39 | 28,3 s | Conclusione | Dalle tabelle alla PWA | Schema relazionale a 16 tabelle e chiusura |
 
 ---
 
@@ -39,12 +39,12 @@
 
 ---
 
-### Scena 2 — Che cos'è Riuso (0:20 – 1:03)
+### Scena 2 — Che cos'è Riuso (0:20 – 1:06)
 
-**Diapositiva.** Kicker «L'app in breve», titolo «Che cos'è Riuso». Punti: PWA che si installa dal browser; solo HTML, CSS e JavaScript; 13 viste (accesso, registrazione e 11 viste dell'app); accesso con email o username, password con hash e sale; dati in `localStorage` in 16 collezioni; Service Worker con 109 risorse in cache. In basso i numeri chiave: 13 viste, 16 tabelle, 109 risorse offline, 7 account demo. A destra: schermata Esplora desktop e mobile, badge «Funziona offline».
+**Diapositiva.** Kicker «L'app in breve», titolo «Che cos'è Riuso». Punti: PWA che si installa dal browser; solo HTML, CSS e JavaScript; 13 viste (accesso, registrazione e 11 viste dell'app); nessun account demo: registrazione con email e password; dati in `localStorage` in 16 collezioni; Service Worker con 109 risorse in cache. In basso i numeri chiave: 13 viste, 16 tabelle, 109 risorse offline, 5 categorie. A destra: schermata Esplora desktop e mobile, badge «Funziona offline».
 
 **Voce narrante.**
-> Riuso è una web app progressiva, cioè una PWA: si installa sul telefono o sul computer direttamente dal browser, come un'app normale. È costruita con HTML, CSS e JavaScript, senza framework, e comprende tredici viste, tra cui l'accesso e la registrazione, Esplora, Cerca, il dettaglio degli articoli, Vendi, Offerte, Ordini e la pagina Database. Per entrare si usa uno dei sette account dimostrativi oppure si crea un nuovo account con email e password. I dati sono salvati nel browser in sedici collezioni che seguono lo schema del database. Il Service Worker mette in cache centonove risorse, così l'app funziona anche offline.
+> Riuso è una web app progressiva, cioè una PWA: si installa sul telefono o sul computer direttamente dal browser, come un'app normale. È costruita con HTML, CSS e JavaScript, senza framework, e comprende tredici viste, tra cui l'accesso e la registrazione, Esplora, Cerca, il dettaglio degli articoli, Vendi, Offerte, Ordini e la pagina Database. Non ci sono account demo: per entrare bisogna registrarsi con nome, email e password, e poi accedere con le proprie credenziali. L'account e i dati sono salvati nel browser in sedici collezioni che seguono lo schema del database. Il Service Worker mette in cache centonove risorse, così l'app funziona anche offline.
 
 ---
 
@@ -77,7 +77,7 @@
 
 ### Scena 6 — Vendere e gestire il profilo (2:14 – 2:42)
 
-**Diapositiva.** Titolo «Vendere e gestire il profilo». Punti: Vendi con titolo, descrizione, prezzo, categoria, taglia; fino a 5 foto caricate dal dispositivo e compresse nel browser; Profilo con indirizzi, metodi di pagamento, taglie preferite, recensioni; Aggiungi indirizzo e metodo (carta o PayPal), Esci dall'account; 7 account dimostrativi e ripristino dei dati iniziali. A destra: modulo Vendi su desktop e su smartphone.
+**Diapositiva.** Titolo «Vendere e gestire il profilo». Punti: Vendi con titolo, descrizione, prezzo, categoria, taglia; fino a 5 foto caricate dal dispositivo e compresse nel browser; Profilo con indirizzi, metodi di pagamento, taglie preferite, recensioni; Aggiungi indirizzo e metodo (carta o PayPal), Esci dall'account; ripristino dei dati iniziali dal Profilo. A destra: modulo Vendi su desktop e su smartphone.
 
 **Voce narrante.**
 > Con la pagina Vendi si pubblica un nuovo annuncio: titolo, descrizione, prezzo, categoria, taglia e fino a cinque foto caricate dal dispositivo, che vengono ridimensionate nel browser. Nel Profilo si trovano indirizzi, metodi di pagamento, taglie preferite e recensioni ricevute; da qui si può uscire dall'account per entrare con un altro utente, aggiungere un indirizzo o un metodo di pagamento e ripristinare i dati iniziali.
@@ -131,9 +131,9 @@
 
 ## 3. Note di realizzazione
 
-- **Diapositive:** 11 diapositive 1920×1080 disegnate in HTML/CSS con il carattere Inter e il tema di Riuso 2.0 (fondo chiaro, accento teal `#007782`, titolo su fondo teal scuro); le schermate dell'app e i diagrammi (compatto, dettagli E/R, schema relazionale) provengono da `docs/`.
+- **Diapositive:** 11 diapositive 1920×1080 disegnate in HTML/CSS con il carattere Inter e il tema di Riuso 2.0 (fondo chiaro, accento teal `#007782`, titolo su fondo teal scuro); le schermate dell'app (con la schermata di accesso senza account demo) e i diagrammi (compatto, dettagli E/R, schema relazionale) provengono da `docs/`.
 - **Voce:** una traccia audio WAV per ciascuna scena, generata con sintesi vocale italiana (voce *Microsoft Elsa Desktop*, SAPI), a velocità leggermente sostenuta; ciascuna traccia è stata normalizzata a circa −16 LUFS (picco massimo −1,5 dBTP) e separata dalla scena successiva con brevi pause (0,4–0,5 s, più lunghe all'inizio e alla fine).
-- **Montaggio:** ogni scena è un fermo immagine con dissolvenza in entrata e in uscita (0,3 s; 0,55 s in apertura, 0,95 s in chiusura) e la relativa voce; le 11 scene sono unite in un unico flusso H.264/AAC a 25 fps con `faststart` per la riproduzione web. Risoluzione 1920×1080, audio AAC stereo 48 kHz 192 kbps, durata complessiva 4:37, file circa 35 MB.
+- **Montaggio:** ogni scena è un fermo immagine con dissolvenza in entrata e in uscita (0,3 s; 0,55 s in apertura, 0,95 s in chiusura) e la relativa voce; le 11 scene sono unite in un unico flusso H.264/AAC a 25 fps con `faststart` per la riproduzione web. Risoluzione 1920×1080, audio AAC stereo 48 kHz 192 kbps, durata complessiva 4:39, file circa 36 MB.
 - **Perché la voce è sintetica:** il video è stato prodotto con strumenti automatici di sintesi vocale; la scelta è dichiarata nel README, nel documento PDF e in questa nota.
 - **Riferimenti:** il testo del video è coerente con il documento PDF (`docs/Documento_Riuso.pdf`), con il diagramma E/R (`docs/diagramma-er.png`) e con il codice dell'app.
 

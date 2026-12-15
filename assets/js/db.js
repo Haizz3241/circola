@@ -173,7 +173,7 @@
     try {
       localStorage.setItem(DB_KEY, JSON.stringify(state));
     } catch (err) {
-      throw new Error("Spazio di archiviazione pieno: prova a rimuovere qualche foto caricata o reimposta i dati demo.");
+      throw new Error("Spazio di archiviazione pieno: prova a rimuovere qualche foto caricata o reimposta i dati iniziali.");
     }
   }
 
@@ -197,15 +197,16 @@
       const raw = localStorage.getItem(DB_KEY);
       if (raw) {
         const parsed = JSON.parse(raw);
-        if (parsed && (parsed.versione === 2 || parsed.versione === 1) && Array.isArray(parsed.articoli) && Array.isArray(parsed.utenti)) {
+        if (parsed && [1, 2, 3].includes(parsed.versione) && Array.isArray(parsed.articoli) && Array.isArray(parsed.utenti)) {
           state = parsed;
-          if (parsed.versione === 1) {
-            // migrazione dalla versione precedente: hash reali per gli account demo e logout forzato
+          if (parsed.versione < 3) {
+            // Migrazione: gli utenti del catalogo iniziale (U01…U07) non sono più account di accesso.
+            // Gli account creati con la registrazione (U08 in poi) restano validi; la sessione viene chiusa.
             window.RIUSO_SEED.utenti.forEach((su) => {
               const u = state.utenti.find((x) => x.id_utente === su.id_utente);
-              if (u && (!u.password_hash || String(u.password_hash).startsWith("demo$"))) u.password_hash = su.password_hash;
+              if (u) u.password_hash = su.password_hash;
             });
-            state.versione = 2;
+            state.versione = 3;
             clearSession();
             save();
           }
@@ -213,7 +214,7 @@
         }
       }
     } catch (err) {
-      /* dati corrotti: si riparte dai dati demo */
+      /* dati corrotti: si riparte dai dati iniziali */
     }
     reset();
   }
@@ -286,6 +287,7 @@
     }
     const chiave = id.toLowerCase();
     const u = state.utenti.find((x) => (isEmail ? normalizzaEmail(x.email) === normalizzaEmail(chiave) : String(x.username).toLowerCase() === chiave));
+    // Gli utenti del catalogo iniziale hanno password_hash non valido ("!disabilitato"): possono accedere solo gli account registrati.
     if (!u || !verificaPassword(pw, u.password_hash)) throw new Error("Email/username o password non corretti.");
     setCurrentUserId(u.id_utente);
     return u;
