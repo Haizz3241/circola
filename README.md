@@ -39,7 +39,7 @@ Circola è una **web app progressiva (PWA) installabile** per vendere, cercare e
 
 Ogni anno molti oggetti ancora in buone condizioni restano inutilizzati: capi di abbigliamento, scarpe, borse, libri, complementi d'arredo. **Circola** dà loro una seconda vita: chi non li usa più li pubblica con foto, descrizione, categoria e taglia; chi li cerca li esplora, li salva tra i preferiti, fa un'offerta o compra subito, scegliendo indirizzo e metodo di pagamento. Il venditore gestisce le offerte ricevute, spedisce gli ordini e riceve recensioni.
 
-Il nome **Circola** viene dal verbo «circolare»: richiama l'economia circolare, cioè oggetti che tornano in circolo. È corto e italiano, e il sottotitolo *«Mercatino dell'usato»* spiega subito il servizio. L'identità visiva segue uno stile **pulito e orientato ai prodotti**, ispirato ai marketplace come Vinted: sfondi bianchi e grigi neutri, accento **teal** (`#007782`), angoli contenuti, foto grandi e protagonisti, schede prodotto in stile Vinted (foto quadrate 1:1 con angoli da 8 px e ritaglio centrale, 5 colonne in home e 4 nella ricerca, pillola bianca del cuore con icona grigia e conteggio in basso a destra, titolo su due righe, taglia · condizioni, prezzo in grassetto e totale con spedizione in teal) e tipografia **Inter**. Le foto sono reali: Unsplash per articoli e avatar, WordPress Photo Directory (CC0) per il cuscino giallo A12 e Flickr (CC BY, gavinwhitner) per le cuffie gialle A10; fonti, licenze e ritagli sono in [`docs/foto-fonti.md`](docs/foto-fonti.md). Le stesse foto sono usate anche per il mosaico della home, le copertine delle categorie e la schermata di accesso. Nel restyling finale il banner della home è un riquadro teal con le foto, le categorie sono cerchi con foto, l'header mette la ricerca in evidenza con le voci di navigazione su una seconda riga, e il profilo ha una fascia colorata con l'avatar sovrapposto. Per l'ultimo ritocco ho confrontato l'app con il Vinted italiano aperto nel browser: stesso header bianco con bordo tenue, ricerca grigia, sfondo secondario `#edf2f2`, angoli contenuti, foto verticali 4:5, pillola del cuore da 32 px con icona grigia `#5a6566` e conteggio 12 px, titolo 14 px, meta 12 px, prezzo 16 px e totale in teal da 12 px.
+Il nome **Circola** viene dal verbo «circolare»: richiama l'economia circolare, cioè oggetti che tornano in circolo. È corto e italiano, e il sottotitolo *«Mercatino dell'usato»* spiega subito il servizio. L'identità visiva è calda e curata, da mercatino dell'usato: sfondo **crema** (`#FAF7F2`), superfici **bianche** (`#FFFFFF`), testo **antracite** (`#1F2523`), **verde bosco** (`#1F5C4A`) come colore principale e **terracotta** (`#B4532A`) per pulsanti e badge in evidenza; titoli in **Fraunces**, testi, pulsanti e prezzi in **Inter**, angoli e ombre coerenti, transizioni leggere che rispettano `prefers-reduced-motion`, contrasto del testo almeno 4,5:1 e focus da tastiera sempre visibile. Le schede prodotto si ispirano a Vinted: foto quadrate 1:1 con angoli da 8 px e ritaglio centrale, 5 colonne in home e 4 nella ricerca, pillola bianca del cuore con conteggio, titolo su due righe, taglia · condizioni, prezzo in grassetto e totale con spedizione. Le foto sono reali: Unsplash per articoli e avatar, WordPress Photo Directory (CC0) per il cuscino giallo A12 e Flickr (CC BY, gavinwhitner) per le cuffie gialle A10; fonti, licenze e ritagli sono in [`docs/foto-fonti.md`](docs/foto-fonti.md). Il banner della home è verde bosco con le foto, le categorie sono cerchi con foto, l'header mette la ricerca (unica, visibile a ogni larghezza) in evidenza con le voci di navigazione su una seconda riga, e il profilo ha una fascia colorata con l'avatar sovrapposto. Nel Profilo la sezione **Backup e ripristino** permette di esportare e importare un backup JSON o ripristinare i dati demo; ogni scheda prodotto ha il pulsante (i) per vedere articolo, spedizione e totale.
 
 **Obiettivi della traccia e come sono stati raggiunti**
 
@@ -117,7 +117,7 @@ Lo schema completo con tutte le colonne, le chiavi e le note è in [`docs/schema
 - **Tecnologie**: HTML5, CSS3 e JavaScript vanilla, senza framework né passaggi di build.
 - **Architettura**: `index.html` (shell, sprite delle icone SVG, modali, toast), `app.js` (router hash, viste, form, eventi, PWA), `db.js` (API `window.DB` per leggere e scrivere le 16 collezioni, autenticazione e validazioni), `data.js` (dati iniziali del catalogo e `CIRCOLA_SCHEMA`).
 - **Persistenza**: `localStorage` con tre chiavi: `circola_db_v1` (le 16 collezioni, versione 3 dello schema), `circola_sessione_v1` (l'utente che ha effettuato l'accesso) e la cache del Service Worker. Al primo avvio viene caricato il catalogo iniziale; eventuali dati delle versioni precedenti vengono migrati automaticamente (utenti del catalogo disabilitati all'accesso, account registrati conservati e sessione chiusa). Dopo il cambio di nome le chiavi le chiavi con il prefisso precedente sono diventate `circola_*`: al primo avvio i dati già salvati vengono copiati nelle nuove chiavi, gli account registrati restano validi e le vecchie chiavi vengono eliminate.
-- **PWA**: `manifest.webmanifest` con nome, colori (`theme_color` `#007782`), icone 192/512/maskable, `display: standalone`, scorciatoie e `start_url` relativo; Service Worker (`sw.js`, cache `circola-v2`) che alla prima visita mette in cache **109 risorse** (pagina, stili, script, font, icone, foto degli articoli e avatar) e serve l'app anche offline. Le risorse vengono precaricate con `?v=2` per ignorare la cache HTTP del browser e, quando un nuovo Service Worker prende il controllo, la pagina si ricarica una volta per mostrare subito la versione aggiornata.
+- **PWA**: `manifest.webmanifest` con nome, colori (`theme_color` `#1F5C4A`), icone 192/512/maskable, `display: standalone`, scorciatoie e `start_url` relativo; Service Worker (`sw.js`, cache `circola-v6`) che alla prima visita mette in cache **109 risorse** (pagina, stili, script, font, icone, foto degli articoli e avatar) e serve l'app anche offline. Le risorse vengono precaricate con `?v=6` per ignorare la cache HTTP del browser e, quando un nuovo Service Worker prende il controllo, la pagina si ricarica una volta per mostrare subito la versione aggiornata.
 - **Compatibilità GitHub Pages**: tutti i percorsi sono relativi, il routing usa l'hash (`#/pagina`), è presente il file `.nojekyll`.
 - **Responsive e accessibilità**: navigazione superiore su desktop (Esplora, Cerca, Vendi, Preferiti, Offerte, Ordini, Database + chip utente) e inferiore su mobile (Esplora, Cerca, Vendi, Attività, Profilo); skip-link, `aria-label`, focus visibile, modali chiuse con Esc, messaggi toast. Nessuno scorrimento orizzontale da 360 px in su.
 - **Installazione**: su Chrome/Edge desktop o Android si usa il pulsante **Installa** nell'header (quando il browser lo propone) o l'icona di installazione nella barra dell'indirizzo; su iOS: Condividi → *Aggiungi a Home*.
@@ -157,12 +157,12 @@ L'app non ha un server: account, password (come hash con sale) e dati restano ne
 **Percorso suggerito**
 
 1. Apri l'app: si parte da **Accedi**. Crea un nuovo account compilando il modulo di registrazione (prova anche le validazioni di email e password) e poi accedi con le tue credenziali.
-2. In **Esplora**, usa la ricerca (hero o header), filtra per categoria o taglia e apri un articolo disponibile (ad esempio *Giacca in pelle nera*).
+2. In **Esplora**, usa la ricerca nell'header, filtra per categoria o taglia e apri un articolo disponibile (ad esempio *Giacca in pelle nera*).
 3. Aggiungi l'articolo ai **Preferiti** o invia un'**offerta** dal pulsante *Fai un'offerta*; per comprare, aggiungi prima indirizzo e metodo di pagamento dal **Profilo**.
 4. Per usare l'app come venditore, registra un secondo account: dal **Profilo → Esci dall'account** accedi con l'altro account, pubblica un annuncio con **Vendi** oppure fai un'offerta o compra l'articolo dell'altro utente.
 5. In **Offerte → Ricevute** accetta l'offerta (vengono creati ordine e spedizione); in **Ordini** apri l'ordine: come venditore premi *Spedisci ordine*, come acquirente *Conferma consegna* e poi lascia una **recensione**.
 6. Su **Database** esplora le 16 tabelle e vedi riflessi account creati, annunci, offerte e ordini.
-7. Per tornare ai dati iniziali: **Profilo → Reimposta dati iniziali** (gli account creati vengono eliminati, la sessione viene chiusa e si torna alla schermata di accesso).
+7. Dal **Profilo → Backup e ripristino** puoi esportare un backup JSON (senza la sessione), importarne uno (con validazione e conferma) o usare **Ripristina dati demo** (gli account creati vengono eliminati, la sessione viene chiusa e si torna alla schermata di accesso).
 
 > I dati sono salvati solo nel browser su cui usi l'app (`localStorage`). Le foto caricate con «Vendi» sono ridimensionate nel browser e salvate come data URL JPEG. Le password non vengono mai memorizzate in chiaro.
 
@@ -176,7 +176,7 @@ circola/
 ├── .nojekyll                   evita l'elaborazione Jekyll su GitHub Pages
 ├── README.md                   questo file
 ├── assets/
-│   ├── css/styles.css          design system, tema ispirato a Vinted, stili delle viste e responsive
+│   ├── css/styles.css          design system, tema caldo (verde bosco/terracotta/crema, Fraunces e Inter) e responsive
 │   ├── js/data.js              dati iniziali del catalogo + CIRCOLA_SCHEMA (16 tabelle)
 │   ├── js/db.js                API window.DB (persistenza, autenticazione, validazioni, query, azioni sui dati)
 │   ├── js/app.js               router hash, viste (incluse Accedi e Crea account), form, modali, PWA
@@ -186,7 +186,7 @@ circola/
 │       ├── prodotti/           86 immagini: 27 articoli con foto, varianti e miniature
 │       └── avatar/             7 foto reali dei profili del catalogo iniziale (U01…U07)
 ├── docs/
-│   ├── Documento_Circola.pdf     documento di progetto (24 pagine)
+│   ├── Documento_Circola.pdf     documento di progetto (25 pagine)
 │   ├── diagramma-er.svg/.png           diagramma E/R completo (notazione Chen)
 │   ├── diagramma-er-compatto.svg/.png  diagramma E/R solo entità e relazioni
 │   ├── schema-relazionale.svg/.png     schema logico delle 16 tabelle
@@ -224,13 +224,15 @@ Durante lo sviluppo l'applicazione è stata verificata con test automatici in Ch
 | Verifica | Esito | Cosa controlla |
 |---|---|---|
 | Test accesso e registrazione | **79 superati, 0 falliti** | Gate senza sessione, assenza di account demo (nessun pulsante di accesso rapido; utenti del catalogo non abilitati all'accesso), login con email/username e password, errori su credenziali e formato email, logout, persistenza sessione, validazione campo per campo di email (`@`, dominio, estensione), username e password, registrazione nuovo account (U08) salvato in `localStorage`, assenza di duplicati, aggiunta indirizzo e carta/PayPal (Luhn, scadenza, email PayPal), primo acquisto del nuovo utente, reset e migrazione v2→v3 |
-| Test end-to-end | **108 superati, 0 falliti** | Router e viste, schede prodotto in stile Vinted, ricerca da hero e header, filtri e ricerca, preferiti, offerte (invio, accetta, rifiuta, ritirata), checkout, spedizione e consegna, recensione, pubblicazione articolo con foto, sessione di test per gli utenti del catalogo, pagina Database, ripristino dati, PWA offline |
+| Test end-to-end | **108 superati, 0 falliti** | Router e viste, schede prodotto in stile Vinted, ricerca dall'header, filtri e ricerca, preferiti, offerte (invio, accetta, rifiuta, ritirata), checkout, spedizione e consegna, recensione, pubblicazione articolo con foto, sessione di test per gli utenti del catalogo, pagina Database, ripristino dati, PWA offline |
 | Test mobile | **14 superati, 0 falliti** | Navigazione inferiore, filtri, modali e azioni principali su viewport da smartphone (390×844) |
 | Layout e overflow | **0 overflow** | Nessuno scorrimento orizzontale su 16 rotte (14 dell'app + Accedi e Registrati) per 5 larghezze (360, 390, 768, 1024, 1366 px) |
 | Coerenza classi CSS | **OK** | Le classi usate da `app.js` esistono in `styles.css` |
 | Sintassi JavaScript | **OK** | `node --check` su `data.js`, `db.js`, `app.js`, `sw.js` |
 | Dati e integrità | **OK** | Conteggi delle 16 collezioni, ordini con 1 o 2 articoli, disponibilità coerente con `id_ordine`, riferimenti FK validi, foto per tutti gli articoli, password degli account registrati solo come hash `sha256$sale$…`, utenti del catalogo senza password (`!disabilitato`) |
 | PWA | **OK** | Manifest valido, Service Worker registrato, 109 risorse in precache, navigazione offline con fallback su `index.html`, percorsi relativi |
+
+> **Verifiche dei blocchi A–D**: 37 controlli per Vendi dopo l'accesso, popover spese e backup/ripristino; 9 per miniature 1:1, foto e fonti; 12 per palette, font, contrasto ≥ 4,5:1, focus e `prefers-reduced-motion`. Layout verificato senza overflow a 360, 640, 900, 1120 e 1440 px.
 
 I test automatici (Puppeteer/Chrome headless) sono stati eseguiti in locale durante lo sviluppo; gli script e i relativi esiti sono riassunti nel capitolo 9 del documento PDF.
 
@@ -243,7 +245,7 @@ I test automatici (Puppeteer/Chrome headless) sono stati eseguiti in locale dura
 ## Crediti, licenze e note
 
 - **Foto**: immagini reali da [Unsplash](https://unsplash.com) (licenza Unsplash), [WordPress Photo Directory](https://wordpress.org/photos/) (CC0) e [Flickr](https://www.flickr.com) (CC BY, via Openverse) per articoli, avatar, copertine e schermata di accesso; ogni fonte, licenza e ritaglio è annotato in [`docs/foto-fonti.md`](docs/foto-fonti.md). I file sono JPEG in locale con lato lungo massimo 800 px e qualità circa 80.
-- **Caratteri**: Inter e Fraunces, distribuiti con [SIL Open Font License](https://openfontlicense.org/). L'interfaccia usa Inter; i file di Fraunces restano inclusi nel progetto.
+- **Caratteri**: **Fraunces** per i titoli e **Inter** per testi, pulsanti e prezzi, distribuiti con [SIL Open Font License](https://openfontlicense.org/) e inclusi in locale in `assets/fonts/` (WOFF2, `font-display: swap`, fallback di sistema, nessuna CDN); entrambi sono nella cache del Service Worker.
 - **Icone**: sprite SVG e logo realizzati a mano per il progetto.
 - **Voce del video**: sintesi vocale in italiano (voce sintetica); le diapositive e le schermate sono dell'app Circola.
 - **Sviluppo**: il progetto è stato realizzato con l'assistenza di strumenti di intelligenza artificiale, con verifica e revisione di codice, diagrammi, test e contenuti. Il presente README e il documento PDF sono stati aggiornati il 15/12/2026.

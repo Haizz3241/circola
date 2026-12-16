@@ -16,7 +16,7 @@
 |---|---|---|---|---|---|---|
 | 1 | 0:00 | 0:20 | 19,5 s | Introduzione | Titolo | Titolo, logo, sintesi del tutorial, autore e docente |
 | 2 | 0:20 | 1:06 | 46,2 s | L'app | Che cos'è Circola | PWA, 13 viste, nessun account demo (registrazione e accesso), 16 collezioni, 109 risorse offline |
-| 3 | 1:06 | 1:27 | 20,9 s | L'app | Esplora e Cerca | Ricerca da hero/header, filtri, ordinamento, ricerca testuale |
+| 3 | 1:06 | 1:27 | 20,9 s | L'app | Esplora e Cerca | Ricerca dall'header, filtri, ordinamento, ricerca testuale |
 | 4 | 1:27 | 1:53 | 25,9 s | L'app | Dettaglio, preferiti e offerte | Galleria, preferiti, offerte, ordine |
 | 5 | 1:53 | 2:17 | 24,1 s | L'app | Comprare, spedire, recensire | Checkout, spedizione, tracking, recensione |
 | 6 | 2:17 | 2:44 | 27,6 s | L'app | Vendere e gestire il profilo | Pubblicazione con foto, profilo, aggiunta indirizzo/metodo, logout |
@@ -32,7 +32,7 @@
 
 ### Scena 1 — Titolo (0:00 – 0:20)
 
-**Diapositiva.** Sfondo teal scuro con motivo a puntini; logo Circola; titolo «Circola» in Inter, sottotitolo «Mercatino dell'usato»; descrizione del tutorial (che cosa fa, come si usa con accesso e registrazione, il diagramma E/R); chip «Tema D · Vendita dell'usato», «PWA installabile e offline», «13 entità · 18 relazioni · 16 tabelle»; a destra la schermata Esplora in una finestra del browser e il dettaglio articolo su smartphone. In alto i badge «109 risorse offline» e «16 tabelle E/R». In basso: «Autore: Giulio Ottaviani · Docente: Prof. Buccino · a.s. 2026/2027».
+**Diapositiva.** Sfondo verde bosco scuro con motivo a puntini; logo Circola; titolo «Circola» in Fraunces, sottotitolo «Mercatino dell'usato»; descrizione del tutorial (che cosa fa, come si usa con accesso e registrazione, il diagramma E/R); chip «Tema D · Vendita dell'usato», «PWA installabile e offline», «13 entità · 18 relazioni · 16 tabelle»; a destra la schermata Esplora in una finestra del browser e il dettaglio articolo su smartphone. In alto i badge «109 risorse offline» e «16 tabelle E/R». In basso: «Autore: Giulio Ottaviani · Docente: Prof. Buccino · a.s. 2026/2027».
 
 **Voce narrante.**
 > Benvenuti in Circola, il mercatino dell'usato. Questo tutorial presenta il progetto di informatica per il tema D, la vendita dell'usato: vedremo che cosa fa l'app, come si usa accedendo con il proprio account o creandone uno nuovo, e com'è fatto il diagramma Entità-Relazione alla base del database.
@@ -131,7 +131,7 @@
 
 ## 3. Note di realizzazione
 
-- **Diapositive:** 11 diapositive 1920×1080 disegnate in HTML/CSS con il carattere Inter e il tema di Circola 2.0 (fondo chiaro, accento teal `#007782`, titolo su fondo teal scuro); le schermate dell'app (con la schermata di accesso senza account demo) e i diagrammi (compatto, dettagli E/R, schema relazionale) provengono da `docs/`.
+- **Diapositive:** 11 diapositive 1920×1080 disegnate in HTML/CSS con Fraunces per i titoli e Inter per i testi e il tema caldo di Circola (fondo crema `#FAF7F2`, verde bosco `#1F5C4A`, terracotta `#B4532A`, titolo su fondo verde bosco scuro); le schermate dell'app (con la schermata di accesso senza account demo) e i diagrammi (compatto, dettagli E/R, schema relazionale) provengono da `docs/`.
 - **Voce:** una traccia audio WAV per ciascuna scena, generata con sintesi vocale italiana (voce *Microsoft Elsa Desktop*, SAPI), a velocità leggermente sostenuta; ciascuna traccia è stata normalizzata a circa −16 LUFS (picco massimo −1,5 dBTP) e separata dalla scena successiva con brevi pause (0,4–0,5 s, più lunghe all'inizio e alla fine).
 - **Montaggio:** ogni scena è un fermo immagine con dissolvenza in entrata e in uscita (0,3 s; 0,55 s in apertura, 0,95 s in chiusura) e la relativa voce; le 11 scene sono unite in un unico flusso H.264/AAC a 25 fps con `faststart` per la riproduzione web. Risoluzione 1920×1080, audio AAC stereo 48 kHz 192 kbps, durata complessiva 4:39, file circa 36 MB.
 - **Perché la voce è sintetica:** il video è stato prodotto con strumenti automatici di sintesi vocale; la scelta è dichiarata nel README, nel documento PDF e in questa nota.

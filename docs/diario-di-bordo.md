@@ -18,7 +18,7 @@ Questo diario raccoglie le tappe del progetto, i log settimanali (ogni venerdì:
 | Database | 13 entità, 18 relazioni, 3 relazioni N:M, 1 entità debole (`Foto`), 1 generalizzazione (`MetodoPagamento` → `Carta`, `PayPal`); schema relazionale di 16 tabelle |
 | Viste dell'app | 13: 11 dell'app (Esplora, Cerca, Dettaglio articolo, Vendi, Preferiti, Offerte, Ordini, Dettaglio ordine, Profilo, Profilo venditore, Database) più **Accedi** e **Crea account** |
 | Dati iniziali | 7 utenti del catalogo (U01–U07, senza password di accesso), 27 articoli, 59 foto, 8 offerte, 8 ordini, 6 recensioni e le altre collezioni dello schema; gli account creati con la registrazione si aggiungono a `utenti` (U08, U09, …) |
-| Materiali finali | App PWA, diagramma E/R completo e compatto (SVG/PNG), schema relazionale, documento PDF (24 pagine nella versione finale), video tutorial (circa 4 minuti e mezzo), README, questo diario |
+| Materiali finali | App PWA, diagramma E/R completo e compatto (SVG/PNG), schema relazionale, documento PDF (25 pagine nella versione finale), video tutorial (circa 4 minuti e mezzo), README, questo diario |
 | Pubblicazione | Repository GitHub pubblico + GitHub Pages |
 
 ---
@@ -119,7 +119,7 @@ Il progetto è stato sviluppato seguendo le scadenze indicate dalla traccia, lav
 
 **Che cosa ho fatto**
 
-- Ultimato il documento PDF (nella versione finale **24 pagine**): copertina, scheda del progetto, indice, analisi dei requisiti, diagramma E/R completo e compatto, tre ingrandimenti, glossario di entità e attributi, tabella delle 18 relazioni con cardinalità e traduzione logica, schema relazionale, architettura PWA e struttura del repository, schermate desktop e mobile, test, conclusioni, diario di bordo e crediti.
+- Ultimato il documento PDF (nella versione finale **25 pagine**): copertina, scheda del progetto, indice, analisi dei requisiti, diagramma E/R completo e compatto, tre ingrandimenti, glossario di entità e attributi, tabella delle 18 relazioni con cardinalità e traduzione logica, schema relazionale, architettura PWA e struttura del repository, schermate desktop e mobile, test, conclusioni, diario di bordo e crediti.
 - Registrato il **video tutorial** (circa 4 minuti, 1920×1080): cosa fa l'app, come si usa, com'è fatto il diagramma E/R. La voce narrante è sintetica (sintesi vocale in italiano) e il copione è in `video/script.md`.
 - Completato il `README.md` con descrizione, funzionalità, schema del database, istruzioni per l'uso e per l'esecuzione locale.
 - Verificata la coerenza dei dati, dei link e dei file; preparato il repository Git locale pronto per la pubblicazione su GitHub e l'attivazione di GitHub Pages.
@@ -161,7 +161,7 @@ Il progetto è stato sviluppato seguendo le scadenze indicate dalla traccia, lav
 | Integrità dei dati (16 collezioni, riferimenti FK validi, disponibilità coerente con `id_ordine`, ordini con 1 o 2 articoli, password solo come hash) | **OK** |
 | Diagramma E/R (13 entità, 18 relazioni, 36 cardinalità, 69 attributi, nessuna collisione) | **OK** |
 | PWA (manifest, Service Worker, 109 risorse in precache, navigazione offline, percorsi relativi) | **OK** |
-| Documento PDF (24 pagine, 33 immagini, nessuna immagine mancante) | **OK** |
+| Documento PDF (25 pagine, 33 immagini, nessuna immagine mancante) | **OK** |
 | Video tutorial (durata tra 3 e 5 minuti, 1920×1080, audio presente) | **OK** |
 
 ---
@@ -187,6 +187,18 @@ Modifiche fatte:
 - stile rifatto in modo più evidente, ispirato a Vinted: header con ricerca in evidenza, pulsante «Vendi» e voci di navigazione su una seconda riga; banner della home teal con foto; categorie a cerchio con foto; schede prodotto con angoli più morbidi; dettagli del prodotto come elenco; profilo con fascia colorata e avatar sovrapposto; pulsanti a pillola.
 
 Dopo le modifiche ho ripetuto tutti i test: 79 su 79 per accesso e registrazione, 108 su 108 end-to-end, 14 su 14 mobile e nessun overflow orizzontale su 16 pagine e 5 larghezze. Ho rigenerato schermate, diagrammi, documento PDF e video con il nuovo nome.
+
+
+## 7. Blocchi A–D: rifiniture, backup, foto reali e nuovo stile (16/12/2026)
+
+Quattro commit separati, uno per blocco, con la cache del Service Worker via via aggiornata fino a `circola-v6` (109 risorse, inclusi i tre font WOFF2).
+
+- **Blocco A — rifiniture UI (punti 1–5).** Badge della hero spostati dentro la propria card con un breakpoint intermedio 721–1120px (nessuna sovrapposizione tra 640 e 1120px); barra di navigazione inferiore con contenuto interno entro 520px centrato e sfondo a tutta larghezza; rimossa la ricerca duplicata nella hero (resta quella dell'header, ora visibile anche sotto 720px su una riga dedicata); titoli delle card su due righe con altezza minima per allineare meta e prezzi; testi di accesso orientati ai benefici (niente dettagli E/R, che restano solo nella pagina Database) e «pronti per una seconda casa» negli Ultimi arrivi.
+- **Blocco B — usabilità (punti 6–8).** «Vendi» senza sessione ricorda `#/vendi` e ci torna dopo login o registrazione (se si abbandona l'accesso la destinazione viene dimenticata); l'icona (i) del totale con spedizione è ora un `<button>` con `aria-label`, `aria-expanded` e `aria-controls` che apre un popover con articolo, spedizione e totale (chiusura con tap fuori o Escape, pannello adattato al mobile); nel Profilo la sezione **Backup e ripristino** permette di esportare un backup JSON senza la sessione attiva (hash delle password con sale, mai password in chiaro), importarlo dopo validazione e conferma esplicita (un file non valido non modifica nulla) e ripristinare i dati demo con conferma.
+- **Blocco C — foto e miniature (punti 9–10).** Le foto demo erano già tutte reali (Unsplash); sono state sostituite quelle incoerenti con titolo e colore: A12 «Cuscino in lino giallo» (WordPress Photo Directory, CC0, Bigul Malayi) e A10 «Cuffie over-ear gialle» (Flickr, CC BY, gavinwhitner). Tutte le foto prodotto sono state ricodificate in JPEG con lato lungo massimo 800px e qualità circa 80 e le fonti sono annotate in `docs/foto-fonti.md`. Miniature e copertine sono quadrate 1:1 con `object-fit: cover` e `object-position: center`; le immagini sopra la piega non hanno `loading="lazy"` e le prime 8 card della ricerca sono caricate subito. Il vecchio percorso `/riuso/` non è gestibile da questo repository perché la cartella `riuso/` non esiste: il vecchio URL di GitHub Pages risponde 404 e un eventuale redirect richiederebbe un repository separato.
+- **Blocco D — nuovo stile (punto 11).** Palette unica in variabili CSS: verde bosco `#1F5C4A` (principale), terracotta `#B4532A` (pulsanti e badge in evidenza), crema `#FAF7F2` (sfondo), bianco `#FFFFFF` (card) e antracite `#1F2523` (testo). Titoli in **Fraunces**, testi, pulsanti e prezzi in **Inter** (WOFF2 locali in `assets/fonts/`, `font-display: swap`, fallback di sistema, precaricati dal Service Worker, nessuna CDN). Aggiornati `theme-color`, manifest, logo SVG e icone PNG; angoli, ombre, spaziature, hover e focus resi coerenti con transizioni leggere che rispettano `prefers-reduced-motion`; contrasto del testo verificato ≥ 4,5:1 e focus da tastiera sempre visibile.
+
+Verifiche dei blocchi: 37 controlli dedicati al blocco B (redirect Vendi, popover desktop/mobile, export/import/reset), 9 al blocco C (miniature 1:1, lazy loading, nuova foto A12, fonti), 12 al blocco D (palette, font, contrasto, focus, movimento ridotto); più `e2e` 108/108, `auth` 79/79, `mobile` 14/14 e nessun overflow a 360, 640, 900, 1120 e 1440px.
 
 ---
 
