@@ -16,7 +16,8 @@
     filtriAperti: false,
     galleria: { id: null, idx: 0 },
     vendi: { foto: [] },
-    dopoAccesso: null
+    dopoAccesso: null,
+    backupInAttesa: null
   };
 
   /* Foto dei profili del catalogo iniziale (U01…U07); i nuovi account usano le iniziali */
@@ -190,6 +191,7 @@
     const meta = [tagliaBreve, condizioneBreve(a.stato_conservazione)].filter(Boolean).join(" · ");
     const sped = DB.costoSpedizione(a.prezzo);
     const totale = DB.round2(Number(a.prezzo) + sped);
+    const popId = `ship-pop-${esc(a.id_articolo)}`;
     return `<article class="product-card${disp ? "" : " product-card--sold"}" data-articolo="${esc(a.id_articolo)}">
       <figure class="product-media">
         <a class="product-media-link" href="#/articolo/${esc(a.id_articolo)}" aria-label="Apri ${esc(a.titolo)}">
@@ -202,7 +204,16 @@
         <a class="product-title" href="#/articolo/${esc(a.id_articolo)}">${esc(a.titolo)}</a>
         <div class="product-meta">${esc(meta)}</div>
         <span class="product-price">${eur(a.prezzo)}</span>
-        <span class="product-ship" title="Totale articolo + spedizione standard (${eur(sped)})">${eur(totale)} con spedizione ${icon("i-info")}</span>
+        <div class="product-ship">
+          <span class="product-ship-text">${eur(totale)} con spedizione</span>
+          <button type="button" class="ship-info" data-action="toggle-spedizione" aria-label="Dettaglio spese per ${esc(a.titolo)}" aria-expanded="false" aria-controls="${popId}">${icon("i-info")}</button>
+          <div class="ship-pop" id="${popId}" role="region" aria-label="Dettaglio spese di spedizione" hidden>
+            <div class="ship-row"><span>Articolo</span><span>${eur(a.prezzo)}</span></div>
+            <div class="ship-row"><span>Spedizione tracciata</span><span>${eur(sped)}</span></div>
+            <div class="ship-row ship-row--total"><strong>Totale</strong><strong>${eur(totale)}</strong></div>
+            <p class="ship-note">Pagamento simulato, nessun addebito reale.</p>
+          </div>
+        </div>
       </div>
     </article>`;
   }
@@ -1603,10 +1614,15 @@
                   <a class="profile-link" href="video/Tutorial_Circola.mp4" target="_blank" rel="noopener">${icon("i-camera")}<span class="grow"><strong>Video tutorial</strong><small>Guida all'app in pochi minuti</small></span>${icon("i-external", "chev")}</a>
                 </div>
               </div>
-              <div class="panel">
-                <div class="panel-head"><h2 class="panel-title">Dati e ripristino</h2></div>
-                <p class="hint">Circola salva tutto nel browser (localStorage) con la chiave <span class="cell-code">circola_db_v1</span> e la sessione in <span class="cell-code">circola_sessione_v1</span>: nessun dato viene inviato a un server. Reimpostando i dati iniziali torni al catalogo di partenza e la sessione viene chiusa.</p>
-                <div class="own-stats"><button type="button" class="btn btn--danger-soft btn--sm" data-action="apri-reset">${icon("i-refresh")} Reimposta dati iniziali</button></div>
+              <div class="panel" id="backupPanel">
+                <div class="panel-head"><h2 class="panel-title">Backup e ripristino</h2></div>
+                <p class="hint">Circola salva tutto nel browser (localStorage) con la chiave <span class="cell-code">circola_db_v1</span> e la sessione in <span class="cell-code">circola_sessione_v1</span>: nessun dato viene inviato a un server. Il backup JSON contiene tutti i dati del database, compresi gli hash delle password con il loro sale (mai le password in chiaro) e non include la sessione attiva: conservalo in un luogo sicuro.</p>
+                <div class="backup-actions">
+                  <button type="button" class="btn btn--soft btn--sm" data-action="esporta-backup">${icon("i-upload")} Esporta backup JSON</button>
+                  <button type="button" class="btn btn--outline btn--sm" data-action="scegli-backup">${icon("i-install")} Importa backup JSON</button>
+                  <input type="file" id="importBackupInput" accept=".json,application/json" hidden>
+                  <button type="button" class="btn btn--danger-soft btn--sm" data-action="apri-reset">${icon("i-refresh")} Ripristina dati demo</button>
+                </div>
               </div>
             </div>
           </div>
@@ -1995,10 +2011,59 @@
 
   function apriReset() {
     apriModale(`<form class="modal-form" data-form="reset">
-      <div class="modal-head"><div><h2 id="modalTitle">Reimpostare i dati iniziali?</h2><p>L'operazione non si può annullare.</p></div><button type="button" class="modal-close" data-action="chiudi-modale" aria-label="Chiudi modale">${icon("i-close")}</button></div>
-      <div class="modal-body"><p class="detail-desc">Verranno eliminati gli account creati con la registrazione, gli annunci pubblicati, le offerte, gli ordini, i preferiti, le recensioni e le modifiche alle taglie. Il database torna ai dati iniziali del catalogo e la sessione viene chiusa: bisognerà accedere di nuovo o registrarsi.</p></div>
-      <div class="modal-foot"><button type="button" class="btn btn--ghost" data-action="chiudi-modale">Annulla</button><button type="submit" class="btn btn--danger">${icon("i-refresh")} Reimposta dati iniziali</button></div>
+      <div class="modal-head"><div><h2 id="modalTitle">Ripristinare i dati demo?</h2><p>L'operazione non si può annullare.</p></div><button type="button" class="modal-close" data-action="chiudi-modale" aria-label="Chiudi modale">${icon("i-close")}</button></div>
+      <div class="modal-body"><p class="detail-desc">Verranno eliminati gli account creati con la registrazione, gli annunci pubblicati, le offerte, gli ordini, i preferiti, le recensioni e le modifiche alle taglie. Il database torna ai dati demo iniziali del catalogo e la sessione viene chiusa: bisognerà accedere di nuovo o registrarsi.</p><p class="hint hint--spaced">Se vuoi conservare i dati attuali, prima annulla e usa «Esporta backup JSON».</p></div>
+      <div class="modal-foot"><button type="button" class="btn btn--ghost" data-action="chiudi-modale">Annulla</button><button type="submit" class="btn btn--danger">${icon("i-refresh")} Ripristina dati demo</button></div>
     </form>`);
+  }
+
+  /* Esporta lo stato del database locale in un file JSON scaricabile (senza sessione). */
+  function scaricaBackup() {
+    try {
+      const backup = DB.esportaBackup();
+      const dataFile = (DB.todayISO && DB.todayISO()) || new Date().toISOString().slice(0, 10);
+      const blob = new Blob([JSON.stringify(backup, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `circola-backup-${dataFile}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      toast(`Backup JSON esportato: ${backup.articoli.length} articoli, ${backup.utenti.length} utenti`, "success");
+    } catch (err) {
+      toast("Non è stato possibile esportare il backup.", "error");
+    }
+  }
+
+  /* Conferma esplicita prima di sovrascrivere il database con un backup importato. */
+  function apriConfermaImport() {
+    const b = ui.backupInAttesa;
+    if (!b) return;
+    const s = b.sommario;
+    apriModale(`<form class="modal-form" data-form="importa-backup">
+      <div class="modal-head"><div><h2 id="modalTitle">Importare il backup?</h2><p>Il file «${esc(b.nome)}» verrà caricato nel database locale.</p></div><button type="button" class="modal-close" data-action="chiudi-modale" aria-label="Chiudi modale">${icon("i-close")}</button></div>
+      <div class="modal-body">
+        <div class="checkout-summary"><div class="summary-rows">
+          <div class="summary-row"><span>Versione del backup</span><span>${esc(String(s.versione))}</span></div>
+          <div class="summary-row"><span>Articoli</span><span>${s.articoli}</span></div>
+          <div class="summary-row"><span>Utenti</span><span>${s.utenti}</span></div>
+          <div class="summary-row"><span>Ordini</span><span>${s.ordini}</span></div>
+        </div></div>
+        <p class="hint hint--spaced">Sovrascriverà tutti i dati attuali (annunci, offerte, ordini, account e preferiti) e chiuderà la sessione: bisognerà accedere di nuovo. Gli hash delle password restano quelli del backup. L'operazione non si può annullare.</p>
+      </div>
+      <div class="modal-foot"><button type="button" class="btn btn--ghost" data-action="chiudi-modale">Annulla</button><button type="submit" class="btn btn--primary">${icon("i-check")} Importa e sovrascrivi</button></div>
+    </form>`);
+  }
+
+  function chiudiPopoverSpedizione(opts = {}) {
+    document.querySelectorAll('.ship-info[aria-expanded="true"]').forEach((b) => {
+      b.setAttribute("aria-expanded", "false");
+      const pop = document.getElementById(b.getAttribute("aria-controls") || "");
+      if (pop) pop.hidden = true;
+      if (opts.riportaFocus) b.focus();
+    });
   }
 
   function apriIndirizzo() {
@@ -2373,7 +2438,16 @@
     const autenticato = DB.isAuthenticated();
     if (!autenticato) {
       if (top !== "accedi" && top !== "registrati") {
-        if (location.hash && location.hash.startsWith("#/") && top !== "esplora") ui.dopoAccesso = location.hash;
+        const richiesta = location.hash && location.hash.startsWith("#/") ? location.hash : "";
+        if (top === "vendi") {
+          /* Vendi richiede l'accesso: ricorda la destinazione e ci torna dopo login o registrazione */
+          ui.dopoAccesso = "#/vendi";
+        } else if (top === "esplora") {
+          /* Chi abbandona l'accesso (ad esempio tornando alla home) dimentica la destinazione salvata */
+          ui.dopoAccesso = null;
+        } else if (richiesta) {
+          ui.dopoAccesso = richiesta;
+        }
         history.replaceState(null, "", "#/accedi");
         route = parseHash();
         top = "accedi";
@@ -2595,6 +2669,23 @@
       case "apri-reset":
         apriReset();
         return;
+      case "esporta-backup":
+        scaricaBackup();
+        return;
+      case "scegli-backup": {
+        const inp = document.getElementById("importBackupInput");
+        if (inp) inp.click();
+        return;
+      }
+      case "toggle-spedizione": {
+        const pop = document.getElementById(el.getAttribute("aria-controls") || "");
+        if (!pop) return;
+        const apri = el.getAttribute("aria-expanded") !== "true";
+        chiudiPopoverSpedizione();
+        el.setAttribute("aria-expanded", String(apri));
+        pop.hidden = !apri;
+        return;
+      }
       case "installa": {
         if (deferredPrompt) {
           try {
@@ -2682,6 +2773,8 @@
       app.focus({ preventScroll: true });
       return;
     }
+    /* Il popover delle spese si chiude toccando fuori dal pulsante o dal popover stesso */
+    if (!(e.target.closest && (e.target.closest(".ship-info") || e.target.closest(".ship-pop")))) chiudiPopoverSpedizione();
     const el = e.target.closest && e.target.closest("[data-action]");
     if (!el) return;
     if (el.disabled) return;
@@ -2837,6 +2930,28 @@
       }
       return;
     }
+    if (tipo === "importa-backup") {
+      const attesa = ui.backupInAttesa;
+      ui.backupInAttesa = null;
+      if (!attesa) {
+        chiudiModale();
+        return;
+      }
+      try {
+        const sommario = DB.importaBackup(attesa.dati);
+        chiudiModale();
+        ui.vendi.foto = [];
+        ui.filtriAperti = false;
+        ui.dopoAccesso = null;
+        navDepth = 0;
+        aggiornaHeader();
+        toast(`Backup importato: ${sommario.articoli} articoli, ${sommario.utenti} utenti. Accedi di nuovo.`, "success");
+        vaiA("#/accedi");
+      } catch (err) {
+        mostraErroreModale(err.message || "Importazione non riuscita.");
+      }
+      return;
+    }
     if (tipo === "reset") {
       DB.reset();
       chiudiModale();
@@ -2845,7 +2960,7 @@
       ui.dopoAccesso = null;
       navDepth = 0;
       aggiornaHeader();
-      toast("Dati iniziali ripristinati: accedi di nuovo o registrati", "success");
+      toast("Dati demo ripristinati: accedi di nuovo o registrati", "success");
       vaiA("#/accedi");
     }
   });
@@ -2949,6 +3064,31 @@
       onSearchControl(e);
       return;
     }
+    if (t.id === "importBackupInput") {
+      const file = t.files && t.files[0];
+      t.value = "";
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        let obj;
+        try {
+          obj = JSON.parse(String(reader.result || ""));
+        } catch (err) {
+          toast("File non valido: non è un JSON leggibile. I dati non sono stati modificati.", "error");
+          return;
+        }
+        const esito = DB.validaBackup(obj);
+        if (!esito.ok) {
+          toast(`Backup non valido: ${esito.errore} I dati non sono stati modificati.`, "error");
+          return;
+        }
+        ui.backupInAttesa = { nome: file.name || "backup.json", dati: obj, sommario: esito.sommario };
+        apriConfermaImport();
+      };
+      reader.onerror = () => toast("Impossibile leggere il file selezionato. I dati non sono stati modificati.", "error");
+      reader.readAsText(file);
+      return;
+    }
     if (t.id === "metTipo") {
       const tipo = t.value;
       document.querySelectorAll(".metodo-campi").forEach((box) => {
@@ -2977,6 +3117,14 @@
       clearTimeout(searchTimer);
       updateSearchState({ q: "" });
       return;
+    }
+    if (e.key === "Escape") {
+      const popAperto = document.querySelector(".ship-pop:not([hidden])");
+      if (popAperto) {
+        e.preventDefault();
+        chiudiPopoverSpedizione({ riportaFocus: true });
+        return;
+      }
     }
     const modalAperto = !!modalRoot.querySelector("dialog[open]");
     const inCampo = t && ["INPUT", "TEXTAREA", "SELECT"].includes(t.tagName);

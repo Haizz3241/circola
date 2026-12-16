@@ -1041,6 +1041,55 @@
   }
 
   /* ======================================================================
+     BACKUP E RIPRISTINO (solo dati locali; la sessione non fa parte del backup)
+     ====================================================================== */
+  const COLLEZIONI_BACKUP = ["utenti", "categorie", "taglie", "articoli", "foto", "preferiti", "taglie_preferite", "offerte", "ordini", "indirizzi", "metodi_pagamento", "carte", "paypal", "pagamenti", "spedizioni", "recensioni"];
+
+  function erroreBackup(obj) {
+    if (!obj || typeof obj !== "object" || Array.isArray(obj)) return "Il file non contiene un backup di Circola.";
+    if (![1, 2, 3].includes(obj.versione)) return "Versione del backup non riconosciuta.";
+    const mancanti = COLLEZIONI_BACKUP.filter((k) => !Array.isArray(obj[k]));
+    if (mancanti.length) return `Il backup è incompleto: ${mancanti.length === 1 ? "manca la raccolta" : "mancano le raccolte"} ${mancanti.join(", ")}.`;
+    const utentiOk = obj.utenti.every((u) => u && typeof u.id_utente === "string" && typeof u.username === "string" && typeof u.email === "string" && typeof u.password_hash === "string");
+    if (!utentiOk) return "Il backup contiene utenti non validi.";
+    const articoliOk = obj.articoli.every((a) => a && typeof a.id_articolo === "string" && typeof a.titolo === "string" && Number.isFinite(Number(a.prezzo)));
+    if (!articoliOk) return "Il backup contiene articoli non validi.";
+    const fotoOk = obj.foto.every((f) => f && typeof f.id_articolo === "string" && typeof f.url === "string");
+    if (!fotoOk) return "Il backup contiene foto non valide.";
+    return "";
+  }
+
+  function validaBackup(obj) {
+    const errore = erroreBackup(obj);
+    if (errore) return { ok: false, errore };
+    return { ok: true, sommario: { versione: obj.versione, utenti: obj.utenti.length, articoli: obj.articoli.length, ordini: obj.ordini.length } };
+  }
+
+  /* Restituisce una copia dello stato salvato: non include la sessione (chiave separata). */
+  function esportaBackup() {
+    ensureLoaded();
+    return clone(state);
+  }
+
+  /* Importa solo un backup già validato; se non è valido non tocca nulla. Chiude la sessione. */
+  function importaBackup(obj) {
+    const esito = validaBackup(obj);
+    if (!esito.ok) throw new Error(esito.errore);
+    const nuovo = clone(obj);
+    if (nuovo.versione < 3) {
+      window.CIRCOLA_SEED.utenti.forEach((su) => {
+        const u = nuovo.utenti.find((x) => x.id_utente === su.id_utente);
+        if (u) u.password_hash = su.password_hash;
+      });
+    }
+    nuovo.versione = 3;
+    state = nuovo;
+    save();
+    clearSession();
+    return esito.sommario;
+  }
+
+  /* ======================================================================
      EXPORT
      ====================================================================== */
   window.DB = {
@@ -1048,6 +1097,9 @@
     init: ensureLoaded,
     load,
     reset,
+    esportaBackup,
+    validaBackup,
+    importaBackup,
     getState,
     // sessione e autenticazione
     getCurrentUserId,
