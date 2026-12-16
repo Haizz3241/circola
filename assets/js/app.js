@@ -93,7 +93,7 @@
     if (!u) return "";
     const cls = `avatar${size ? " " + size : ""}`;
     if (AVATAR_FOTO[u.id_utente]) {
-      return `<span class="${cls} avatar--foto" aria-hidden="true"><img src="${AVATAR_FOTO[u.id_utente]}" alt="" loading="lazy" width="96" height="96"></span>`;
+      return `<span class="${cls} avatar--foto" aria-hidden="true"><img src="${AVATAR_FOTO[u.id_utente]}" alt="" width="96" height="96"></span>`;
     }
     const h = tintaAvatar(u.id_utente);
     const st = `background:hsl(${h} 38% 87%);color:hsl(${h} 36% 27%)`;
@@ -174,7 +174,7 @@
 
   /* Card prodotto in stile catalogo Vinted: foto quadrata, cuore con conteggio,
      titolo, taglia · condizioni, prezzo e totale con spedizione */
-  function productCard(a) {
+  function productCard(a, opts = {}) {
     const uid = DB.getCurrentUserId();
     const disp = DB.disponibile(a);
     const cat = DB.categoria(a.id_categoria);
@@ -195,7 +195,7 @@
     return `<article class="product-card${disp ? "" : " product-card--sold"}" data-articolo="${esc(a.id_articolo)}">
       <figure class="product-media">
         <a class="product-media-link" href="#/articolo/${esc(a.id_articolo)}" aria-label="Apri ${esc(a.titolo)}">
-          <img src="${esc(DB.thumbDi(a.id_articolo))}" alt="${esc(a.titolo)}" loading="lazy" width="480" height="600">
+          <img src="${esc(DB.thumbDi(a.id_articolo))}" alt="${esc(a.titolo)}" loading="${opts.eager ? "eager" : "lazy"}" decoding="async" width="480" height="600">
         </a>
         ${flag}
         <button type="button" class="fav-btn${fav ? " is-active" : ""}" data-action="toggle-preferito" data-id="${esc(a.id_articolo)}" aria-pressed="${fav}" aria-label="${fav ? "Rimuovi dai preferiti" : "Aggiungi ai preferiti"}: ${esc(a.titolo)}">${icon("i-heart")}${nPref ? `<span class="fav-count">${nPref}</span>` : ""}</button>
@@ -218,8 +218,9 @@
     </article>`;
   }
 
-  function grigliaProdotti(lista) {
-    return `<div class="product-grid">${lista.map(productCard).join("")}</div>`;
+  function grigliaProdotti(lista, opts = {}) {
+    const nEager = opts.eagerCount || 0;
+    return `<div class="product-grid">${lista.map((a, i) => productCard(a, { eager: i < nEager })).join("")}</div>`;
   }
 
   function statoVuoto({ icona = "i-search", titolo, testo, azione = "" }) {
@@ -421,7 +422,7 @@
         const n = disponibili.filter((a) => a.id_categoria === c.id_categoria).length;
         const img = FOTO_CATEGORIA[c.id_categoria] || "assets/img/prodotti/A13-1.jpg";
         return `<a class="cat-card" href="#/cerca?cat=${esc(c.id_categoria)}">
-          <span class="cat-photo"><img src="${img}" alt="" loading="lazy" width="600" height="450"></span>
+          <span class="cat-photo"><img src="${img}" alt="" width="600" height="450"></span>
           <span class="cat-info"><strong>${esc(c.nome)}</strong><small>${n} ${n === 1 ? "articolo disponibile" : "articoli disponibili"}</small></span>
           <span class="cat-arrow">${icon("i-chevron-right")}</span>
         </a>`;
@@ -585,7 +586,7 @@
         azione: `<div class="action-row"><button type="button" class="btn btn--primary" data-action="azzera-filtri">${icon("i-refresh")} Azzera i filtri</button><a class="btn btn--outline" href="#/vendi">${icon("i-plus")} Pubblica un annuncio</a></div>`
       });
     }
-    return pills + grigliaProdotti(lista);
+    return pills + grigliaProdotti(lista, { eagerCount: 8 });
   }
 
   function testoConteggio(n) {
@@ -794,7 +795,7 @@
       </div>
       ${foto.length > 1
         ? `<div class="gallery-thumbs">${foto
-            .map((f, i) => `<button type="button" class="thumb${i === idx ? " is-active" : ""}" data-action="gallery" data-index="${i}" aria-label="Mostra foto ${i + 1} di ${foto.length}"><img src="${esc(f.url)}" alt="${esc(f.didascalia || a.titolo)}" loading="lazy"></button>`)
+            .map((f, i) => `<button type="button" class="thumb${i === idx ? " is-active" : ""}" data-action="gallery" data-index="${i}" aria-label="Mostra foto ${i + 1} di ${foto.length}"><img src="${esc(f.url)}" alt="${esc(f.didascalia || a.titolo)}"></button>`)
             .join("")}</div>`
         : ""}
     </div>`;
@@ -1378,7 +1379,7 @@
         const cat = DB.categoria(a.id_categoria);
         const tag = DB.taglia(a.id_taglia);
         return `<div class="order-item">
-          <img src="${esc(DB.thumbDi(a.id_articolo))}" alt="${esc(a.titolo)}" loading="lazy">
+          <img src="${esc(DB.thumbDi(a.id_articolo))}" alt="${esc(a.titolo)}">
           <div class="order-item-info">
             <strong><a href="#/articolo/${esc(a.id_articolo)}">${esc(a.titolo)}</a></strong>
             <small>${esc(cat ? cat.nome : "")} · Taglia ${esc(tag ? tag.etichetta : "—")} · ${esc(a.stato_conservazione)}</small>
@@ -2238,10 +2239,10 @@
             <li><span class="auth-point-icon">${icon("i-wifi-off")}</span><span><strong>Installabile e offline</strong><small>Aggiungila alla schermata Home e usala anche senza connessione dopo la prima visita.</small></span></li>
           </ul>
           <div class="auth-photos" aria-hidden="true">
-            <figure><img src="assets/img/prodotti/A13-1.jpg" alt="" loading="lazy"><figcaption>${eur(29)}</figcaption></figure>
-            <figure><img src="assets/img/prodotti/A02-1.jpg" alt="" loading="lazy"><figcaption>${eur(65)}</figcaption></figure>
-            <figure><img src="assets/img/prodotti/A03-1.jpg" alt="" loading="lazy"><figcaption>${eur(42)}</figcaption></figure>
-            <figure><img src="assets/img/prodotti/A16-1.jpg" alt="" loading="lazy"><figcaption>${eur(44)}</figcaption></figure>
+            <figure><img src="assets/img/prodotti/A13-1.jpg" alt=""><figcaption>${eur(29)}</figcaption></figure>
+            <figure><img src="assets/img/prodotti/A02-1.jpg" alt=""><figcaption>${eur(65)}</figcaption></figure>
+            <figure><img src="assets/img/prodotti/A03-1.jpg" alt=""><figcaption>${eur(42)}</figcaption></figure>
+            <figure><img src="assets/img/prodotti/A16-1.jpg" alt=""><figcaption>${eur(44)}</figcaption></figure>
           </div>
         </aside>
 
