@@ -1606,15 +1606,6 @@
                 <div class="panel-head"><h2 class="panel-title">Metodi di pagamento <span class="hint">${metodi.length}</span></h2><button type="button" class="btn btn--soft btn--sm" data-action="apri-metodo">${icon("i-plus")} Aggiungi</button></div>
                 ${listaMetodi}
               </div>
-              <div class="panel">
-                <div class="panel-head"><h2 class="panel-title">App e progetto</h2></div>
-                <div class="profile-links">
-                  <button type="button" class="profile-link" data-action="installa">${icon("i-install")}<span class="grow"><strong>Installa l'app</strong><small>Aggiungi Circola alla schermata Home</small></span>${icon("i-chevron-right", "chev")}</button>
-                  <a class="profile-link" href="#/database">${icon("i-database")}<span class="grow"><strong>Database dell'app</strong><small>Apri i dati salvati e il modello E/R</small></span>${icon("i-chevron-right", "chev")}</a>
-                  <a class="profile-link" href="docs/Documento_Circola.pdf" target="_blank" rel="noopener">${icon("i-book")}<span class="grow"><strong>Documento del progetto</strong><small>Relazione completa in PDF</small></span>${icon("i-external", "chev")}</a>
-                  <a class="profile-link" href="video/Tutorial_Circola.mp4" target="_blank" rel="noopener">${icon("i-camera")}<span class="grow"><strong>Video tutorial</strong><small>Guida all'app in pochi minuti</small></span>${icon("i-external", "chev")}</a>
-                </div>
-              </div>
               <div class="panel" id="backupPanel">
                 <div class="panel-head"><h2 class="panel-title">Backup e ripristino</h2></div>
                 <p class="hint">Circola salva tutto nel browser (localStorage) con la chiave <span class="cell-code">circola_db_v1</span> e la sessione in <span class="cell-code">circola_sessione_v1</span>: nessun dato viene inviato a un server. Il backup JSON contiene tutti i dati del database, compresi gli hash delle password con il loro sale (mai le password in chiaro) e non include la sessione attiva: conservalo in un luogo sicuro.</p>
