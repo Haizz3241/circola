@@ -439,10 +439,6 @@
             <span class="eyebrow">${icon("i-leaf")} Mercatino dell'usato · PWA</span>
             <h1 class="hero-title">Dai una seconda vita <em>alle cose</em>.</h1>
             <p class="hero-lead">Circola è il mercatino semplice e sostenibile: scopri articoli usati ben tenuti, fai un'offerta o compra in pochi tocchi, e metti in vendita ciò che non usi più.</p>
-            <form class="hero-search" id="heroSearchForm" role="search" aria-label="Cerca articoli">
-              <input type="search" id="heroSearchInput" name="q" placeholder="Cerca: sneakers, giacca, lampada…" autocomplete="off" aria-label="Cerca articoli">
-              <button type="submit" class="btn btn--primary">${icon("i-search")} Cerca</button>
-            </form>
             <div class="hero-actions">
               <a class="btn btn--outline btn--lg" href="#/vendi">${icon("i-plus")} Vendi un articolo</a>
               <a class="btn btn--ghost btn--lg" href="#/cerca">${icon("i-grid")} Sfoglia tutto</a>
@@ -456,6 +452,10 @@
             <div class="hero-mosaic">
               <div class="hm-card hm-a">
                 <img src="assets/img/prodotti/A13-1.jpg" alt="" width="900" height="1125">
+                <span class="hm-chip">
+                  <span class="fc-icon">${icon("i-shield")}</span>
+                  <span><strong>Acquisto semplice</strong><small>pagamento simulato, nessun addebito</small></span>
+                </span>
                 <span class="hm-tag"><strong>${eur(29)}</strong><small>Maglione in lana</small></span>
               </div>
               <div class="hm-card hm-b">
@@ -464,19 +464,15 @@
               </div>
               <div class="hm-card hm-c">
                 <img src="assets/img/prodotti/A03-1.jpg" alt="" width="900" height="1125">
+                <span class="hm-chip hm-chip--bottom">
+                  <span class="fc-icon fc-icon--accent">${icon("i-tag")}</span>
+                  <span><strong>Offerta inviata</strong><small>${eur(32)} · in attesa</small></span>
+                </span>
               </div>
               <div class="hm-card hm-d">
                 <img src="assets/img/prodotti/A16-1.jpg" alt="" width="900" height="1125">
                 <span class="hm-tag"><strong>${eur(44)}</strong><small>Sneakers bianche</small></span>
               </div>
-            </div>
-            <div class="float-chip float-chip--top">
-              <span class="fc-icon">${icon("i-shield")}</span>
-              <span><strong>Acquisto semplice</strong><small>pagamento simulato, nessun addebito</small></span>
-            </div>
-            <div class="float-chip float-chip--bottom">
-              <span class="fc-icon fc-icon--accent">${icon("i-tag")}</span>
-              <span><strong>Offerta inviata</strong><small>${eur(32)} · in attesa</small></span>
             </div>
           </div>
         </div>
@@ -502,7 +498,7 @@
           <div class="section-head">
             <div>
               <h2 class="section-title" id="titolo-arrivi">Ultimi <em>arrivi</em></h2>
-              <p class="section-sub">Gli annunci pubblicati più di recente, pronti per essere adottati.</p>
+              <p class="section-sub">Gli annunci pubblicati più di recente, pronti per una seconda casa.</p>
             </div>
             <a class="section-link" href="#/cerca">Tutti gli articoli ${icon("i-arrow-right")}</a>
           </div>
@@ -1602,7 +1598,7 @@
                 <div class="panel-head"><h2 class="panel-title">App e progetto</h2></div>
                 <div class="profile-links">
                   <button type="button" class="profile-link" data-action="installa">${icon("i-install")}<span class="grow"><strong>Installa l'app</strong><small>Aggiungi Circola alla schermata Home</small></span>${icon("i-chevron-right", "chev")}</button>
-                  <a class="profile-link" href="#/database">${icon("i-database")}<span class="grow"><strong>Database e modello E/R</strong><small>Esplora le 16 tabelle con i dati reali</small></span>${icon("i-chevron-right", "chev")}</a>
+                  <a class="profile-link" href="#/database">${icon("i-database")}<span class="grow"><strong>Database dell'app</strong><small>Apri i dati salvati e il modello E/R</small></span>${icon("i-chevron-right", "chev")}</a>
                   <a class="profile-link" href="docs/Documento_Circola.pdf" target="_blank" rel="noopener">${icon("i-book")}<span class="grow"><strong>Documento del progetto</strong><small>Relazione completa in PDF</small></span>${icon("i-external", "chev")}</a>
                   <a class="profile-link" href="video/Tutorial_Circola.mp4" target="_blank" rel="noopener">${icon("i-camera")}<span class="grow"><strong>Video tutorial</strong><small>Guida all'app in pochi minuti</small></span>${icon("i-external", "chev")}</a>
                 </div>
@@ -2172,9 +2168,9 @@
           <h1 class="auth-title">Dai una seconda vita <em>alle cose</em>.</h1>
           <p class="auth-lead">Compra, vendi e fai offerte in un mercatino semplice e sostenibile. Accedi con il tuo account o creane uno nuovo: bastano pochi secondi.</p>
           <ul class="auth-points">
-            <li><span class="auth-point-icon">${icon("i-shield")}</span><span><strong>Account personale</strong><small>Registrazione con email, username e password; password salvata solo come hash con sale.</small></span></li>
-            <li><span class="auth-point-icon">${icon("i-tag")}</span><span><strong>Compra, vendi, fai offerte</strong><small>16 tabelle, 13 entità e 18 relazioni del diagramma E/R.</small></span></li>
-            <li><span class="auth-point-icon">${icon("i-wifi-off")}</span><span><strong>PWA installabile e offline</strong><small>Funziona anche senza connessione dopo la prima visita.</small></span></li>
+            <li><span class="auth-point-icon">${icon("i-shield")}</span><span><strong>Account personale</strong><small>La password non viene mai salvata in chiaro. Account e dati restano solo su questo dispositivo, senza essere inviati a nessun server.</small></span></li>
+            <li><span class="auth-point-icon">${icon("i-tag")}</span><span><strong>Tutto in un unico posto</strong><small>Pubblica annunci, gestisci offerte e ordini, salva indirizzi e metodi di pagamento.</small></span></li>
+            <li><span class="auth-point-icon">${icon("i-wifi-off")}</span><span><strong>Installabile e offline</strong><small>Aggiungila alla schermata Home e usala anche senza connessione dopo la prima visita.</small></span></li>
           </ul>
           <div class="auth-photos" aria-hidden="true">
             <figure><img src="assets/img/prodotti/A13-1.jpg" alt="" loading="lazy"><figcaption>${eur(29)}</figcaption></figure>
@@ -2936,7 +2932,7 @@
 
   document.addEventListener("submit", (e) => {
     const f = e.target;
-    if (f && (f.id === "headerSearchForm" || f.id === "heroSearchForm")) {
+    if (f && f.id === "headerSearchForm") {
       e.preventDefault();
       const inp = f.querySelector('input[type="search"]');
       const q = inp ? inp.value.trim() : "";
