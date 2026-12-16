@@ -6,7 +6,7 @@ Tutte le fotografie demo di Circola sono **reali** e provengono da banche dati c
 - `Axx-2.jpg` (e `Axx-3.jpg` dove presente) è un dettaglio ricavato dalla stessa foto (800×800);
 - `Axx-t.jpg` è la miniatura usata nelle schede (480×600).
 
-Le stesse foto degli articoli vengono riusate in altri punti dell'app: il mosaico della home e la schermata di accesso usano A13, A02, A03 e A16; le copertine delle categorie usano A18 (Abbigliamento), A16 (Scarpe), A03 (Accessori), A20-2 (Libri) e A21 (Casa & Design). Gli avatar U01–U07 sono ritagli 240×240 delle foto Unsplash indicate sotto.
+Le stesse foto degli articoli vengono riusate in altri punti dell'app: il mosaico della home e la schermata di accesso usano A13, A02, A03 e A16; le copertine delle categorie usano A18 (Abbigliamento), A16 (Scarpe), A03 (Accessori), A20-2 (Libri) e A21 (Casa & Design). Gli avatar U01–U07 sono ritagli 240×240 delle foto Unsplash indicate sotto. Gli altri utenti (U08 account registrato, U09–U22 del catalogo) non hanno una foto profilo: l'app genera per loro un avatar circolare con le iniziali e un colore derivato dal codice utente.
 
 ## Articoli (`assets/img/prodotti/`)
 

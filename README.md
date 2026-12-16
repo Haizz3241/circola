@@ -47,8 +47,8 @@ Il nome **Circola** viene dal verbo «circolare»: richiama l'economia circolare
 |---|---|
 | Tema D «Vendita dell'usato» | Mercatino online di seconda mano, in italiano |
 | Database documentato con diagramma E/R | 13 entità, 18 relazioni, 3 relazioni N:M, 1 entità debole, 1 generalizzazione; diagramma completo, compatto e schema relazionale |
-| Dati organizzati secondo l'E/R | 16 collezioni in `data.js`, gestite dall'API `DB` in `db.js` ed esplorabili dalla pagina **Database** dell'app |
-| PWA installabile con almeno 3 pagine | 13 viste: 11 dell'app (Esplora, Cerca, Dettaglio articolo, Vendi, Preferiti, Offerte, Ordini, Dettaglio ordine, Profilo, Profilo venditore, Database) più **Accedi** e **Crea account**, con manifest e Service Worker per l'uso offline |
+| Dati organizzati secondo l'E/R | 16 tabelle nel database **Supabase** (PostgreSQL), lette e scritte dall'API `DB` in `db.js` e sincronizzate con una copia locale per l'offline; la pagina Database interna all'app è stata rimossa |
+| PWA installabile con almeno 3 pagine | **12 viste**: 10 dell'app (Esplora, Cerca, Dettaglio articolo, Vendi, Preferiti, Offerte, Ordini, Dettaglio ordine, Profilo, Profilo venditore) più **Accedi** e **Crea account**, con manifest e Service Worker per l'uso offline |
 | Repository pubblico, README, app online | Repository GitHub + GitHub Pages |
 | Documento PDF e video tutorial 3–5 min | `docs/Documento_Circola.pdf` e `video/Tutorial_Circola.mp4` |
 
@@ -64,7 +64,6 @@ Il nome **Circola** viene dal verbo «circolare»: richiama l'economia circolare
 - **Ordini e pagamenti** — checkout con indirizzo e metodo di pagamento (carta o PayPal), spedizione calcolata dal subtotale, ordini come acquirente e come venditore, avanzamento di stato *in preparazione → spedito → consegnato*, dettaglio con pagamento, spedizione e codice di tracking.
 - **Recensioni** — dopo la consegna l'acquirente recensisce l'ordine (1–5 stelle + testo); le recensioni compaiono sul profilo del venditore.
 - **Profilo** — dati e statistiche, taglie preferite personalizzabili, recensioni ricevute, **aggiunta di indirizzi di spedizione** (via, civico, CAP di 5 cifre, città, provincia di 2 lettere) e **metodi di pagamento** (carta con controllo del numero tramite algoritmo di Luhn e scadenza, salvando solo le ultime 4 cifre; PayPal con email validata con @ e dominio), uscita dall'account (*Esci*) e ripristino dei dati iniziali. Un account appena creato parte senza indirizzi né metodi: il checkout lo invita ad aggiungerli dal Profilo.
-- **Database** — browser delle 16 tabelle dello schema: descrizione, tipo previsto dall'E/R, colonne con chiavi PK/FK e tutti i record.
 
 **Regole applicative principali**
 
@@ -110,16 +109,26 @@ Il diagramma è in **notazione Chen**: rettangoli per le entità, rettangolo dop
 
 Lo schema completo con tutte le colonne, le chiavi e le note è in [`docs/schema-relazionale.svg`](docs/schema-relazionale.svg) (e `.png`). Il passaggio da E/R a schema relazionale è descritto nel capitolo 6 del documento PDF.
 
-**Dati iniziali del catalogo** (in `assets/js/data.js`, 16 collezioni): 7 utenti del catalogo (U01–U07, titolari di articoli, ordini e recensioni di partenza, senza password di accesso), 5 categorie, 14 taglie, 27 articoli (18 disponibili), 59 foto, 20 preferiti, 14 taglie preferite, 8 offerte, 8 ordini, 8 indirizzi, 8 metodi di pagamento (4 carte e 4 PayPal), 8 pagamenti, 8 spedizioni, 6 recensioni. Gli account creati con la registrazione si aggiungono alla collezione `utenti` (U08, U09, …).
+**Dati iniziali e database Supabase.** Il progetto Supabase `circola` (regione `eu-central-1`, URL `https://inphzvylaklfpsvyxyfr.supabase.co`) contiene le **16 tabelle** dello schema relazionale, create con [`supabase/schema.sql`](supabase/schema.sql) e popolate con [`supabase/seed.sql`](supabase/seed.sql): 5 categorie, 14 taglie, 27 articoli (18 disponibili), 59 foto, 49 preferiti, 34 taglie preferite, 8 offerte, 8 ordini, 8 indirizzi, 8 metodi di pagamento (4 carte e 4 PayPal), 8 pagamenti, 8 spedizioni, 6 recensioni e **22 utenti** (U01–U07 con foto reale, U08 `fedem` account registrato reale, U09–U22 altri utenti del catalogo con avatar a iniziali, senza foto). Le foto caricate con «Vendi» sono data URL salvate nella tabella `foto`. Nel file locale `assets/js/data.js` il catalogo di partenza ha 21 utenti (U01–U07 e U09–U22): il primo account registrato su un database pulito prende U08, mentre nel progetto online U08 è già occupato e i nuovi account proseguono da U23. La sicurezza è volutamente semplice per un progetto didattico: chiave `anon` pubblica e policy RLS permissive (non usare con dati sensibili).
+
+## Database condiviso su Supabase
+
+Il database dell'applicazione è ospitato su **[Supabase](https://supabase.com/)** (PostgreSQL), nel progetto `circola`:
+
+- **Progetto**: `inphzvylaklfpsvyxyfr` — URL API `https://inphzvylaklfpsvyxyfr.supabase.co` (regione `eu-central-1`, Francoforte).
+- **Tabelle**: le 16 tabelle dello schema relazionale (`utenti`, `categorie`, `taglie`, `articoli`, `foto`, `preferiti`, `taglie_preferite`, `offerte`, `ordini`, `indirizzi`, `metodi_pagamento`, `carte`, `paypal`, `pagamenti`, `spedizioni`, `recensioni`) con chiavi primarie, vincoli di integrità referenziale e policy RLS per l'accesso con chiave `anon`. Lo schema è in [`supabase/schema.sql`](supabase/schema.sql), i dati in [`supabase/seed.sql`](supabase/seed.sql).
+- **Come parla l'app**: `assets/js/db.js` usa l'API REST di Supabase (nessuna libreria esterna, solo `fetch`); all'avvio scarica le tabelle, poi sincronizza solo le differenze a ogni modifica. Se il dispositivo è offline usa la copia locale in `localStorage` e riprova la sincronizzazione al ritorno della connessione.
+- **Utenti**: 22 nel database online — U01–U07 con foto reale, U08 account registrato, U09–U22 utenti del catalogo con avatar a iniziali (nessuna foto con la faccia). Gli articoli disponibili di alcuni di loro sono stati riassegnati (A01, A05, A06, A08, A09, A10, A11, A14, A15, A23, A24) così che i nuovi venditori compaiano nel catalogo.
+- **Nota**: le policy RLS sono permissive per semplicità didattica; in un progetto reale andrebbero usate Supabase Auth e policy per utente.
 
 ## L'applicazione PWA
 
 - **Tecnologie**: HTML5, CSS3 e JavaScript vanilla, senza framework né passaggi di build.
-- **Architettura**: `index.html` (shell, sprite delle icone SVG, modali, toast), `app.js` (router hash, viste, form, eventi, PWA), `db.js` (API `window.DB` per leggere e scrivere le 16 collezioni, autenticazione e validazioni), `data.js` (dati iniziali del catalogo e `CIRCOLA_SCHEMA`).
-- **Persistenza**: `localStorage` con tre chiavi: `circola_db_v1` (le 16 collezioni, versione 3 dello schema), `circola_sessione_v1` (l'utente che ha effettuato l'accesso) e la cache del Service Worker. Al primo avvio viene caricato il catalogo iniziale; eventuali dati delle versioni precedenti vengono migrati automaticamente (utenti del catalogo disabilitati all'accesso, account registrati conservati e sessione chiusa). Dopo il cambio di nome le chiavi le chiavi con il prefisso precedente sono diventate `circola_*`: al primo avvio i dati già salvati vengono copiati nelle nuove chiavi, gli account registrati restano validi e le vecchie chiavi vengono eliminate.
-- **PWA**: `manifest.webmanifest` con nome, colori (`theme_color` `#1F5C4A`), icone 192/512/maskable, `display: standalone`, scorciatoie e `start_url` relativo; Service Worker (`sw.js`, cache `circola-v7`) che alla prima visita mette in cache **109 risorse** (pagina, stili, script, font, icone, foto degli articoli e avatar) e serve l'app anche offline. Le risorse vengono precaricate con `?v=7` per ignorare la cache HTTP del browser e, quando un nuovo Service Worker prende il controllo, la pagina si ricarica una volta per mostrare subito la versione aggiornata.
+- **Architettura**: `index.html` (shell, sprite delle icone SVG, modali, toast), `app.js` (router hash, viste, form, eventi, PWA), `db.js` (API `window.DB` sincrona in memoria, autenticazione, validazioni e sincronizzazioneSupabase via REST), `data.js` (catalogo di partenza usato come fallback offline) e `supabase/` (`schema.sql`, `seed.sql`).
+- **Persistenza**: i dati vivono su **Supabase** (tabelle PostgreSQL esposte via API REST con chiave `anon`); all'avvio `db.js` scarica le 16 tabelle, le tiene in memoria e salva una copia in `localStorage` (`circola_db_v1`) per l'uso offline. Ogni modifica aggiorna subito la copia locale e invia a Supabase solo le differenze (upsert e cancellazioni in ordine di dipendenza); se la rete manca, le modifiche restano in coda e vengono sincronizzate al ritorno online. La sessione resta locale (`circola_sessione_v1`).
+- **PWA**: `manifest.webmanifest` con nome, colori (`theme_color` `#1F5C4A`), icone 192/512/maskable, `display: standalone`, scorciatoie e `start_url` relativo; Service Worker (`sw.js`, cache `circola-v8`) che alla prima visita mette in cache **109 risorse** (pagina, stili, script, font, icone, foto degli articoli e avatar) e serve l'app anche offline. Le risorse vengono precaricate con `?v=8` per ignorare la cache HTTP del browser e, quando un nuovo Service Worker prende il controllo, la pagina si ricarica una volta per mostrare subito la versione aggiornata.
 - **Compatibilità GitHub Pages**: tutti i percorsi sono relativi, il routing usa l'hash (`#/pagina`), è presente il file `.nojekyll`.
-- **Responsive e accessibilità**: navigazione superiore su desktop (Esplora, Cerca, Vendi, Preferiti, Offerte, Ordini, Database + chip utente) e inferiore su mobile (Esplora, Cerca, Vendi, Attività, Profilo); skip-link, `aria-label`, focus visibile, modali chiuse con Esc, messaggi toast. Nessuno scorrimento orizzontale da 360 px in su.
+- **Responsive e accessibilità**: navigazione superiore su desktop (Esplora, Cerca, Vendi, Preferiti, Offerte, Ordini + chip utente) e inferiore su mobile (Esplora, Cerca, Vendi, Attività, Profilo); skip-link, `aria-label`, focus visibile, modali chiudibili con Escape.
 - **Installazione**: su Chrome/Edge desktop o Android si usa il pulsante **Installa** nell'header (quando il browser lo propone) o l'icona di installazione nella barra dell'indirizzo; su iOS: Condividi → *Aggiungi a Home*.
 
 ### Schermate
@@ -146,13 +155,13 @@ Le schermate finali (15 desktop + 10 mobile) sono in [`docs/screenshots/`](docs/
 
 ## Come si usa (accesso e registrazione)
 
-L'app non ha un server: account, password (come hash con sale) e dati restano nel browser (`localStorage`, il database dell'app). **Per usare Circola bisogna accedere o creare un account**: senza sessione si vede solo la schermata *Accedi*, con la scheda *Crea account* per registrarsi. **Non ci sono account predefiniti né dimostrativi**: l'unico modo per entrare è registrarsi e poi accedere con le proprie credenziali. Uscire dall'account si fa dal **Profilo → Esci dall'account**.
+Circola usa **Supabase** come database condiviso: account (con password salvata come hash SHA-256 con sale), annunci, offerte, ordini e preferiti sono nel progetto Supabase e ogni dispositivo ne scarica una copia locale per l'offline. **Per usare Circola bisogna accedere o creare un account**: senza sessione si vede solo la schermata *Accedi*, con la scheda *Crea account* per registrarsi. **Non ci sono account predefiniti né dimostrativi**: l'unico modo per entrare è registrarsi e poi accedere con le proprie credenziali. Uscire dall'account si fa dal **Profilo → Esci dall'account**.
 
 **Registrazione** — scheda *Crea account*: nome, cognome, username (3–20 caratteri tra lettere minuscole, numeri, punto e underscore), email (con `@` e dominio, es. `.com` o `.it`), città, password (almeno 8 caratteri con una lettera e un numero) e conferma. I controlli sono mostrati campo per campo e aggiornati mentre si digita. Al termine l'account viene salvato nella collezione `utenti` del database (il primo account creato è U08), si entra subito e dal **Profilo** si possono aggiungere un indirizzo di spedizione e un metodo di pagamento (carta o PayPal) per poter comprare.
 
 **Accesso** — con email o username e password. La sessione resta attiva anche chiudendo e riaprendo l'app; per cambiare utente si esce dal Profilo e si accede con un altro account registrato.
 
-> Gli utenti U01–U07 presenti in `data.js` sono i venditori/acquirenti del catalogo iniziale (titolari degli articoli, degli ordini e delle recensioni di partenza): hanno un profilo pubblico con foto reali, ma **non hanno una password di accesso** e non possono essere usati per entrare. Non sono account dimostrativi. Nelle schermate e nel video le viste interne sono mostrate con una sessione di prova su un utente del catalogo, così le pagine risultano popolate; l'accesso vero passa sempre da registrazione e login.
+> Gli utenti del catalogo (U01–U07 con foto reale e U09–U22 con avatar a iniziali) sono i venditori/acquirenti di partenza: hanno un profilo pubblico ma **non hanno una password di accesso** (`password_hash = "!disabilitato"`) e non possono essere usati per entrare. L'account U08 `fedem` è un account registrato reale. Nelle schermate le viste interne usano una sessione di prova su un utente del catalogo; l'accesso vero passa sempre da registrazione e login.
 
 **Percorso suggerito**
 
@@ -161,10 +170,10 @@ L'app non ha un server: account, password (come hash con sale) e dati restano ne
 3. Aggiungi l'articolo ai **Preferiti** o invia un'**offerta** dal pulsante *Fai un'offerta*; per comprare, aggiungi prima indirizzo e metodo di pagamento dal **Profilo**.
 4. Per usare l'app come venditore, registra un secondo account: dal **Profilo → Esci dall'account** accedi con l'altro account, pubblica un annuncio con **Vendi** oppure fai un'offerta o compra l'articolo dell'altro utente.
 5. In **Offerte → Ricevute** accetta l'offerta (vengono creati ordine e spedizione); in **Ordini** apri l'ordine: come venditore premi *Spedisci ordine*, come acquirente *Conferma consegna* e poi lascia una **recensione**.
-6. Su **Database** esplora le 16 tabelle e vedi riflessi account creati, annunci, offerte e ordini.
+6. Apri un articolo di un nuovo venditore (ad esempio *Sneakers pastello vintage* di Martina Esposito) per vedere il profilo pubblico con avatar a iniziali.
 7. Dal **Profilo → Backup e ripristino** puoi esportare un backup JSON (senza la sessione), importarne uno (con validazione e conferma) o usare **Ripristina dati demo** (gli account creati vengono eliminati, la sessione viene chiusa e si torna alla schermata di accesso).
 
-> I dati sono salvati solo nel browser su cui usi l'app (`localStorage`). Le foto caricate con «Vendi» sono ridimensionate nel browser e salvate come data URL JPEG. Le password non vengono mai memorizzate in chiaro.
+> I dati sono condivisi su Supabase; sul dispositivo resta una copia locale (`localStorage`) per l'offline e la sessione. Le foto caricate con «Vendi» sono ridimensionate nel browser e salvate come data URL JPEG.
 
 ## Struttura del repository
 
@@ -177,14 +186,17 @@ circola/
 ├── README.md                   questo file
 ├── assets/
 │   ├── css/styles.css          design system, tema caldo (verde bosco/terracotta/crema, Fraunces e Inter) e responsive
-│   ├── js/data.js              dati iniziali del catalogo + CIRCOLA_SCHEMA (16 tabelle)
-│   ├── js/db.js                API window.DB (persistenza, autenticazione, validazioni, query, azioni sui dati)
+│   ├── js/data.js              catalogo di partenza (fallback offline) + CIRCOLA_SCHEMA
+│   ├── js/db.js                API window.DB: autenticazione, validazioni, query e sincronizzazione Supabase
 │   ├── js/app.js               router hash, viste (incluse Accedi e Crea account), form, modali, PWA
 │   ├── fonts/                  Inter e Fraunces (licenza SIL OFL)
 │   ├── icons/                  logo SVG, icone PWA 192/512/maskable, apple-touch, favicon
 │   └── img/
 │       ├── prodotti/           86 immagini: 27 articoli con foto, varianti e miniature
-│       └── avatar/             7 foto reali dei profili del catalogo iniziale (U01…U07)
+│       └── avatar/             7 foto reali (U01…U07); gli altri utenti usano avatar a iniziali
+├── supabase/
+│   ├── schema.sql             16 tabelle, vincoli e policy RLS del progetto Supabase
+│   └── seed.sql               dati iniziali (22 utenti, 27 articoli, …)
 ├── docs/
 │   ├── Documento_Circola.pdf     documento di progetto (25 pagine)
 │   ├── diagramma-er.svg/.png           diagramma E/R completo (notazione Chen)
@@ -223,16 +235,17 @@ Durante lo sviluppo l'applicazione è stata verificata con test automatici in Ch
 
 | Verifica | Esito | Cosa controlla |
 |---|---|---|
-| Test accesso e registrazione | **79 superati, 0 falliti** | Gate senza sessione, assenza di account demo (nessun pulsante di accesso rapido; utenti del catalogo non abilitati all'accesso), login con email/username e password, errori su credenziali e formato email, logout, persistenza sessione, validazione campo per campo di email (`@`, dominio, estensione), username e password, registrazione nuovo account (U08) salvato in `localStorage`, assenza di duplicati, aggiunta indirizzo e carta/PayPal (Luhn, scadenza, email PayPal), primo acquisto del nuovo utente, reset e migrazione v2→v3 |
-| Test end-to-end | **108 superati, 0 falliti** | Router e viste, schede prodotto in stile Vinted, ricerca dall'header, filtri e ricerca, preferiti, offerte (invio, accetta, rifiuta, ritirata), checkout, spedizione e consegna, recensione, pubblicazione articolo con foto, sessione di test per gli utenti del catalogo, pagina Database, ripristino dati, PWA offline |
+| Test accesso e registrazione | **77 superati, 0 falliti** | Gate senza sessione, assenza di account demo (nessun pulsante di accesso rapido; utenti del catalogo non abilitati all'accesso), login con email/username e password, errori su credenziali e formato, validazione email/password, nuovo account, reset dati e dati condivisi |
+| Test end-to-end | **105 superati, 0 falliti** | Router e viste, schede prodotto in stile Vinted, ricerca dall'header, filtri e ricerca, preferiti, offerte (invio, accetta, rifiuta, ritirata), checkout, spedizione e consegna, recensione, pubblicazione articolo con foto, nuova rotta Database reindirizzata a Esplora, ripristino dati, PWA offline |
 | Test mobile | **14 superati, 0 falliti** | Navigazione inferiore, filtri, modali e azioni principali su viewport da smartphone (390×844) |
-| Layout e overflow | **0 overflow** | Nessuno scorrimento orizzontale su 16 rotte (14 dell'app + Accedi e Registrati) per 5 larghezze (360, 390, 768, 1024, 1366 px) |
+| Test Supabase | **17 superati, 0 falliti** | 16 tabelle popolate nel progetto Supabase, caricamento dati dalla nuvola, avatar misti, registrazione e login tra browser diversi, pubblicazione, offerta, accettazione ordine e riapertura offline dalla cache locale |
+| Layout e overflow | **0 overflow** | Nessuno scorrimento orizzontale su tutte le rotte per 5 larghezze (360, 640, 900, 1120, 1440 px) |
 | Coerenza classi CSS | **OK** | Le classi usate da `app.js` esistono in `styles.css` |
 | Sintassi JavaScript | **OK** | `node --check` su `data.js`, `db.js`, `app.js`, `sw.js` |
 | Dati e integrità | **OK** | Conteggi delle 16 collezioni, ordini con 1 o 2 articoli, disponibilità coerente con `id_ordine`, riferimenti FK validi, foto per tutti gli articoli, password degli account registrati solo come hash `sha256$sale$…`, utenti del catalogo senza password (`!disabilitato`) |
 | PWA | **OK** | Manifest valido, Service Worker registrato, 109 risorse in precache, navigazione offline con fallback su `index.html`, percorsi relativi |
 
-> **Verifiche dei blocchi A–D**: 37 controlli per Vendi dopo l'accesso, popover spese e backup/ripristino; 9 per miniature 1:1, foto e fonti; 12 per palette, font, contrasto ≥ 4,5:1, focus e `prefers-reduced-motion`. Layout verificato senza overflow a 360, 640, 900, 1120 e 1440 px.
+> **Verifiche dei blocchi A–D**: 37 controlli per Vendi dopo l'accesso, popover spese e backup/ripristino; 9 per miniature 1:1, foto e fonti; 12 per palette, font, contrasto ≥ 4,5:1, focus e `prefers-reduced-motion`. Layout e offline verificati a 360, 640, 900, 1120 e 1440 px.
 
 I test automatici (Puppeteer/Chrome headless) sono stati eseguiti in locale durante lo sviluppo; gli script e i relativi esiti sono riassunti nel capitolo 9 del documento PDF.
 

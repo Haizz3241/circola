@@ -84,6 +84,160 @@ window.CIRCOLA_SEED = (() => {
       citta: "Ravenna",
       data_iscrizione: "2026-04-02",
       bio: "Piccoli tesori per la casa, borse e accessori. Ogni acquisto include un pensiero green."
+    },
+    {
+      id_utente: "U09",
+      username: "alessandro.moretti",
+      email: "alessandro.moretti@example.it",
+      password_hash: "!disabilitato",
+      nome: "Alessandro",
+      cognome: "Moretti",
+      citta: "Napoli",
+      data_iscrizione: "2025-10-14",
+      bio: "Vendo vinili, libri e qualche pezzo vintage trovato ai mercatini. Spedisco con cura."
+    },
+    {
+      id_utente: "U10",
+      username: "martina.esposito",
+      email: "martina.esposito@example.it",
+      password_hash: "!disabilitato",
+      nome: "Martina",
+      cognome: "Esposito",
+      citta: "Genova",
+      data_iscrizione: "2025-11-03",
+      bio: "Colleziono sneakers e accessori: tutto tenuto con cura e pronto per una nuova casa."
+    },
+    {
+      id_utente: "U11",
+      username: "francesco.ricci",
+      email: "francesco.ricci@example.it",
+      password_hash: "!disabilitato",
+      nome: "Francesco",
+      cognome: "Ricci",
+      citta: "Brescia",
+      data_iscrizione: "2025-11-21",
+      bio: "Piccoli oggetti di design e per la casa. Spedisco in 24 ore."
+    },
+    {
+      id_utente: "U12",
+      username: "laura.gallo",
+      email: "laura.gallo@example.it",
+      password_hash: "!disabilitato",
+      nome: "Laura",
+      cognome: "Gallo",
+      citta: "Padova",
+      data_iscrizione: "2025-12-05",
+      bio: "Capi d'abbigliamento in ottime condizioni, taglie piccole e medie."
+    },
+    {
+      id_utente: "U13",
+      username: "matteo.deluca",
+      email: "matteo.deluca@example.it",
+      password_hash: "!disabilitato",
+      nome: "Matteo",
+      cognome: "De Luca",
+      citta: "Palermo",
+      data_iscrizione: "2026-01-12",
+      bio: "Libri, fumetti e giochi da tavolo: chi cerca trova."
+    },
+    {
+      id_utente: "U14",
+      username: "silvia.fontana",
+      email: "silvia.fontana@example.it",
+      password_hash: "!disabilitato",
+      nome: "Silvia",
+      cognome: "Fontana",
+      citta: "Parma",
+      data_iscrizione: "2026-01-28",
+      bio: "Casa e arredo: oggetti scelti con gusto, quasi sempre nuovi."
+    },
+    {
+      id_utente: "U15",
+      username: "andrea.caruso",
+      email: "andrea.caruso@example.it",
+      password_hash: "!disabilitato",
+      nome: "Andrea",
+      cognome: "Caruso",
+      citta: "Catania",
+      data_iscrizione: "2026-02-09",
+      bio: "Accessori e fotografia, spedizioni tracciate in tutta Italia."
+    },
+    {
+      id_utente: "U16",
+      username: "valentina.rizzo",
+      email: "valentina.rizzo@example.it",
+      password_hash: "!disabilitato",
+      nome: "Valentina",
+      cognome: "Rizzo",
+      citta: "Bari",
+      data_iscrizione: "2026-02-24",
+      bio: "Scarpe e borse: poco usate, molte ancora con cartellino."
+    },
+    {
+      id_utente: "U17",
+      username: "simone.lombardi",
+      email: "simone.lombardi@example.it",
+      password_hash: "!disabilitato",
+      nome: "Simone",
+      cognome: "Lombardi",
+      citta: "Bergamo",
+      data_iscrizione: "2026-03-10",
+      bio: "Sport e tempo libero, articoli per chi si muove."
+    },
+    {
+      id_utente: "U18",
+      username: "federica.barbieri",
+      email: "federica.barbieri@example.it",
+      password_hash: "!disabilitato",
+      nome: "Federica",
+      cognome: "Barbieri",
+      citta: "Modena",
+      data_iscrizione: "2026-03-27",
+      bio: "Vendo ciò che non uso più: moda, libri e piccoli mobili."
+    },
+    {
+      id_utente: "U19",
+      username: "riccardo.greco",
+      email: "riccardo.greco@example.it",
+      password_hash: "!disabilitato",
+      nome: "Riccardo",
+      cognome: "Greco",
+      citta: "Lecce",
+      data_iscrizione: "2026-04-15",
+      bio: "Appassionato di fotografia e musica: vendo pezzi della mia collezione."
+    },
+    {
+      id_utente: "U20",
+      username: "alice.testa",
+      email: "alice.testa@example.it",
+      password_hash: "!disabilitato",
+      nome: "Alice",
+      cognome: "Testa",
+      citta: "Perugia",
+      data_iscrizione: "2026-05-06",
+      bio: "Mercatino personale: accessori, abbigliamento e casa."
+    },
+    {
+      id_utente: "U21",
+      username: "gabriele.villa",
+      email: "gabriele.villa@example.it",
+      password_hash: "!disabilitato",
+      nome: "Gabriele",
+      cognome: "Villa",
+      citta: "Como",
+      data_iscrizione: "2026-06-18",
+      bio: "Design e artigianato locale, imballo con cura."
+    },
+    {
+      id_utente: "U22",
+      username: "camilla.serra",
+      email: "camilla.serra@example.it",
+      password_hash: "!disabilitato",
+      nome: "Camilla",
+      cognome: "Serra",
+      citta: "Cagliari",
+      data_iscrizione: "2026-07-02",
+      bio: "Libri e oggetti per la casa, spedisco ovunque."
     }
   ];
 
@@ -147,7 +301,7 @@ window.CIRCOLA_SEED = (() => {
       marca: "Step Lab",
       colore: "Multicolore",
       data_pubblicazione: "2026-11-28",
-      id_venditore: "U02",
+      id_venditore: "U10",
       id_categoria: "C02",
       id_taglia: "T08",
       id_ordine: null
@@ -203,7 +357,7 @@ window.CIRCOLA_SEED = (() => {
       marca: "Lumen",
       colore: "Nero",
       data_pubblicazione: "2026-12-01",
-      id_venditore: "U06",
+      id_venditore: "U14",
       id_categoria: "C05",
       id_taglia: "T14",
       id_ordine: null
@@ -217,7 +371,7 @@ window.CIRCOLA_SEED = (() => {
       marca: "Edizioni Aurora",
       colore: "Nero",
       data_pubblicazione: "2026-11-30",
-      id_venditore: "U07",
+      id_venditore: "U13",
       id_categoria: "C04",
       id_taglia: "T14",
       id_ordine: null
@@ -245,7 +399,7 @@ window.CIRCOLA_SEED = (() => {
       marca: "Denim Co.",
       colore: "Blu",
       data_pubblicazione: "2026-11-22",
-      id_venditore: "U03",
+      id_venditore: "U18",
       id_categoria: "C01",
       id_taglia: "T03",
       id_ordine: null
@@ -259,7 +413,7 @@ window.CIRCOLA_SEED = (() => {
       marca: "Sunny Club",
       colore: "Verde",
       data_pubblicazione: "2026-12-03",
-      id_venditore: "U04",
+      id_venditore: "U09",
       id_categoria: "C03",
       id_taglia: "T14",
       id_ordine: null
@@ -273,7 +427,7 @@ window.CIRCOLA_SEED = (() => {
       marca: "SoundPop",
       colore: "Giallo",
       data_pubblicazione: "2026-11-29",
-      id_venditore: "U05",
+      id_venditore: "U15",
       id_categoria: "C03",
       id_taglia: "T14",
       id_ordine: null
@@ -287,7 +441,7 @@ window.CIRCOLA_SEED = (() => {
       marca: "Passo",
       colore: "Marrone",
       data_pubblicazione: "2026-11-18",
-      id_venditore: "U06",
+      id_venditore: "U16",
       id_categoria: "C02",
       id_taglia: "T09",
       id_ordine: null
@@ -329,7 +483,7 @@ window.CIRCOLA_SEED = (() => {
       marca: "Blue Mill",
       colore: "Blu",
       data_pubblicazione: "2026-12-06",
-      id_venditore: "U01",
+      id_venditore: "U12",
       id_categoria: "C01",
       id_taglia: "T03",
       id_ordine: null
@@ -343,7 +497,7 @@ window.CIRCOLA_SEED = (() => {
       marca: "Terra Cotta",
       colore: "Bianco",
       data_pubblicazione: "2026-11-27",
-      id_venditore: "U01",
+      id_venditore: "U11",
       id_categoria: "C05",
       id_taglia: "T14",
       id_ordine: null
@@ -455,7 +609,7 @@ window.CIRCOLA_SEED = (() => {
       marca: "Original Print",
       colore: "Blu",
       data_pubblicazione: "2026-11-20",
-      id_venditore: "U02",
+      id_venditore: "U12",
       id_categoria: "C01",
       id_taglia: "T03",
       id_ordine: null
@@ -469,7 +623,7 @@ window.CIRCOLA_SEED = (() => {
       marca: "Retro Snap",
       colore: "Bianco",
       data_pubblicazione: "2026-11-26",
-      id_venditore: "U03",
+      id_venditore: "U19",
       id_categoria: "C03",
       id_taglia: "T14",
       id_ordine: null
@@ -566,7 +720,36 @@ window.CIRCOLA_SEED = (() => {
     { id_utente: "U05", id_articolo: "A09", data_aggiunta: "2026-12-05" },
     { id_utente: "U06", id_articolo: "A14", data_aggiunta: "2026-12-08" },
     { id_utente: "U07", id_articolo: "A15", data_aggiunta: "2026-12-01" },
-    { id_utente: "U07", id_articolo: "A08", data_aggiunta: "2026-12-02" }
+    { id_utente: "U07", id_articolo: "A08", data_aggiunta: "2026-12-02" },
+    { id_utente: "U09", id_articolo: "A02", data_aggiunta: "2026-12-11" },
+    { id_utente: "U09", id_articolo: "A14", data_aggiunta: "2026-12-09" },
+    { id_utente: "U10", id_articolo: "A02", data_aggiunta: "2026-12-10" },
+    { id_utente: "U10", id_articolo: "A12", data_aggiunta: "2026-12-08" },
+    { id_utente: "U11", id_articolo: "A13", data_aggiunta: "2026-12-12" },
+    { id_utente: "U11", id_articolo: "A21", data_aggiunta: "2026-12-07" },
+    { id_utente: "U12", id_articolo: "A03", data_aggiunta: "2026-12-11" },
+    { id_utente: "U12", id_articolo: "A14", data_aggiunta: "2026-12-06" },
+    { id_utente: "U13", id_articolo: "A04", data_aggiunta: "2026-12-10" },
+    { id_utente: "U13", id_articolo: "A20", data_aggiunta: "2026-12-09" },
+    { id_utente: "U14", id_articolo: "A21", data_aggiunta: "2026-12-12" },
+    { id_utente: "U14", id_articolo: "A15", data_aggiunta: "2026-12-05" },
+    { id_utente: "U15", id_articolo: "A02", data_aggiunta: "2026-12-08" },
+    { id_utente: "U15", id_articolo: "A16", data_aggiunta: "2026-12-11" },
+    { id_utente: "U16", id_articolo: "A13", data_aggiunta: "2026-12-10" },
+    { id_utente: "U16", id_articolo: "A12", data_aggiunta: "2026-12-04" },
+    { id_utente: "U17", id_articolo: "A16", data_aggiunta: "2026-12-09" },
+    { id_utente: "U17", id_articolo: "A19", data_aggiunta: "2026-12-07" },
+    { id_utente: "U18", id_articolo: "A22", data_aggiunta: "2026-12-11" },
+    { id_utente: "U18", id_articolo: "A14", data_aggiunta: "2026-12-08" },
+    { id_utente: "U19", id_articolo: "A05", data_aggiunta: "2026-12-10" },
+    { id_utente: "U19", id_articolo: "A13", data_aggiunta: "2026-12-06" },
+    { id_utente: "U20", id_articolo: "A03", data_aggiunta: "2026-12-12" },
+    { id_utente: "U20", id_articolo: "A04", data_aggiunta: "2026-12-09" },
+    { id_utente: "U20", id_articolo: "A22", data_aggiunta: "2026-12-05" },
+    { id_utente: "U21", id_articolo: "A18", data_aggiunta: "2026-12-08" },
+    { id_utente: "U21", id_articolo: "A21", data_aggiunta: "2026-12-04" },
+    { id_utente: "U22", id_articolo: "A08", data_aggiunta: "2026-12-11" },
+    { id_utente: "U22", id_articolo: "A07", data_aggiunta: "2026-12-07" }
   ];
 
   const taglie_preferite = [
@@ -583,7 +766,27 @@ window.CIRCOLA_SEED = (() => {
     { id_utente: "U06", id_taglia: "T05" },
     { id_utente: "U06", id_taglia: "T13" },
     { id_utente: "U07", id_taglia: "T03" },
-    { id_utente: "U07", id_taglia: "T09" }
+    { id_utente: "U07", id_taglia: "T09" },
+    { id_utente: "U09", id_taglia: "T03" },
+    { id_utente: "U09", id_taglia: "T14" },
+    { id_utente: "U10", id_taglia: "T09" },
+    { id_utente: "U10", id_taglia: "T10" },
+    { id_utente: "U11", id_taglia: "T14" },
+    { id_utente: "U12", id_taglia: "T02" },
+    { id_utente: "U12", id_taglia: "T03" },
+    { id_utente: "U13", id_taglia: "T14" },
+    { id_utente: "U14", id_taglia: "T14" },
+    { id_utente: "U15", id_taglia: "T14" },
+    { id_utente: "U16", id_taglia: "T06" },
+    { id_utente: "U16", id_taglia: "T08" },
+    { id_utente: "U17", id_taglia: "T04" },
+    { id_utente: "U17", id_taglia: "T05" },
+    { id_utente: "U18", id_taglia: "T03" },
+    { id_utente: "U19", id_taglia: "T14" },
+    { id_utente: "U20", id_taglia: "T02" },
+    { id_utente: "U21", id_taglia: "T04" },
+    { id_utente: "U22", id_taglia: "T01" },
+    { id_utente: "U22", id_taglia: "T03" }
   ];
 
   const offerte = [

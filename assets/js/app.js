@@ -366,7 +366,7 @@
     const r = route.parts;
     const top = r[0] || "esplora";
     let topKey = "";
-    if (["esplora", "cerca", "vendi", "database"].includes(top)) topKey = top;
+    if (["esplora", "cerca", "vendi"].includes(top)) topKey = top;
     else if (top === "attivita") topKey = r[1] || "";
     else if (top === "ordine") topKey = "ordini";
     let bottomKey = "";
@@ -456,7 +456,7 @@
               <a class="btn btn--ghost btn--lg" href="#/cerca">${icon("i-grid")} Sfoglia tutto</a>
             </div>
             <div class="hero-trust">
-              <div class="avatar-stack">${utenti.slice(0, 4).map((u) => avatarHtml(u)).join("")}</div>
+              <div class="avatar-stack">${["U01", "U09", "U02", "U14"].map((id) => utenti.find((x) => x.id_utente === id)).filter(Boolean).map((u) => avatarHtml(u)).join("")}</div>
               <p><strong>${utenti.length} utenti registrati · ${disponibili.length} articoli disponibili</strong><span>${totale - disponibili.length} già venduti · i dati restano sul tuo dispositivo</span></p>
             </div>
           </div>
@@ -981,14 +981,6 @@
                   <li><span class="tip-icon">${icon("i-info")}</span><span>Indica sempre eventuali difetti: eviti contestazioni e recensioni negative.</span></li>
                   <li><span class="tip-icon">${icon("i-euro")}</span><span>Guarda il prezzo di articoli simili già in vendita.</span></li>
                   <li><span class="tip-icon">${icon("i-truck")}</span><span>Spedisci entro 48 ore: corriere e codice di tracking vengono generati dall'app.</span></li>
-                </ul>
-              </div>
-              <div class="panel">
-                <div class="panel-head"><h2 class="panel-title">Cosa succede nel database</h2></div>
-                <ul class="tips-list">
-                  <li><span class="tip-icon">${icon("i-tag")}</span><span>Viene creata una riga in <strong>Articolo</strong> con venditore, categoria e taglia.</span></li>
-                  <li><span class="tip-icon">${icon("i-camera")}</span><span>Ogni foto diventa una riga nell'entità debole <strong>Foto</strong> (id_articolo + numero).</span></li>
-                  <li><span class="tip-icon">${icon("i-package")}</span><span>Quando qualcuno compra, l'articolo viene collegato a un <strong>Ordine</strong>.</span></li>
                 </ul>
               </div>
             </aside>
@@ -1608,7 +1600,7 @@
               </div>
               <div class="panel" id="backupPanel">
                 <div class="panel-head"><h2 class="panel-title">Backup e ripristino</h2></div>
-                <p class="hint">Circola salva tutto nel browser (localStorage) con la chiave <span class="cell-code">circola_db_v1</span> e la sessione in <span class="cell-code">circola_sessione_v1</span>: nessun dato viene inviato a un server. Il backup JSON contiene tutti i dati del database, compresi gli hash delle password con il loro sale (mai le password in chiaro) e non include la sessione attiva: conservalo in un luogo sicuro.</p>
+                <p class="hint">Circola salva i dati nel database condiviso su <strong>Supabase</strong> e ne tiene una copia locale nel browser (localStorage, chiave <span class="cell-code">circola_db_v1</span>) per funzionare anche offline; la sessione resta solo su questo dispositivo (<span class="cell-code">circola_sessione_v1</span>). Il backup JSON contiene tutti i dati del database, compresi gli hash delle password con il loro sale (mai le password in chiaro) e non include la sessione attiva: conservalo in un luogo sicuro.</p>
                 <div class="backup-actions">
                   <button type="button" class="btn btn--soft btn--sm" data-action="esporta-backup">${icon("i-upload")} Esporta backup JSON</button>
                   <button type="button" class="btn btn--outline btn--sm" data-action="scegli-backup">${icon("i-install")} Importa backup JSON</button>
@@ -1684,164 +1676,6 @@
               ${rec.length ? `<div class="reviews-list">${rec.map((r) => rigaRecensione(r, true)).join("")}</div>` : ""}
             </section>
           </div>
-        </section>
-      </div>
-    </div>`;
-  }
-
-  /* ======================================================================
-     VISTA: DATABASE (browser delle tabelle)
-     ====================================================================== */
-  function descriviFK(k, v) {
-    if (v === null || v === undefined) return "";
-    const state = DB.getState();
-    switch (k) {
-      case "id_utente":
-      case "id_venditore":
-      case "id_acquirente":
-      case "id_autore": {
-        const u = DB.utente(v);
-        return u ? `${u.nome} ${u.cognome}` : "";
-      }
-      case "id_articolo": {
-        const a = DB.articolo(v);
-        return a ? a.titolo : "";
-      }
-      case "id_categoria": {
-        const c = DB.categoria(v);
-        return c ? c.nome : "";
-      }
-      case "id_taglia": {
-        const t = DB.taglia(v);
-        return t ? t.etichetta : "";
-      }
-      case "id_ordine": {
-        const o = DB.ordine(v);
-        return o ? o.numero : "";
-      }
-      case "id_indirizzo": {
-        const i = DB.indirizzo(v);
-        return i ? `${i.via} ${i.civico}, ${i.citta}` : "";
-      }
-      case "id_metodo": {
-        const m = DB.metodo(v);
-        return m ? m.etichetta : "";
-      }
-      case "id_offerta": {
-        const o = state.offerte.find((x) => x.id_offerta === v);
-        return o ? `${o.stato} · ${eur(o.importo)}` : "";
-      }
-      case "id_pagamento": {
-        const p = state.pagamenti.find((x) => x.id_pagamento === v);
-        return p ? eur(p.importo) : "";
-      }
-      case "id_spedizione": {
-        const s = state.spedizioni.find((x) => x.id_spedizione === v);
-        return s ? `${s.corriere} · ${s.stato}` : "";
-      }
-      case "id_recensione": {
-        const r = state.recensioni.find((x) => x.id_recensione === v);
-        return r ? `${r.voto} stelle` : "";
-      }
-      default:
-        return "";
-    }
-  }
-
-  function chiaveTags(chiave) {
-    if (!chiave) return "";
-    return `<span class="key-tags">${chiave
-      .split(", ")
-      .map((x) => `<span class="key-tag key-tag--${x.toLowerCase()}">${esc(x)}</span>`)
-      .join("")}</span>`;
-  }
-
-  function htmlCellaDb(col, value) {
-    const k = col.k;
-    if (value === null || value === undefined) return `<span class="cell-null">NULL</span>`;
-    if (typeof value === "boolean") return `<span class="cell-bool">${value ? "Sì" : "No"}</span>`;
-    if (k === "url") {
-      const label = String(value).startsWith("data:") ? "immagine caricata (data URL)" : String(value).split("/").pop();
-      return `<span class="cell-img"><img class="db-thumb" src="${esc(value)}" alt="" loading="lazy"><span class="cell-code">${esc(label)}</span></span>`;
-    }
-    if (k === "password_hash") return `<span class="cell-code" title="${esc(value)}">${esc(String(value).slice(0, 14))}…</span>`;
-    if (["prezzo", "importo", "costo"].includes(k)) return `<span class="nowrap">${eur(value)}</span>`;
-    if (col.chiave && col.chiave.includes("FK")) {
-      const ref = descriviFK(k, value);
-      return `<span class="cell-code fk-value">${esc(value)}</span>${ref ? `<span class="fk-ref">${esc(ref)}</span>` : ""}`;
-    }
-    const testo = String(value);
-    if (testo.length > 130) return `<span title="${esc(testo)}">${esc(testo.slice(0, 130))}…</span>`;
-    return esc(testo);
-  }
-
-  function vistaDatabase(query) {
-    const state = DB.getState();
-    const entita = window.CIRCOLA_SCHEMA.entita;
-    const attiva = entita.find((e) => e.id === query.t) || entita[0];
-    const rows = state[attiva.id] || [];
-    const stats = DB.statisticheTabelle();
-    const pk = attiva.colonne
-      .filter((c) => c.chiave && c.chiave.includes("PK"))
-      .map((c) => (c.chiave.includes("FK") ? `${c.etichetta} (FK)` : c.etichetta))
-      .join(" + ");
-
-    const tabs = entita
-      .map((e) => {
-        const n = (state[e.id] || []).length;
-        const attivo = e.id === attiva.id;
-        return `<a class="db-tab${attivo ? " is-active" : ""}" href="#/database?t=${esc(e.id)}"${attivo ? ' aria-current="true"' : ""}>${icon(e.icona)} ${esc(e.nome)} <span class="db-count">${n}</span></a>`;
-      })
-      .join("");
-
-    const thead = attiva.colonne
-      .map((c) => `<th scope="col">${esc(c.etichetta)}${chiaveTags(c.chiave)}${c.nota ? `<span class="fk-ref">${esc(c.nota)}</span>` : ""}</th>`)
-      .join("");
-    const tbody = rows.length
-      ? rows
-          .map((row) => `<tr>${attiva.colonne.map((c) => `<td data-col="${esc(c.k)}">${htmlCellaDb(c, row[c.k])}</td>`).join("")}</tr>`)
-          .join("")
-      : `<tr><td colspan="${attiva.colonne.length}">Nessun record in questa tabella.</td></tr>`;
-
-    return `<div class="view">
-      <div class="container">
-        <section class="page">
-          <div class="db-hero">
-            <div>
-              <span class="eyebrow">${icon("i-database")} Modello dei dati</span>
-              <h1>Il database dietro <em>Circola</em></h1>
-              <p>Circola si basa su un database di 16 tabelle che traducono il diagramma E/R: 13 entità, 3 relazioni molti-a-molti, un'entità debole (Foto) e una generalizzazione (MetodoPagamento → Carta, PayPal). Qui sotto trovi i dati reali, così come sono salvati.</p>
-              <div class="db-hero-actions">
-                <a class="btn btn--cream btn--sm" href="docs/diagramma-er.png" target="_blank" rel="noopener">${icon("i-external")} Diagramma E/R</a>
-                <a class="btn btn--cream btn--sm" href="docs/Documento_Circola.pdf" target="_blank" rel="noopener">${icon("i-book")} Documento PDF</a>
-              </div>
-            </div>
-            <div class="db-stats">
-              <div class="db-stat"><strong>${stats.articoli}</strong><span>Articoli (${DB.articoliDisponibili().length} disponibili)</span></div>
-              <div class="db-stat"><strong>${stats.utenti}</strong><span>Utenti registrati</span></div>
-              <div class="db-stat"><strong>${stats.ordini}</strong><span>Ordini</span></div>
-              <div class="db-stat"><strong>${stats.recensioni}</strong><span>Recensioni</span></div>
-            </div>
-          </div>
-
-          <nav class="db-tabs" aria-label="Tabelle del database">${tabs}</nav>
-
-          <div class="db-panel">
-            <div class="db-panel-head">
-              <div>
-                <h2>${esc(attiva.nome)} ${badgeTipo(attiva.tipo)}</h2>
-                <p>${esc(attiva.descrizione)}</p>
-                <p class="hint hint--spaced">Tabella <span class="cell-code">${esc(attiva.id)}</span> · Chiave primaria: <span class="cell-code">${esc(pk)}</span> · ${rows.length} ${rows.length === 1 ? "record" : "record"}</p>
-              </div>
-            </div>
-            <div class="db-table-wrap">
-              <table class="db-table">
-                <thead><tr>${thead}</tr></thead>
-                <tbody>${tbody}</tbody>
-              </table>
-            </div>
-          </div>
-          <p class="hint hint--spaced">${icon("i-info")} Le tabelle vengono lette in tempo reale da localStorage (chiave <span class="cell-code">circola_db_v1</span>): se pubblichi un annuncio o accetti un'offerta, i record qui sotto cambiano di conseguenza.</p>
         </section>
       </div>
     </div>`;
@@ -2035,7 +1869,7 @@
     if (!b) return;
     const s = b.sommario;
     apriModale(`<form class="modal-form" data-form="importa-backup">
-      <div class="modal-head"><div><h2 id="modalTitle">Importare il backup?</h2><p>Il file «${esc(b.nome)}» verrà caricato nel database locale.</p></div><button type="button" class="modal-close" data-action="chiudi-modale" aria-label="Chiudi modale">${icon("i-close")}</button></div>
+      <div class="modal-head"><div><h2 id="modalTitle">Importare il backup?</h2><p>Il file «${esc(b.nome)}» sostituirà i dati nel database Circola su Supabase.</p></div><button type="button" class="modal-close" data-action="chiudi-modale" aria-label="Chiudi modale">${icon("i-close")}</button></div>
       <div class="modal-body">
         <div class="checkout-summary"><div class="summary-rows">
           <div class="summary-row"><span>Versione del backup</span><span>${esc(String(s.versione))}</span></div>
@@ -2165,7 +1999,7 @@
       </div>
       <div class="form-error" id="loginError" role="alert" hidden></div>
       <button type="submit" class="btn btn--accent btn--lg btn--wide">${icon("i-arrow-right")} Accedi</button>
-      <div class="auth-note">${icon("i-info")}<span><b>Nessun account predefinito.</b> Gli account si creano solo con la registrazione e vengono salvati nel database dell'app, su questo dispositivo.</span></div>
+      <div class="auth-note">${icon("i-info")}<span><b>Nessun account predefinito.</b> Gli account si creano solo con la registrazione e vengono salvati nel database Circola su Supabase.</span></div>
       <p class="auth-hint">Non hai un account? <a class="text-link" href="#/registrati">Creane uno gratis</a>.</p>
     </form>`;
 
@@ -2225,7 +2059,7 @@
           <h1 class="auth-title">Dai una seconda vita <em>alle cose</em>.</h1>
           <p class="auth-lead">Compra, vendi e fai offerte in un mercatino semplice e sostenibile. Accedi con il tuo account o creane uno nuovo: bastano pochi secondi.</p>
           <ul class="auth-points">
-            <li><span class="auth-point-icon">${icon("i-shield")}</span><span><strong>Account personale</strong><small>La password non viene mai salvata in chiaro. Account e dati restano solo su questo dispositivo, senza essere inviati a nessun server.</small></span></li>
+            <li><span class="auth-point-icon">${icon("i-shield")}</span><span><strong>Account personale</strong><small>La password non viene mai salvata in chiaro. Account e dati sono custoditi nel database Circola su Supabase.</small></span></li>
             <li><span class="auth-point-icon">${icon("i-tag")}</span><span><strong>Tutto in un unico posto</strong><small>Pubblica annunci, gestisci offerte e ordini, salva indirizzi e metodi di pagamento.</small></span></li>
             <li><span class="auth-point-icon">${icon("i-wifi-off")}</span><span><strong>Installabile e offline</strong><small>Aggiungila alla schermata Home e usala anche senza connessione dopo la prima visita.</small></span></li>
           </ul>
@@ -2384,7 +2218,6 @@
         const u = DB.utente(route.parts[1]);
         return u ? `${nomeCompleto(u)} — Circola` : "Venditore — Circola";
       }
-      case "database": return "Database e modello E/R — Circola";
       default: return "Circola — Mercatino dell'usato";
     }
   }
@@ -2417,8 +2250,6 @@
         return vistaProfilo();
       case "venditore":
         return vistaVenditore(parts[1]);
-      case "database":
-        return vistaDatabase(route.query);
       default:
         return vistaNonTrovato("Pagina non trovata", "L'indirizzo che hai aperto non corrisponde a nessuna pagina di Circola.", "#/esplora", "Torna a Esplora");
     }
@@ -2427,6 +2258,12 @@
   function render(opts = {}) {
     let route = parseHash();
     let top = route.parts[0] || "esplora";
+    if (top === "database") {
+      /* La sezione Database è stata rimossa dall'app: i vecchi link tornano a Esplora */
+      history.replaceState(null, "", "#/esplora");
+      route = parseHash();
+      top = "esplora";
+    }
     const autenticato = DB.isAuthenticated();
     if (!autenticato) {
       if (top !== "accedi" && top !== "registrati") {
@@ -2460,16 +2297,6 @@
       const ta = document.getElementById("vDescrizione");
       const cnt = document.getElementById("vDescrizioneCount");
       if (ta && cnt) cnt.textContent = String(ta.value.length);
-    }
-    if (top === "database") {
-      const tab = document.querySelector(".db-tab.is-active");
-      if (tab && typeof tab.scrollIntoView === "function") {
-        try {
-          tab.scrollIntoView({ block: "nearest", inline: "center" });
-        } catch (err) {
-          /* ignora */
-        }
-      }
     }
     if (!opts.keepScroll) {
       try {
@@ -3191,8 +3018,12 @@
     toast("Circola è stata installata sul dispositivo", "success");
   });
 
-  function init() {
-    DB.init();
+  async function init() {
+    try {
+      await DB.init();
+    } catch (err) {
+      /* in caso di problemi di rete si prosegue con la copia locale */
+    }
     if (!location.hash || !location.hash.startsWith("#/")) {
       history.replaceState(null, "", "#/esplora");
     }

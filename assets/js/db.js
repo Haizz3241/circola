@@ -11,6 +11,14 @@
 
   const DB_KEY = "circola_db_v1";
   const SESSION_KEY = "circola_sessione_v1";
+  /* Database condiviso su Supabase (progetto "circola", regione eu-central-1). La chiave anon è pubblica per definizione. */
+  const SUPABASE_URL = "https://inphzvylaklfpsvyxyfr.supabase.co";
+  const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImlucGh6dnlsYWtsZnBzdnl4eWZyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc0MzY4MjIsImV4cCI6MjExMzAxMjgyMn0.x4EgO-kCPPn4VFe-jvLnr5k1GacJWkdr6xkYUuKtx90";
+  /* Tabelle in ordine di dipendenza: i genitori prima dei figli per gli upsert, l'ordine inverso per le cancellazioni. */
+  const TABELLE_SUPABASE = ["utenti", "categorie", "taglie", "indirizzi", "metodi_pagamento", "carte", "paypal", "ordini", "articoli", "foto", "preferiti", "taglie_preferite", "offerte", "pagamenti", "spedizioni", "recensioni"];
+  const PRIMARY_KEYS = { utenti: ["id_utente"], categorie: ["id_categoria"], taglie: ["id_taglia"], indirizzi: ["id_indirizzo"], metodi_pagamento: ["id_metodo"], carte: ["id_metodo"], paypal: ["id_metodo"], ordini: ["id_ordine"], articoli: ["id_articolo"], foto: ["id_articolo", "numero"], preferiti: ["id_utente", "id_articolo"], taglie_preferite: ["id_utente", "id_taglia"], offerte: ["id_offerta"], pagamenti: ["id_pagamento"], spedizioni: ["id_spedizione"], recensioni: ["id_recensione"] };
+  const COLONNE_NUMERICHE = { taglie: ["ordine"], articoli: ["prezzo"], foto: ["numero"], offerte: ["importo"], carte: ["scadenza_mese", "scadenza_anno"], pagamenti: ["importo"], spedizioni: ["costo"], recensioni: ["voto"] };
+  const COLONNE_BOOLEANE = { metodi_pagamento: ["predefinito"], foto: ["copertina"] };
   const clone = (obj) => JSON.parse(JSON.stringify(obj));
   let state = null;
 
@@ -175,12 +183,25 @@
   }
 
   /* ---------- persistenza ---------- */
-  function save() {
+  let lastSynced = null;
+  let syncChain = Promise.resolve();
+  let syncNeeded = false;
+  let syncInFlight = false;
+  let lastSyncError = null;
+  let initPromise = null;
+
+  function salvaCacheLocale() {
     try {
       localStorage.setItem(DB_KEY, JSON.stringify(state));
     } catch (err) {
       throw new Error("Spazio di archiviazione pieno: prova a rimuovere qualche foto caricata o reimposta i dati iniziali.");
     }
+  }
+
+  /* Ogni modifica aggiorna subito la copia locale (per l'offline) e mette in coda la sincronizzazione con Supabase. */
+  function save() {
+    salvaCacheLocale();
+    queueSync();
   }
 
   function clearSession() {
@@ -236,6 +257,160 @@
     } catch (err) {
       /* archiviazione non disponibile */
     }
+  }
+
+  /* ---------- sincronizzazione con Supabase ---------- */
+  function supaHeaders(extra) {
+    return Object.assign({ apikey: SUPABASE_ANON_KEY, Authorization: "Bearer " + SUPABASE_ANON_KEY, "Content-Type": "application/json" }, extra || {});
+  }
+
+  async function supaRequest(path, opts = {}) {
+    const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+    const timer = ctrl ? setTimeout(() => ctrl.abort(), 10000) : null;
+    try {
+      const r = await fetch(SUPABASE_URL + "/rest/v1/" + path, Object.assign({}, opts, { headers: supaHeaders(opts.headers), signal: ctrl ? ctrl.signal : undefined }));
+      if (!r.ok) {
+        let det = "";
+        try { det = await r.text(); } catch (err) { /* ignora */ }
+        throw new Error("Supabase " + r.status + " (" + path.split("?")[0] + "): " + det.slice(0, 200));
+      }
+      return r;
+    } finally {
+      if (timer) clearTimeout(timer);
+    }
+  }
+
+  async function scaricaTabella(tabella) {
+    const r = await supaRequest(tabella + "?select=*", { method: "GET" });
+    const righe = await r.json();
+    if (!Array.isArray(righe)) throw new Error("Risposta non valida per " + tabella);
+    return righe;
+  }
+
+  function statoVuoto() {
+    const s = { versione: 3 };
+    TABELLE_SUPABASE.forEach((t) => { s[t] = []; });
+    return s;
+  }
+
+  function normalizzaRiga(row, tabella) {
+    const numerici = COLONNE_NUMERICHE[tabella] || [];
+    const booleani = COLONNE_BOOLEANE[tabella] || [];
+    const out = {};
+    Object.keys(row).filter((k) => row[k] !== undefined).sort().forEach((k) => {
+      let v = row[k];
+      if (v === null) { out[k] = null; return; }
+      if (numerici.includes(k)) { v = Number(v); out[k] = Number.isFinite(v) ? v : null; }
+      else if (booleani.includes(k)) out[k] = v === true || v === "true" || v === 1;
+      else out[k] = v;
+    });
+    return out;
+  }
+
+  function chiaveRiga(row, tabella) {
+    return PRIMARY_KEYS[tabella].map((c) => String(row[c])).join("|");
+  }
+
+  function mappaRighe(righe, tabella) {
+    const m = new Map();
+    (righe || []).forEach((r) => m.set(chiaveRiga(r, tabella), r));
+    return m;
+  }
+
+  /* Invia a Supabase solo le differenze tra l'ultimo stato sincronizzato e quello attuale. */
+  async function applicaDiff(base, target) {
+    for (const tabella of [...TABELLE_SUPABASE].reverse()) {
+      const baseMap = mappaRighe(base[tabella], tabella);
+      const targetMap = mappaRighe(target[tabella], tabella);
+      for (const [chiave, riga] of baseMap.entries()) {
+        if (targetMap.has(chiave)) continue;
+        const filtro = PRIMARY_KEYS[tabella].map((c) => c + "=eq." + encodeURIComponent(riga[c])).join("&");
+        await supaRequest(tabella + "?" + filtro, { method: "DELETE", headers: { Prefer: "return=minimal" } });
+      }
+    }
+    for (const tabella of TABELLE_SUPABASE) {
+      const baseMap = mappaRighe(base[tabella], tabella);
+      const cambiate = (target[tabella] || []).filter((riga) => {
+        const precedente = baseMap.get(chiaveRiga(riga, tabella));
+        if (!precedente) return true;
+        return JSON.stringify(normalizzaRiga(precedente, tabella)) !== JSON.stringify(normalizzaRiga(riga, tabella));
+      });
+      for (let i = 0; i < cambiate.length; i += 200) {
+        const blocco = cambiate.slice(i, i + 200).map((r) => normalizzaRiga(r, tabella));
+        await supaRequest(tabella + "?on_conflict=" + PRIMARY_KEYS[tabella].join(","), { method: "POST", headers: { Prefer: "resolution=merge-duplicates,return=minimal" }, body: JSON.stringify(blocco) });
+      }
+    }
+  }
+
+  function queueSync() {
+    if (!lastSynced) return syncChain;
+    syncNeeded = true;
+    if (syncInFlight) return syncChain;
+    syncChain = syncChain.then(async () => {
+      if (!syncNeeded) return;
+      syncInFlight = true;
+      syncNeeded = false;
+      const base = lastSynced;
+      const target = clone(state);
+      let riuscito = false;
+      try {
+        if (typeof navigator !== "undefined" && navigator.onLine === false) throw new Error("offline");
+        await applicaDiff(base, target);
+        lastSynced = target;
+        lastSyncError = null;
+        riuscito = true;
+      } catch (err) {
+        lastSyncError = err;
+        try { console.warn("Sincronizzazione Supabase non riuscita:", err && err.message ? err.message : err); } catch (e) { /* ignora */ }
+      }
+      syncInFlight = false;
+      if (riuscito && syncNeeded) queueSync();
+      if (!riuscito) syncNeeded = true;
+    });
+    return syncChain;
+  }
+
+  function syncPending() {
+    return syncChain;
+  }
+
+  function syncNow() {
+    return queueSync();
+  }
+
+  /* Avvio: scarica le 16 tabelle da Supabase; se non c'è rete usa la copia locale (o il seed). */
+  async function initSupabase() {
+    if (initPromise) return initPromise;
+    initPromise = (async () => {
+      migraChiaviPrecedenti();
+      if (!state) load();
+      const locale = clone(state);
+      try {
+        if (typeof navigator !== "undefined" && navigator.onLine === false) throw new Error("offline");
+        const risultati = await Promise.all(TABELLE_SUPABASE.map((t) => scaricaTabella(t)));
+        const remoto = statoVuoto();
+        TABELLE_SUPABASE.forEach((t, i) => { remoto[t] = risultati[i]; });
+        if (remoto.utenti.length) {
+          state = remoto;
+          lastSynced = clone(remoto);
+          salvaCacheLocale();
+          return state;
+        }
+        lastSynced = statoVuoto();
+        queueSync();
+      } catch (err) {
+        lastSyncError = err;
+        lastSynced = clone(locale);
+      }
+      return state;
+    })();
+    return initPromise;
+  }
+
+  if (typeof window !== "undefined" && window.addEventListener) {
+    window.addEventListener("online", () => {
+      if (state && lastSynced && syncNeeded && !syncInFlight) queueSync();
+    });
   }
 
   function ensureLoaded() {
@@ -341,7 +516,7 @@
     if (errPw) throw new Error(errPw);
     if (state.utenti.some((u) => normalizzaEmail(u.email) === email)) throw new Error("Esiste già un account con questa email: prova ad accedere.");
     if (state.utenti.some((u) => String(u.username).toLowerCase() === username)) throw new Error("Questo username è già in uso: scegline un altro.");
-    const id = nextId("U", state.utenti, "id_utente");
+    const id = primoIdLibero("U", state.utenti, "id_utente");
     const nuovo = {
       id_utente: id,
       username,
@@ -368,6 +543,14 @@
       if (m) max = Math.max(max, parseInt(m[1], 10));
     });
     return prefix + String(max + 1).padStart(width, "0");
+  }
+
+  /* Primo codice libero con il prefisso dato (es. U08 se libero, altrimenti il successivo). */
+  function primoIdLibero(prefix, collection, key, width = 2) {
+    const usati = new Set(collection.map((item) => String(item[key])));
+    let n = 1;
+    while (usati.has(prefix + String(n).padStart(width, "0"))) n += 1;
+    return prefix + String(n).padStart(width, "0");
   }
 
   function nextNumeroOrdine() {
@@ -1093,10 +1276,12 @@
      EXPORT
      ====================================================================== */
   window.DB = {
-    // lifecycle
-    init: ensureLoaded,
+    // lifecycle (Supabase + cache locale)
+    init: initSupabase,
     load,
     reset,
+    syncPending,
+    syncNow,
     esportaBackup,
     validaBackup,
     importaBackup,
