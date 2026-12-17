@@ -2536,8 +2536,6 @@
             /* ignora */
           }
           deferredPrompt = null;
-          const btn = document.getElementById("installBtn");
-          if (btn) btn.hidden = true;
         } else {
           apriModaleInstalla();
         }
