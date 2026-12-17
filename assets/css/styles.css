@@ -6836,4 +6836,18 @@ body.is-auth .site-header {
   .profile-main .profile-actions { width: 100%; padding-top: 2px; }
   .profile-main .profile-actions .btn { width: 100%; }
 }
+
+/* ---------- Azioni profilo: modifica nome e cambio password ---------- */
+.profile-account-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+@media (max-width: 720px) {
+  .profile-account-actions .btn {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+}
 /* ===== TEMA V2 END ===== */

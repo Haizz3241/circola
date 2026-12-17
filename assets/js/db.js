@@ -580,6 +580,45 @@
     return nuovo;
   }
 
+  /* Modifica dei dati personali dell'account corrente (nome, cognome, città, presentazione). */
+  function aggiornaProfilo(dati) {
+    ensureLoaded();
+    const u = utenteCorrente();
+    const d = dati || {};
+    const nome = String(d.nome || "").trim();
+    const cognome = String(d.cognome || "").trim();
+    const citta = String(d.citta || "").trim();
+    const bio = String(d.bio || "").trim();
+    if (nome.length < 2) throw new Error("Inserisci il tuo nome (almeno 2 caratteri).");
+    if (cognome.length < 2) throw new Error("Inserisci il tuo cognome (almeno 2 caratteri).");
+    if (citta.length < 2) throw new Error("Indica la tua città.");
+    if (bio.length > 280) throw new Error("La presentazione può avere al massimo 280 caratteri.");
+    u.nome = nome;
+    u.cognome = cognome;
+    u.citta = citta;
+    u.bio = bio;
+    save();
+    return u;
+  }
+
+  /* Cambio password: verifica prima la password attuale e salva il nuovo hash con un nuovo sale. */
+  function cambiaPassword(attuale, nuova, nuova2) {
+    ensureLoaded();
+    const u = utenteCorrente();
+    const hash = String(u.password_hash || "");
+    if (!hash.startsWith("sha256$")) throw new Error("Questo account non ha una password di accesso.");
+    const vecchia = String(attuale || "");
+    if (!vecchia) throw new Error("Inserisci la password attuale.");
+    if (!verificaPassword(vecchia, hash)) throw new Error("La password attuale non è corretta.");
+    const nuovaPw = String(nuova || "");
+    const errore = errorePassword(nuovaPw, nuova2);
+    if (errore) throw new Error(errore);
+    if (vecchia === nuovaPw) throw new Error("La nuova password deve essere diversa da quella attuale.");
+    u.password_hash = calcolaHashPassword(nuovaPw, generaSalt());
+    save();
+    return u;
+  }
+
   /* ---------- generatori di chiavi ---------- */
   function nextId(prefix, collection, key, width = 2) {
     let max = 0;
@@ -1340,6 +1379,8 @@
     login,
     logout,
     registra,
+    aggiornaProfilo,
+    cambiaPassword,
     utenteCorrente,
     erroreEmail,
     emailValida,

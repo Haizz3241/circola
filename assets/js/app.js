@@ -1588,7 +1588,11 @@
                 <span>${icon("i-star")} ${val.media ? `${numFmt.format(val.media)} su 5 (${val.conteggio} ${val.conteggio === 1 ? "recensione" : "recensioni"})` : "Nessuna recensione"}</span>
                 <span>${icon("i-package")} ${ord.acquisti.length} acquisti · ${ord.vendite.length} vendite</span>
               </div>
-              <p class="profile-bio">${esc(u.bio)}</p>
+              ${u.bio ? `<p class="profile-bio">${esc(u.bio)}</p>` : ""}
+              <div class="profile-account-actions">
+                <button type="button" class="btn btn--soft btn--sm" data-action="apri-modifica-profilo">${icon("i-user")} Modifica profilo</button>
+                <button type="button" class="btn btn--soft btn--sm" data-action="apri-cambia-password">${icon("i-shield")} Cambia password</button>
+              </div>
             </div>
             <div class="profile-actions">
               <button type="button" class="btn btn--outline" data-action="logout">${icon("i-logout")} Esci dall'account</button>
@@ -1659,7 +1663,7 @@
             <div class="seller-hero-info">
               <h1>${esc(nomeCompleto(u))}</h1>
               <div class="username">@${esc(u.username)}</div>
-              <p class="profile-bio">${esc(u.bio)}</p>
+              ${u.bio ? `<p class="profile-bio">${esc(u.bio)}</p>` : ""}
               <div class="seller-badges">
                 <span class="badge badge--gray">${icon("i-map-pin")} ${esc(u.citta)}</span>
                 <span class="badge badge--gray">${icon("i-clock")} Iscritto il ${esc(dataBreve(u.data_iscrizione))}</span>
@@ -1932,6 +1936,51 @@
       </div>
       <div class="modal-foot"><button type="button" class="btn btn--ghost" data-action="chiudi-modale">Annulla</button><button type="submit" class="btn btn--accent">${icon("i-plus")} Salva indirizzo</button></div>
     </form>`);
+  }
+
+  function apriModificaProfilo() {
+    const u = DB.utente(DB.getCurrentUserId());
+    if (!u) return;
+    apriModale(`<form class="modal-form" data-form="profilo" novalidate>
+      <div class="modal-head"><div><h2 id="modalTitle">Modifica profilo</h2><p>Cambia nome, cognome, città e presentazione: le modifiche si vedono subito sul tuo profilo e sui tuoi annunci.</p></div><button type="button" class="modal-close" data-action="chiudi-modale" aria-label="Chiudi modale">${icon("i-close")}</button></div>
+      <div class="modal-body">
+        <div class="form-grid">
+          <div class="field"><label for="profNome">Nome <span class="req">*</span></label><input class="input" id="profNome" name="nome" type="text" maxlength="40" autocomplete="given-name" value="${esc(u.nome || "")}" required></div>
+          <div class="field"><label for="profCognome">Cognome <span class="req">*</span></label><input class="input" id="profCognome" name="cognome" type="text" maxlength="40" autocomplete="family-name" value="${esc(u.cognome || "")}" required></div>
+          <div class="field field--full"><label for="profCitta">Città <span class="req">*</span></label><input class="input" id="profCitta" name="citta" type="text" maxlength="60" autocomplete="address-level2" value="${esc(u.citta || "")}" required></div>
+          <div class="field field--full"><label for="profBio">Presentazione</label><textarea class="input" id="profBio" name="bio" maxlength="280" rows="3" placeholder="Due righe su di te…">${esc(u.bio || "")}</textarea></div>
+        </div>
+        <p class="hint hint--spaced">Username <b>@${esc(u.username)}</b> ed email <b>${esc(u.email)}</b> non si possono cambiare.</p>
+        <div class="form-error hint--spaced" id="modalError" role="alert" hidden></div>
+      </div>
+      <div class="modal-foot"><button type="button" class="btn btn--ghost" data-action="chiudi-modale">Annulla</button><button type="submit" class="btn btn--accent">${icon("i-check")} Salva modifiche</button></div>
+    </form>`);
+    setTimeout(() => {
+      const el = document.getElementById("profNome");
+      if (el) {
+        el.focus();
+        el.select();
+      }
+    }, 30);
+  }
+
+  function apriCambiaPassword() {
+    apriModale(`<form class="modal-form" data-form="password" novalidate>
+      <div class="modal-head"><div><h2 id="modalTitle">Cambia password</h2><p>Per sicurezza inserisci la password attuale: dopo il salvataggio accederai con quella nuova.</p></div><button type="button" class="modal-close" data-action="chiudi-modale" aria-label="Chiudi modale">${icon("i-close")}</button></div>
+      <div class="modal-body">
+        <div class="form-grid">
+          <div class="field field--full"><label for="pwAttuale">Password attuale <span class="req">*</span></label><div class="input-pass"><input class="input" id="pwAttuale" name="attuale" type="password" autocomplete="current-password" placeholder="La password che usi adesso" required><button type="button" class="pass-toggle" data-action="toggle-password" data-target="pwAttuale" aria-label="Mostra password" aria-pressed="false">${icon("i-eye")}</button></div></div>
+          <div class="field field--full"><label for="pwNuova">Nuova password <span class="req">*</span></label><div class="input-pass"><input class="input" id="pwNuova" name="nuova" type="password" autocomplete="new-password" placeholder="Almeno 8 caratteri" required><button type="button" class="pass-toggle" data-action="toggle-password" data-target="pwNuova" aria-label="Mostra password" aria-pressed="false">${icon("i-eye")}</button></div><small class="field-hint">Almeno 8 caratteri, con una lettera e un numero.</small></div>
+          <div class="field field--full"><label for="pwNuova2">Ripeti la nuova password <span class="req">*</span></label><input class="input" id="pwNuova2" name="nuova2" type="password" autocomplete="new-password" placeholder="Ripeti la nuova password" required></div>
+        </div>
+        <div class="form-error hint--spaced" id="modalError" role="alert" hidden></div>
+      </div>
+      <div class="modal-foot"><button type="button" class="btn btn--ghost" data-action="chiudi-modale">Annulla</button><button type="submit" class="btn btn--accent">${icon("i-shield")} Aggiorna password</button></div>
+    </form>`);
+    setTimeout(() => {
+      const el = document.getElementById("pwAttuale");
+      if (el) el.focus();
+    }, 30);
   }
 
   function apriMetodo() {
@@ -2507,6 +2556,12 @@
       case "apri-metodo":
         apriMetodo();
         return;
+      case "apri-modifica-profilo":
+        apriModificaProfilo();
+        return;
+      case "apri-cambia-password":
+        apriCambiaPassword();
+        return;
       case "apri-reset":
         apriReset();
         return;
@@ -2679,6 +2734,41 @@
       } catch (err) {
         pulsanteInAttesa(btnInvio, false);
         mostraErroreBox("registerError", err.message || "Impossibile creare l'account.");
+      }
+      return;
+    }
+    if (tipo === "profilo") {
+      const btnInvio = form.querySelector('button[type="submit"]');
+      try {
+        DB.aggiornaProfilo({
+          nome: fd.get("nome"),
+          cognome: fd.get("cognome"),
+          citta: fd.get("citta"),
+          bio: fd.get("bio")
+        });
+        pulsanteInAttesa(btnInvio, true, "Salvataggio…");
+        const esito = await DB.syncNow();
+        chiudiModale();
+        aggiornaHeader();
+        render({ keepScroll: true });
+        if (esito.ok) toast("Profilo aggiornato", "success");
+      } catch (err) {
+        pulsanteInAttesa(btnInvio, false);
+        mostraErroreModale(err.message || "Impossibile aggiornare il profilo.");
+      }
+      return;
+    }
+    if (tipo === "password") {
+      const btnInvio = form.querySelector('button[type="submit"]');
+      try {
+        DB.cambiaPassword(fd.get("attuale"), fd.get("nuova"), fd.get("nuova2"));
+        pulsanteInAttesa(btnInvio, true, "Aggiornamento…");
+        const esito = await DB.syncNow();
+        chiudiModale();
+        if (esito.ok) toast("Password aggiornata: ora accedi con quella nuova", "success");
+      } catch (err) {
+        pulsanteInAttesa(btnInvio, false);
+        mostraErroreModale(err.message || "Impossibile cambiare la password.");
       }
       return;
     }
