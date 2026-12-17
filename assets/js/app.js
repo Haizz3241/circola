@@ -301,13 +301,17 @@
     d.addEventListener("close", () => {
       if (modalRoot.firstElementChild === d) modalRoot.innerHTML = "";
     });
-    d.showModal();
+    if (typeof d.showModal === "function") d.showModal();
+    else d.setAttribute("open", "");
     return d;
   }
 
   function chiudiModale() {
     const d = modalRoot.querySelector("dialog");
-    if (d && d.open) d.close();
+    if (d && d.open) {
+      if (typeof d.close === "function") d.close();
+      else d.removeAttribute("open");
+    }
     modalRoot.innerHTML = "";
   }
 
@@ -2124,17 +2128,88 @@
     </form>`);
   }
 
+  function isStandaloneMode() {
+    try {
+      const mq = window.matchMedia;
+      return !!((mq && (mq("(display-mode: standalone)").matches || mq("(display-mode: minimal-ui)").matches)) || window.navigator.standalone === true);
+    } catch (err) {
+      return false;
+    }
+  }
+
+  function aggiornaModalitaStandalone() {
+    const standalone = isStandaloneMode();
+    document.body.classList.toggle("is-standalone", standalone);
+    const btn = document.getElementById("installBtn");
+    if (btn && standalone) btn.hidden = true;
+  }
+
+  /* Riconosce il dispositivo per mostrare per primo il metodo di installazione giusto (Windows, macOS, Android, iOS/iPadOS). */
+  function rilevaPiattaforma() {
+    const ua = navigator.userAgent || "";
+    const touchMac = /Macintosh/i.test(ua) && (navigator.maxTouchPoints || 0) > 1;
+    if (/iPhone|iPad|iPod/i.test(ua) || touchMac) {
+      return { id: "ios", nome: /iPad/i.test(ua) || touchMac ? "iPad / iPadOS" : "iPhone / iOS", icona: "i-share", azione: "Tocca <strong>Condividi</strong> → <strong>Aggiungi a Home</strong>." };
+    }
+    if (/Android/i.test(ua)) {
+      return { id: "android", nome: "Android", icona: "i-plus", azione: "Apri il menu <strong>⋮</strong> → <strong>Installa app</strong> o <strong>Aggiungi alla schermata Home</strong>." };
+    }
+    if (/Windows/i.test(ua)) {
+      return { id: "windows", nome: "Windows", icona: "i-install", azione: "Clicca <strong>Installa</strong> nell'header (oppure l'icona di installazione nella barra dell'indirizzo) e conferma." };
+    }
+    if (/Macintosh|Mac OS X/i.test(ua)) {
+      const safari = /Safari/i.test(ua) && !/Chrome|Chromium|CriOS|Edg|OPR|Firefox|FxiOS/i.test(ua);
+      return { id: "macos", nome: "macOS", icona: "i-install", azione: safari ? "Nel menu <strong>File</strong> scegli <strong>Aggiungi al Dock</strong> (Safari 17 o successivo)." : "Clicca l'icona di installazione nella barra dell'indirizzo, oppure menu <strong>⋮</strong> → <strong>Installa Circola</strong>." };
+    }
+    return { id: "altro", nome: "Computer", icona: "i-install", azione: "Cerca l'icona di installazione nella barra dell'indirizzo o nel menu del browser e scegli <strong>Installa app</strong>." };
+  }
+
   function apriModaleInstalla() {
+    const corrente = rilevaPiattaforma();
+    const altri = [
+      { id: "windows", nome: "Windows", icona: "i-install", azione: "Chrome o Edge: clicca <strong>Installa</strong> nell'header o l'icona di installazione nella barra dell'indirizzo." },
+      { id: "macos", nome: "macOS", icona: "i-install", azione: "Chrome o Edge: icona di installazione nella barra dell'indirizzo o menu <strong>⋮</strong> → <strong>Installa Circola</strong>. Safari 17+: menu <strong>File</strong> → <strong>Aggiungi al Dock</strong>." },
+      { id: "android", nome: "Android", icona: "i-plus", azione: "Chrome: menu <strong>⋮</strong> → <strong>Installa app</strong> o <strong>Aggiungi alla schermata Home</strong>." },
+      { id: "ios", nome: "iPhone e iPad", icona: "i-share", azione: "Safari: tocca <strong>Condividi</strong> → <strong>Aggiungi a Home</strong>." }
+    ].filter((x) => x.id !== corrente.id);
+    const riga = (p) => `<li><span class="tip-icon">${icon(p.icona)}</span><span><strong>${p.nome}${p.id === corrente.id ? " — questo dispositivo" : ""}</strong><br>${p.azione}</span></li>`;
     apriModale(`<div class="modal-head"><div><h2 id="modalTitle">Installare Circola</h2><p>Circola è una PWA: si installa dal browser e funziona anche offline.</p></div><button type="button" class="modal-close" data-action="chiudi-modale" aria-label="Chiudi modale">${icon("i-close")}</button></div>
       <div class="modal-body">
         <ul class="tips-list">
-          <li><span class="tip-icon">${icon("i-install")}</span><span><strong>Chrome o Edge su computer</strong><br>Fai clic sull'icona di installazione nella barra dell'indirizzo, oppure menu ⋮ → «Installa Circola».</span></li>
-          <li><span class="tip-icon">${icon("i-plus")}</span><span><strong>Chrome su Android</strong><br>Menu ⋮ → «Installa app» o «Aggiungi alla schermata Home».</span></li>
-          <li><span class="tip-icon">${icon("i-share")}</span><span><strong>Safari su iPhone e iPad</strong><br>Tocca Condividi → «Aggiungi a Home».</span></li>
+          ${riga(corrente)}
+          ${altri.map((p) => riga(p)).join("\n          ")}
           <li><span class="tip-icon">${icon("i-wifi-off")}</span><span><strong>Dopo la prima visita</strong><br>L'app, il catalogo e gli account registrati restano disponibili anche senza connessione.</span></li>
         </ul>
       </div>
       <div class="modal-foot"><button type="button" class="btn btn--primary" data-action="chiudi-modale">Ho capito</button></div>`);
+  }
+
+  /* Copia il link negli appunti anche sui browser che non espongono navigator.clipboard (es. WebView o vecchi Safari). */
+  async function copiaNegliAppunti(testo) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      try {
+        await navigator.clipboard.writeText(testo);
+        return true;
+      } catch (err) {
+        /* prova il metodo classico */
+      }
+    }
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = testo;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.top = "-1000px";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, ta.value.length);
+      const ok = document.execCommand("copy");
+      ta.remove();
+      return !!ok;
+    } catch (err) {
+      return false;
+    }
   }
 
   /* ======================================================================
@@ -2518,10 +2593,9 @@
         if (err && err.name === "AbortError") return;
       }
     }
-    try {
-      await navigator.clipboard.writeText(url);
+    if (await copiaNegliAppunti(url)) {
       toast("Link dell'articolo copiato negli appunti", "success");
-    } catch (err) {
+    } else {
       toast(`Link da copiare: ${url}`, "info");
     }
   }
@@ -2709,6 +2783,10 @@
         return;
       }
       case "installa": {
+        if (isStandaloneMode()) {
+          toast("Circola è già installata su questo dispositivo", "info");
+          return;
+        }
         if (deferredPrompt) {
           try {
             await deferredPrompt.prompt();
@@ -3291,6 +3369,13 @@
   });
 
   async function init() {
+    aggiornaModalitaStandalone();
+    try {
+      const mqStandalone = window.matchMedia && window.matchMedia("(display-mode: standalone)");
+      if (mqStandalone && mqStandalone.addEventListener) mqStandalone.addEventListener("change", aggiornaModalitaStandalone);
+    } catch (err) {
+      /* ignora */
+    }
     try {
       await DB.init();
     } catch (err) {

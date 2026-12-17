@@ -3131,6 +3131,7 @@ textarea.input {
 /* ============================ Modali ============================ */
 dialog.modal {
   width: min(540px, calc(100vw - 26px));
+  max-height: calc(100vh - 32px);
   max-height: calc(100dvh - 32px);
   padding: 0;
   border: none;
@@ -6014,6 +6015,7 @@ body.is-auth .site-header {
 }
 body.is-auth .app-main {
   min-height: calc(100vh - var(--header-h));
+  min-height: calc(100dvh - var(--header-h));
 }
 .auth-layout {
   display: grid;
@@ -6825,7 +6827,7 @@ body.is-auth .site-header {
   .gallery-arrow { width: 40px; height: 40px; }
 
   /* Modali: piu spazio in fondo e scorrimento morbido su iOS */
-  dialog.modal { max-height: calc(100dvh - 20px); }
+  dialog.modal { max-height: calc(100vh - 20px); max-height: calc(100dvh - 20px); }
   .modal-body { padding-bottom: 16px; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
 
   /* Profilo compatto: avatar, nome e pulsante senza spazi vuoti */
@@ -6904,3 +6906,41 @@ body.is-auth .site-header {
   .foto-profilo-azioni .btn { width: 100%; justify-content: center; }
 }
 /* ===== TEMA V2 END ===== */
+
+/* ===== Compatibilità multipiattaforma: Windows, Android, iOS/iPadOS, macOS ===== */
+body.is-standalone .install-btn {
+  display: none !important;
+}
+
+/* Su touch (iOS/iPadOS/Android) i campi restano a 16px: niente zoom automatico */
+@media (any-pointer: coarse) {
+  .input,
+  input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+  select,
+  textarea,
+  .header-search input,
+  .search-bar input,
+  .hero-search input,
+  .sort-select {
+    font-size: 16px !important;
+  }
+}
+
+/* Aree sicure (notch e barra home) in landscape e su iPad */
+@supports (padding: max(0px)) {
+  .container {
+    padding-left: max(24px, env(safe-area-inset-left));
+    padding-right: max(24px, env(safe-area-inset-right));
+  }
+  .bottom-nav {
+    padding-left: max(8px, calc((100% - 520px) / 2), env(safe-area-inset-left));
+    padding-right: max(8px, calc((100% - 520px) / 2), env(safe-area-inset-right));
+  }
+}
+@media (max-width: 720px) {
+  .container {
+    padding-left: max(16px, env(safe-area-inset-left));
+    padding-right: max(16px, env(safe-area-inset-right));
+  }
+}
+
