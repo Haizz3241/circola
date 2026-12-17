@@ -318,6 +318,14 @@ Gli schemi E/R di Circola sono stati rifatti con **buildER v7.6.1**, nello stile
 - **Diagrammi esportati**: `docs/diagramma-er.svg` e `docs/diagramma-er.png` (schema completo: 13 entità, 18 relazioni, 70 attributi, 36 cardinalità) e `docs/diagramma-er-compatto.svg` e `docs/diagramma-er-compatto.png` (sintesi con entità, relazioni, cardinalità, ISA e attributi chiave), esportati da buildER con sfondo bianco. La validazione di buildER non segnala errori né avvisi e un controllo geometrico automatico degli SVG esportati non rileva sovrapposizioni tra etichette, cerchi, linee e forme. Poiché buildER mostra il vincolo ISA con la sola etichetta `(t,e)` e l'identificatore esterno di `Foto` con pallini neri, sono stati aggiunti in post-produzione (fuori dalle aree del modello) una legenda in alto a destra e due richiami esplicativi accanto a `Foto` e all'ISA; i PNG sono stati rirenderizzati dall'SVG annotato con lo stesso font Inter.
 - **Pulizia del repository**: rimossi i vecchi schemi E/R e i tre ingrandimenti `docs/dettaglio-*.png`, rimossa la cartella `video/` (`Tutorial_Circola.mp4` e `script.md`) e aggiornati README e diario (rimosse la sezione video e i relativi collegamenti). Il Service Worker resta `circola-v18` con 150 risorse: diagrammi e video non erano in precache. Nessuna modifica ai dati su Supabase (24 utenti, 39 articoli, 88 foto).
 
+
+## 19. Schema E/R unico e semplificato (17/12/2026)
+
+Su richiesta sono stati rivisti gli schemi E/R: ora il repository contiene **un solo diagramma E/R** (`docs/diagramma-er.svg` e `.png`), realizzato con **buildER v7.6.1** nello stile dello schema di esempio del PDF “Musei” e senza gli argomenti non svolti in classe (entità deboli e generalizzazioni).
+
+- **Modello semplificato**: `Foto` è un'entità normale con chiave `id_foto` (la relazione `possiede` con `Articolo` resta 1,N / 1,1); `Carta` e `PayPal` non sono più sottotipi di `MetodoPagamento`, ma i loro dati confluiscono nell'unica entità `MetodoPagamento` (attributo `tipo` più `circuito`, `ultime4`, `scadenza_mese`, `scadenza_anno`, `email_paypal`). Rimossi triangolo ISA, vincolo `(t,e)` e pallini dell'identificatore esterno; restano 11 entità, 18 relazioni, 3 relazioni N:M e 72 attributi con cardinalità `(min,max)`.
+- **File e verifiche**: `docs/diagramma-er.svg` e `docs/diagramma-er.png` sostituiscono i precedenti (inclusa la versione compatta, rimossa insieme ai suoi due file); niente legenda o annotazioni, solo il diagramma esportato da buildER con sfondo bianco. Validazione buildER: 0 errori, 0 avvisi; controllo geometrico automatico dell'SVG: nessuna sovrapposizione; README aggiornato (11 entità, rimossi i riferimenti a entità debole, generalizzazione e versione compatta). Nessuna modifica ai dati su Supabase (24 utenti, 39 articoli, 88 foto).
+
 ---
 
 *Circola 🧡 — Mercatino dell'usato · Diario di bordo · Classe 5G · a.s. 2026/2027*

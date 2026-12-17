@@ -3,15 +3,14 @@
 **Progetto individuale di informatica · Classe 5G · Tema D «Vendita dell'usato»**
 Autore: **Giulio Ottaviani** · Anno scolastico 2026/2027 · Docente: Prof. Buccino
 
-Circola è una **web app progressiva (PWA) installabile** per vendere, cercare e comprare oggetti di seconda mano. Il progetto parte dalla progettazione di una base di dati completa (diagramma Entità-Relazione con 13 entità, 18 relazioni, 3 relazioni N:M, 1 entità debole e 1 generalizzazione) e arriva a un'applicazione funzionante, pubblicata online e utilizzabile anche offline.
+Circola è una **web app progressiva (PWA) installabile** per vendere, cercare e comprare oggetti di seconda mano. Il progetto parte dalla progettazione di una base di dati completa (diagramma Entità-Relazione con 11 entità, 18 relazioni e 3 relazioni N:M) e arriva a un'applicazione funzionante, pubblicata online e utilizzabile anche offline.
 
 | | |
 |---|---|
 | **App online (GitHub Pages)** | https://haizz3241.github.io/circola/ |
 | **Repository GitHub** | https://github.com/Haizz3241/circola |
 | **Documento PDF** | [`docs/Documento_Circola.pdf`](docs/Documento_Circola.pdf) |
-| **Diagramma E/R completo** | [`docs/diagramma-er.svg`](docs/diagramma-er.svg) · [`docs/diagramma-er.png`](docs/diagramma-er.png) |
-| **Diagramma E/R compatto** | [`docs/diagramma-er-compatto.svg`](docs/diagramma-er-compatto.svg) · [`docs/diagramma-er-compatto.png`](docs/diagramma-er-compatto.png) |
+| **Diagramma E/R** | [`docs/diagramma-er.svg`](docs/diagramma-er.svg) · [`docs/diagramma-er.png`](docs/diagramma-er.png) |
 | **Schema relazionale (16 tabelle)** | [`docs/schema-relazionale.svg`](docs/schema-relazionale.svg) · [`docs/schema-relazionale.png`](docs/schema-relazionale.png) |
 | **Diario di bordo** | [`docs/diario-di-bordo.md`](docs/diario-di-bordo.md) |
 
@@ -45,7 +44,7 @@ Il nome **Circola** viene dal verbo «circolare»: richiama l'economia circolare
 | Obiettivo | Risultato |
 |---|---|
 | Tema D «Vendita dell'usato» | Mercatino online di seconda mano, in italiano |
-| Database documentato con diagramma E/R | 13 entità, 18 relazioni, 3 relazioni N:M, 1 entità debole, 1 generalizzazione; diagramma completo, compatto e schema relazionale |
+| Database documentato con diagramma E/R | 11 entità, 18 relazioni, 3 relazioni N:M; diagramma E/R in buildER e schema relazionale |
 | Dati organizzati secondo l'E/R | 16 tabelle nel database **Supabase** (PostgreSQL), lette e scritte dall'API `DB` in `db.js` e sincronizzate con una copia locale per l'offline; la pagina Database interna all'app è stata rimossa |
 | PWA installabile con almeno 3 pagine | **12 viste**: 10 dell'app (Esplora, Cerca, Dettaglio articolo, Vendi, Preferiti, Offerte, Ordini, Dettaglio ordine, Profilo, Profilo venditore) più **Accedi** e **Crea account**, con manifest e Service Worker per l'uso offline |
 | Repository pubblico, README, app online | Repository GitHub + GitHub Pages |
@@ -73,19 +72,17 @@ Il nome **Circola** viene dal verbo «circolare»: richiama l'economia circolare
 
 ## Database e diagramma E/R
 
-I diagrammi sono in **notazione Chen**, realizzati con **buildER v7.6.1** nello stile del diagramma di esempio del progetto (PDF “Musei”): rettangoli per le entità, rettangolo doppio per l'entità debole `Foto`, rombi per le relazioni, marcatori circolari per gli attributi (pieni per le chiavi, vuoti per gli attributi normali), triangolo per la generalizzazione ISA con vincolo `(t,e)` totale ed esclusiva, cardinalità `(min,max)` accanto a ogni collegamento, linee nere su fondo bianco. La validazione di buildER non segnala errori né avvisi. I diagrammi esportati includono una legenda in alto a destra e due richiami esplicativi accanto a `Foto` e alla generalizzazione ISA, così i simboli sono chiari anche a chi non conosce la notazione di buildER.
+Il diagramma E/R è in **notazione Chen**, realizzato con **buildER v7.6.1** nello stesso stile dello schema di esempio del progetto (PDF “Musei”): rettangoli per le entità, rombi per le relazioni, marcatori circolari per gli attributi (pieni per le chiavi, vuoti per gli attributi normali), cardinalità `(min,max)` accanto a ogni collegamento, linee nere su fondo bianco. Il modello usa solo entità, relazioni e attributi: non ci sono entità deboli né generalizzazioni. La validazione di buildER non segnala errori né avvisi.
 
-![Diagramma E/R completo](docs/diagramma-er.png)
-
-Nella versione **compatta** ([`docs/diagramma-er-compatto.svg`](docs/diagramma-er-compatto.svg) · [`docs/diagramma-er-compatto.png`](docs/diagramma-er-compatto.png)) restano entità, relazioni, cardinalità, generalizzazione ISA e gli attributi chiave.
+![Diagramma E/R](docs/diagramma-er.png)
 
 **Sintesi del modello**
 
-- **13 entità**: Utente, Categoria, Taglia, Articolo, Foto, Ordine, Indirizzo, Spedizione, Pagamento, MetodoPagamento, Carta, PayPal, Recensione.
+- **11 entità**: Utente, Categoria, Taglia, Articolo, Foto, Ordine, Indirizzo, Spedizione, Pagamento, MetodoPagamento, Recensione.
 - **18 relazioni**: pubblica, preferisce, offre, taglie preferite, classificato, ha taglia, possiede, contiene, acquista, vende, registra, spedito a, riguarda, salda, utilizza, dispone di, scrive, valuta.
 - **3 relazioni N:M**: `preferisce` (Utente–Articolo, con `data_aggiunta`), `offre` (Utente–Articolo, con `id_offerta`, `importo`, `data_ora`, `stato`), `taglie preferite` (Utente–Taglia).
-- **1 entità debole**: `Foto`, identificata dalla relazione `possiede` con chiave composta `(id_articolo, numero)`; `numero` è la chiave parziale.
-- **1 generalizzazione**: `MetodoPagamento` → `Carta`, `PayPal` (ISA totale ed esclusiva).
+- **Foto**: entità normale con chiave `id_foto`, collegata ad `Articolo` dalla relazione `possiede` (un articolo ha da 1 a N foto, ogni foto appartiene a un solo articolo).
+- **MetodoPagamento**: unica entità per i metodi di pagamento, con gli attributi comuni (`id_metodo`, `intestatario`, `predefinito`), l'attributo `tipo` (Carta o PayPal) e gli attributi specifici `circuito`, `ultime4`, `scadenza_mese`, `scadenza_anno`, `email_paypal`.
 
 **Schema relazionale — 16 tabelle**
 
@@ -95,20 +92,22 @@ Nella versione **compatta** ([`docs/diagramma-er-compatto.svg`](docs/diagramma-e
 | `categorie` | Entità | `id_categoria` | nome, descrizione, icona |
 | `taglie` | Entità | `id_taglia` | etichetta, sistema, ordine |
 | `articoli` | Entità | `id_articolo` | `id_venditore` → utenti, `id_categoria` → categorie, `id_taglia` → taglie, `id_ordine` → ordini (nullable) |
-| `foto` | Entità debole | `id_articolo`, `numero` | `id_articolo` → articoli; chiave parziale `numero` |
+| `foto` | Entità | `id_articolo`, `numero` | `id_articolo` → articoli; `numero` identifica la foto all'interno dell'articolo |
 | `ordini` | Entità | `id_ordine` | `id_acquirente` → utenti, `id_venditore` → utenti, `id_indirizzo` → indirizzi |
 | `indirizzi` | Entità | `id_indirizzo` | `id_utente` → utenti |
 | `spedizioni` | Entità | `id_spedizione` | `id_ordine` → ordini (1:1) |
 | `pagamenti` | Entità | `id_pagamento` | `id_ordine` → ordini (1:1), `id_metodo` → metodi_pagamento |
-| `metodi_pagamento` | Generalizzazione | `id_metodo` | `id_utente` → utenti |
-| `carte` | Sottoclasse | `id_metodo` (PK, FK) | → metodi_pagamento |
-| `paypal` | Sottoclasse | `id_metodo` (PK, FK) | → metodi_pagamento |
+| `metodi_pagamento` | Entità | `id_metodo` | `id_utente` → utenti; dati comuni a carte e PayPal |
+| `carte` | Dettaglio | `id_metodo` (PK, FK) | → metodi_pagamento; dati della carta |
+| `paypal` | Dettaglio | `id_metodo` (PK, FK) | → metodi_pagamento; email PayPal |
 | `recensioni` | Entità | `id_recensione` | `id_autore` → utenti, `id_ordine` → ordini (1:1) |
 | `preferiti` | N:M | `id_utente`, `id_articolo` | entrambe FK; attributo `data_aggiunta` |
 | `offerte` | N:M | `id_offerta` | `id_utente` → utenti, `id_articolo` → articoli; `importo`, `data_ora`, `stato` |
 | `taglie_preferite` | N:M | `id_utente`, `id_taglia` | entrambe FK |
 
 Lo schema completo con tutte le colonne, le chiavi e le note è in [`docs/schema-relazionale.svg`](docs/schema-relazionale.svg) (e `.png`). Il passaggio da E/R a schema relazionale è descritto nel capitolo 6 del documento PDF.
+
+Nel diagramma E/R, che usa i soli costrutti di base (entità, relazioni e attributi), `Foto` ha chiave `id_foto` e `MetodoPagamento` riunisce carta e PayPal; nel database le tabelle `foto` (chiave `id_articolo`, `numero`), `carte` e `paypal` mantengono la struttura normalizzata descritta nella tabella.
 
 **Dati iniziali e database Supabase.** Il progetto Supabase `circola` (regione `eu-central-1`, URL `https://inphzvylaklfpsvyxyfr.supabase.co`) contiene le **16 tabelle** dello schema relazionale, create con [`supabase/schema.sql`](supabase/schema.sql) e popolate con [`supabase/seed.sql`](supabase/seed.sql): 5 categorie, 14 taglie, 39 articoli (30 disponibili), 88 foto, 49 preferiti, 34 taglie preferite, 8 offerte, 8 ordini, 8 indirizzi, 8 metodi di pagamento (4 carte e 4 PayPal), 8 pagamenti, 8 spedizioni, 6 recensioni e **22 utenti** (U01–U07 con foto reale, U08 `fedem` account registrato reale, U09–U22 altri utenti del catalogo con avatar a iniziali, senza foto). Le foto caricate con «Vendi» sono data URL salvate nella tabella `foto`. Nel file locale `assets/js/data.js` il catalogo di partenza ha 21 utenti (U01–U07 e U09–U22): il primo account registrato su un database pulito prende U08, mentre nel progetto online U08 è già occupato e i nuovi account proseguono da U23. La sicurezza è volutamente semplice per un progetto didattico: chiave `anon` pubblica e policy RLS permissive (non usare con dati sensibili).
 
@@ -200,8 +199,7 @@ circola/
 │   └── seed.sql               dati iniziali (22 utenti, 39 articoli, …)
 └── docs/
     ├── Documento_Circola.pdf     documento di progetto (25 pagine)
-    ├── diagramma-er.svg/.png           diagramma E/R completo (notazione Chen, buildER)
-    ├── diagramma-er-compatto.svg/.png  diagramma E/R compatto (entità, relazioni, ISA e attributi chiave)
+    ├── diagramma-er.svg/.png           diagramma E/R (notazione Chen, buildER)
     ├── schema-relazionale.svg/.png     schema logico delle 16 tabelle
     ├── screenshots/                    schermate desktop e mobile
     ├── diario-di-bordo.md              tappe e log settimanali
