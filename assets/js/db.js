@@ -619,6 +619,20 @@
     return u;
   }
 
+  /* Foto profilo personalizzata: data URL JPEG/PNG/WebP (oppure null per tornare all'avatar con iniziali). */
+  function aggiornaFotoProfilo(dataUrl) {
+    ensureLoaded();
+    const u = utenteCorrente();
+    const valore = dataUrl === null || dataUrl === undefined || dataUrl === "" ? null : String(dataUrl);
+    if (valore !== null) {
+      if (!/^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(valore)) throw new Error("Immagine del profilo non valida.");
+      if (valore.length > 600000) throw new Error("La foto profilo è troppo grande.");
+    }
+    u.foto_profilo = valore;
+    save();
+    return u;
+  }
+
   /* ---------- generatori di chiavi ---------- */
   function nextId(prefix, collection, key, width = 2) {
     let max = 0;
@@ -1381,6 +1395,7 @@
     registra,
     aggiornaProfilo,
     cambiaPassword,
+    aggiornaFotoProfilo,
     utenteCorrente,
     erroreEmail,
     emailValida,

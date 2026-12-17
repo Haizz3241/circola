@@ -919,7 +919,8 @@ window.CIRCOLA_SCHEMA = {
         { k: "cognome", etichetta: "cognome" },
         { k: "citta", etichetta: "citta" },
         { k: "data_iscrizione", etichetta: "data_iscrizione" },
-        { k: "bio", etichetta: "bio" }
+        { k: "bio", etichetta: "bio" },
+        { k: "foto_profilo", etichetta: "foto_profilo", nota: "opzionale" }
       ]
     },
     {

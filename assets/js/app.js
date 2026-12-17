@@ -17,7 +17,8 @@
     galleria: { id: null, idx: 0 },
     vendi: { foto: [] },
     dopoAccesso: null,
-    backupInAttesa: null
+    backupInAttesa: null,
+    fotoProfilo: null
   };
 
   /* Foto dei profili del catalogo iniziale (U01…U07); i nuovi account usano le iniziali */
@@ -101,8 +102,9 @@
   function avatarHtml(u, size) {
     if (!u) return "";
     const cls = `avatar${size ? " " + size : ""}`;
-    if (AVATAR_FOTO[u.id_utente]) {
-      return `<span class="${cls} avatar--foto" aria-hidden="true"><img src="${AVATAR_FOTO[u.id_utente]}" alt="" width="96" height="96"></span>`;
+    const foto = u.foto_profilo || AVATAR_FOTO[u.id_utente];
+    if (foto) {
+      return `<span class="${cls} avatar--foto" aria-hidden="true"><img src="${esc(foto)}" alt="" width="96" height="96"></span>`;
     }
     const tinta = TINTE_AVATAR[tintaAvatar(u.id_utente) % TINTE_AVATAR.length];
     const st = `background:${tinta[0]};color:${tinta[1]}`;
@@ -1041,6 +1043,72 @@
     });
   }
 
+  function comprimiFotoProfilo(file) {
+    return new Promise((resolve, reject) => {
+      const url = URL.createObjectURL(file);
+      const img = new Image();
+      img.onload = () => {
+        try {
+          const w = img.naturalWidth || 1;
+          const h = img.naturalHeight || 1;
+          const lato = Math.min(w, h);
+          const sx = (w - lato) / 2;
+          const sy = (h - lato) / 2;
+          const canvas = document.createElement("canvas");
+          canvas.width = 400;
+          canvas.height = 400;
+          const ctx = canvas.getContext("2d");
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(0, 0, 400, 400);
+          ctx.imageSmoothingEnabled = true;
+          ctx.imageSmoothingQuality = "high";
+          ctx.drawImage(img, sx, sy, lato, lato, 0, 0, 400, 400);
+          URL.revokeObjectURL(url);
+          resolve(canvas.toDataURL("image/jpeg", 0.85));
+        } catch (err) {
+          URL.revokeObjectURL(url);
+          reject(err);
+        }
+      };
+      img.onerror = () => {
+        URL.revokeObjectURL(url);
+        reject(new Error("immagine non leggibile"));
+      };
+      img.src = url;
+    });
+  }
+
+  async function gestisciFotoProfilo(file) {
+    if (!file) return;
+    if (!file.type || !file.type.startsWith("image/")) {
+      mostraErroreModale("Il file scelto non è un'immagine.");
+      return;
+    }
+    if (file.size > 12 * 1024 * 1024) {
+      mostraErroreModale("La foto è troppo grande (massimo 12 MB).");
+      return;
+    }
+    try {
+      const dataUrl = await comprimiFotoProfilo(file);
+      ui.fotoProfilo = dataUrl;
+      const box = document.getElementById("fotoProfiloPreview");
+      if (box) box.innerHTML = `<span class="avatar avatar--xl avatar--foto" aria-hidden="true"><img src="${esc(dataUrl)}" alt="" width="96" height="96"></span>`;
+      const btn = document.getElementById("fotoProfiloSalva");
+      if (btn) {
+        btn.disabled = false;
+        btn.removeAttribute("aria-disabled");
+      }
+      const stato = document.getElementById("fotoProfiloStato");
+      if (stato) {
+        stato.textContent = "Foto pronta: tocca «Salva foto» per aggiornare il profilo.";
+        stato.hidden = false;
+      }
+      mostraErroreModale("");
+    } catch (err) {
+      mostraErroreModale("Impossibile leggere questa immagine: prova con un'altra foto.");
+    }
+  }
+
   function mostraErroreVendi(msg) {
     const box = document.getElementById("vendiError");
     if (!box) {
@@ -1587,7 +1655,10 @@
           <div class="profile-head">
             <div class="profile-cover" aria-hidden="true"></div>
             <div class="profile-main">
-            ${avatarHtml(u, "avatar--xl")}
+            <button type="button" class="profile-avatar-btn" data-action="apri-foto-profilo" aria-label="Cambia foto profilo" title="Cambia foto profilo">
+              ${avatarHtml(u, "avatar--xl")}
+              <span class="profile-avatar-edit" aria-hidden="true">${icon("i-camera")}</span>
+            </button>
             <div class="profile-id">
               <h1>${esc(nomeCompleto(u))}</h1>
               <div class="username">@${esc(u.username)} · ${esc(u.email)}</div>
@@ -1599,6 +1670,7 @@
               </div>
               ${u.bio ? `<p class="profile-bio">${esc(u.bio)}</p>` : ""}
               <div class="profile-account-actions">
+                <button type="button" class="btn btn--soft btn--sm" data-action="apri-foto-profilo">${icon("i-camera")} Cambia foto</button>
                 <button type="button" class="btn btn--soft btn--sm" data-action="apri-modifica-profilo">${icon("i-user")} Modifica profilo</button>
                 <button type="button" class="btn btn--soft btn--sm" data-action="apri-cambia-password">${icon("i-shield")} Cambia password</button>
               </div>
@@ -1947,6 +2019,30 @@
     </form>`);
   }
 
+  function apriFotoProfilo() {
+    const u = DB.utente(DB.getCurrentUserId());
+    if (!u) return;
+    ui.fotoProfilo = null;
+    const haFoto = !!u.foto_profilo;
+    apriModale(`<form class="modal-form" data-form="foto-profilo" novalidate>
+      <div class="modal-head"><div><h2 id="modalTitle">Foto profilo</h2><p>Scegli una foto dallo smartphone o dal computer: viene ritagliata al centro e salvata su Supabase.</p></div><button type="button" class="modal-close" data-action="chiudi-modale" aria-label="Chiudi modale">${icon("i-close")}</button></div>
+      <div class="modal-body">
+        <div class="foto-profilo-editor">
+          <div class="foto-profilo-anteprima" id="fotoProfiloPreview">${avatarHtml(u, "avatar--xl")}</div>
+          <div class="foto-profilo-azioni">
+            <input type="file" id="fotoProfiloInput" accept="image/*" hidden>
+            <button type="button" class="btn btn--soft" data-action="scegli-foto-profilo">${icon("i-camera")} Scegli foto</button>
+            ${haFoto ? `<button type="button" class="btn btn--ghost" data-action="rimuovi-foto-profilo">${icon("i-close")} Rimuovi foto</button>` : ""}
+            <p class="hint">JPG, PNG o WebP, massimo 12 MB. La foto viene ridotta a 400×400 px e ritagliata al centro.</p>
+          </div>
+        </div>
+        <div class="hint hint--spaced" id="fotoProfiloStato" hidden></div>
+        <div class="form-error hint--spaced" id="modalError" role="alert" hidden></div>
+      </div>
+      <div class="modal-foot"><button type="button" class="btn btn--ghost" data-action="chiudi-modale">Annulla</button><button type="submit" class="btn btn--accent" id="fotoProfiloSalva" disabled>${icon("i-check")} Salva foto</button></div>
+    </form>`);
+  }
+
   function apriModificaProfilo() {
     const u = DB.utente(DB.getCurrentUserId());
     if (!u) return;
@@ -2153,7 +2249,7 @@
 
         <section class="auth-card" aria-labelledby="authTitle">
           <div class="auth-brand">
-            <span class="brand-mark"><img src="assets/icons/icon.svg" alt="" width="38" height="38"></span>
+            <span class="brand-mark"><img src="assets/icons/icon.svg?v=16" alt="" width="38" height="38"></span>
             <div class="brand-text"><strong>Circola<span class="brand-leaf" aria-hidden="true">🧡</span></strong><small>mercatino dell'usato</small></div>
           </div>
           <h2 id="authTitle">${registrazione ? "Crea il tuo account" : "Bentornato su Circola"}</h2>
@@ -2565,6 +2661,27 @@
       case "apri-metodo":
         apriMetodo();
         return;
+      case "apri-foto-profilo":
+        apriFotoProfilo();
+        return;
+      case "scegli-foto-profilo": {
+        const inp = document.getElementById("fotoProfiloInput");
+        if (inp) inp.click();
+        return;
+      }
+      case "rimuovi-foto-profilo": {
+        try {
+          DB.aggiornaFotoProfilo(null);
+          const esito = await DB.syncNow();
+          chiudiModale();
+          aggiornaHeader();
+          render({ keepScroll: true });
+          if (esito.ok) toast("Foto profilo rimossa", "success");
+        } catch (err) {
+          mostraErroreModale(err.message || "Impossibile rimuovere la foto profilo.");
+        }
+        return;
+      }
       case "apri-modifica-profilo":
         apriModificaProfilo();
         return;
@@ -2743,6 +2860,27 @@
       } catch (err) {
         pulsanteInAttesa(btnInvio, false);
         mostraErroreBox("registerError", err.message || "Impossibile creare l'account.");
+      }
+      return;
+    }
+    if (tipo === "foto-profilo") {
+      if (!ui.fotoProfilo) {
+        mostraErroreModale("Scegli prima una foto.");
+        return;
+      }
+      const btnInvio = form.querySelector('button[type="submit"]');
+      try {
+        DB.aggiornaFotoProfilo(ui.fotoProfilo);
+        ui.fotoProfilo = null;
+        pulsanteInAttesa(btnInvio, true, "Salvataggio…");
+        const esito = await DB.syncNow();
+        chiudiModale();
+        aggiornaHeader();
+        render({ keepScroll: true });
+        if (esito.ok) toast("Foto profilo aggiornata", "success");
+      } catch (err) {
+        pulsanteInAttesa(btnInvio, false);
+        mostraErroreModale(err.message || "Impossibile salvare la foto profilo.");
       }
       return;
     }
@@ -3009,6 +3147,12 @@
     if (!t) return;
     if (t.matches && t.matches("[data-search-control]")) {
       onSearchControl(e);
+      return;
+    }
+    if (t.id === "fotoProfiloInput") {
+      const file = t.files && t.files[0];
+      t.value = "";
+      if (file) gestisciFotoProfilo(file);
       return;
     }
     if (t.id === "importBackupInput") {

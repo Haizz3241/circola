@@ -15,19 +15,19 @@
   "categories": ["shopping", "lifestyle"],
   "icons": [
     {
-      "src": "assets/icons/icon-192.png",
+      "src": "assets/icons/icon-192.png?v=16",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "assets/icons/icon-512.png",
+      "src": "assets/icons/icon-512.png?v=16",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "assets/icons/icon-maskable-512.png",
+      "src": "assets/icons/icon-maskable-512.png?v=16",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
@@ -38,19 +38,19 @@
       "name": "Cerca articoli",
       "short_name": "Cerca",
       "url": "./#/cerca",
-      "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+      "icons": [{ "src": "assets/icons/icon-192.png?v=16", "sizes": "192x192", "type": "image/png" }]
     },
     {
       "name": "Vendi un articolo",
       "short_name": "Vendi",
       "url": "./#/vendi",
-      "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+      "icons": [{ "src": "assets/icons/icon-192.png?v=16", "sizes": "192x192", "type": "image/png" }]
     },
     {
       "name": "I miei preferiti",
       "short_name": "Preferiti",
       "url": "./#/attivita/preferiti",
-      "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+      "icons": [{ "src": "assets/icons/icon-192.png?v=16", "sizes": "192x192", "type": "image/png" }]
     }
   ]
 }

@@ -12,7 +12,8 @@ create table public.utenti (
   cognome text,
   citta text,
   data_iscrizione text,
-  bio text
+  bio text,
+  foto_profilo text
 );
 
 create table public.categorie (
