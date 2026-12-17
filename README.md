@@ -73,7 +73,7 @@ Il nome **Circola** viene dal verbo «circolare»: richiama l'economia circolare
 
 ## Database e diagramma E/R
 
-I diagrammi sono in **notazione Chen**, realizzati con **buildER v7.6.1** nello stile del diagramma di esempio del progetto (PDF “Musei”): rettangoli per le entità, rettangolo doppio per l'entità debole `Foto`, rombi per le relazioni, marcatori circolari per gli attributi (pieni per le chiavi, vuoti per gli attributi normali), triangolo per la generalizzazione ISA con vincolo `(t,e)` totale ed esclusiva, cardinalità `(min,max)` accanto a ogni collegamento, linee nere su fondo bianco. La validazione di buildER non segnala errori né avvisi.
+I diagrammi sono in **notazione Chen**, realizzati con **buildER v7.6.1** nello stile del diagramma di esempio del progetto (PDF “Musei”): rettangoli per le entità, rettangolo doppio per l'entità debole `Foto`, rombi per le relazioni, marcatori circolari per gli attributi (pieni per le chiavi, vuoti per gli attributi normali), triangolo per la generalizzazione ISA con vincolo `(t,e)` totale ed esclusiva, cardinalità `(min,max)` accanto a ogni collegamento, linee nere su fondo bianco. La validazione di buildER non segnala errori né avvisi. I diagrammi esportati includono una legenda in alto a destra e due richiami esplicativi accanto a `Foto` e alla generalizzazione ISA, così i simboli sono chiari anche a chi non conosce la notazione di buildER.
 
 ![Diagramma E/R completo](docs/diagramma-er.png)
 
