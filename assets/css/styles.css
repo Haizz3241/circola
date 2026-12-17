@@ -6862,12 +6862,13 @@ body.is-auth .site-header {
   border-radius: 50%;
   background: transparent;
   flex-shrink: 0;
-  line-height: 0;
+  line-height: normal;
   cursor: pointer;
 }
 .profile-avatar-btn:hover .profile-avatar-edit { background: var(--terracotta-scuro); }
 .profile-avatar-btn:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
-.profile-avatar-btn .avatar--xl { display: block; }
+.profile-avatar-btn .avatar--xl { display: inline-grid; }
+.profile-avatar-btn .avatar, .foto-profilo-anteprima .avatar { line-height: 1; }
 .profile-avatar-edit {
   position: absolute;
   right: 0;
@@ -6886,7 +6887,7 @@ body.is-auth .site-header {
 }
 .profile-avatar-edit .icon { font-size: 0.95rem; }
 .foto-profilo-editor { display: flex; align-items: center; gap: 18px; }
-.foto-profilo-anteprima { flex-shrink: 0; line-height: 0; }
+.foto-profilo-anteprima { flex-shrink: 0; line-height: normal; }
 .foto-profilo-anteprima .avatar--xl {
   width: 112px;
   height: 112px;
