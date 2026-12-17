@@ -10,6 +10,7 @@ Circola è una **web app progressiva (PWA) installabile** per vendere, cercare e
 | **App online (GitHub Pages)** | https://haizz3241.github.io/circola/ |
 | **Repository GitHub** | https://github.com/Haizz3241/circola |
 | **Documento PDF** | [`docs/Documento_Circola.pdf`](docs/Documento_Circola.pdf) |
+| **Analisi e modello logico** | [`docs/Ottaviani_G - Circola - Progettazione Concettuale e Logica.pdf`](<docs/Ottaviani_G - Circola - Progettazione Concettuale e Logica.pdf>) · [`docs/analisi-e-modello-logico.md`](docs/analisi-e-modello-logico.md) |
 | **Diagramma E/R** | [`docs/diagramma-er.svg`](docs/diagramma-er.svg) · [`docs/diagramma-er.png`](docs/diagramma-er.png) |
 | **Schema relazionale (16 tabelle)** | [`docs/schema-relazionale.svg`](docs/schema-relazionale.svg) · [`docs/schema-relazionale.png`](docs/schema-relazionale.png) |
 | **Diario di bordo** | [`docs/diario-di-bordo.md`](docs/diario-di-bordo.md) |
@@ -72,7 +73,7 @@ Il nome **Circola** viene dal verbo «circolare»: richiama l'economia circolare
 
 ## Database e diagramma E/R
 
-Il diagramma E/R è in **notazione Chen**, realizzato con **buildER v7.6.1** nello stesso stile dello schema di esempio del progetto (PDF “Musei”): rettangoli per le entità, rombi per le relazioni, marcatori circolari per gli attributi (pieni per le chiavi, vuoti per gli attributi normali), cardinalità `(min,max)` accanto a ogni collegamento, linee nere su fondo bianco. Il modello usa solo entità, relazioni e attributi: non ci sono entità deboli né generalizzazioni. La validazione di buildER non segnala errori né avvisi.
+Il diagramma E/R è in **notazione Chen**, realizzato con **buildER v7.6.1** nello stesso stile dello schema di esempio del progetto (PDF “Musei”): rettangoli per le entità, rombi per le relazioni, marcatori circolari per gli attributi (pieni per le chiavi, vuoti per gli attributi normali), cardinalità `(min,max)` accanto a ogni collegamento, linee nere su fondo bianco. Il modello usa solo entità, relazioni e attributi: non ci sono entità deboli né generalizzazioni. La validazione di buildER non segnala errori né avvisi. L'analisi dei requisiti, le associazioni con cardinalità e il modello logico relazionale sono nel documento [`docs/Ottaviani_G - Circola - Progettazione Concettuale e Logica.pdf`](<docs/Ottaviani_G - Circola - Progettazione Concettuale e Logica.pdf>) (versione testuale in [`docs/analisi-e-modello-logico.md`](docs/analisi-e-modello-logico.md)).
 
 ![Diagramma E/R](docs/diagramma-er.png)
 
@@ -199,6 +200,8 @@ circola/
 │   └── seed.sql               dati iniziali (22 utenti, 39 articoli, …)
 └── docs/
     ├── Documento_Circola.pdf     documento di progetto (25 pagine)
+    ├── Ottaviani_G - Circola - Progettazione Concettuale e Logica.pdf  analisi dei requisiti, associazioni e modello logico (5 pagine)
+    ├── analisi-e-modello-logico.md     versione testuale di analisi e modello logico
     ├── diagramma-er.svg/.png           diagramma E/R (notazione Chen, buildER)
     ├── schema-relazionale.svg/.png     schema logico delle 16 tabelle
     ├── screenshots/                    schermate desktop e mobile
@@ -246,7 +249,8 @@ I test automatici (Puppeteer/Chrome headless) sono stati eseguiti in locale dura
 
 ## Documento e diario
 
-- **Documento PDF** — [`docs/Documento_Circola.pdf`](docs/Documento_Circola.pdf): documento A4 (pagine landscape per i diagrammi) con copertina, scheda del progetto, indice, tema, requisiti, diagramma E/R completo e compatto, ingrandimenti, glossario di entità e attributi, tabella delle 18 relazioni con cardinalità e traduzione logica, schema relazionale, architettura dell'app, accesso e registrazione, schermate desktop e mobile, test, conclusioni, diario di bordo e crediti.
+- **Documento PDF** — [`docs/Documento_Circola.pdf`](docs/Documento_Circola.pdf): documento A4 (pagine landscape per i diagrammi) con copertina, scheda del progetto, indice, tema, requisiti, diagramma E/R, glossario di entità e attributi, tabella delle 18 relazioni con cardinalità e traduzione logica, schema relazionale, architettura dell'app, accesso e registrazione, schermate desktop e mobile, test, conclusioni, diario di bordo e crediti.
+- **Analisi e modello logico** — [`docs/Ottaviani_G - Circola - Progettazione Concettuale e Logica.pdf`](<docs/Ottaviani_G - Circola - Progettazione Concettuale e Logica.pdf>): analisi dei requisiti (11 entità con attributi), 18 associazioni con cardinalità e modello logico relazionale (14 tabelle); versione testuale in [`docs/analisi-e-modello-logico.md`](docs/analisi-e-modello-logico.md).
 - **Diario di bordo** — [`docs/diario-di-bordo.md`](docs/diario-di-bordo.md): tappe della traccia, log settimanali, difficoltà e conclusioni.
 
 ## Crediti, licenze e note

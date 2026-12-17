@@ -326,6 +326,14 @@ Su richiesta sono stati rivisti gli schemi E/R: ora il repository contiene **un 
 - **Modello semplificato**: `Foto` è un'entità normale con chiave `id_foto` (la relazione `possiede` con `Articolo` resta 1,N / 1,1); `Carta` e `PayPal` non sono più sottotipi di `MetodoPagamento`, ma i loro dati confluiscono nell'unica entità `MetodoPagamento` (attributo `tipo` più `circuito`, `ultime4`, `scadenza_mese`, `scadenza_anno`, `email_paypal`). Rimossi triangolo ISA, vincolo `(t,e)` e pallini dell'identificatore esterno; restano 11 entità, 18 relazioni, 3 relazioni N:M e 72 attributi con cardinalità `(min,max)`.
 - **File e verifiche**: `docs/diagramma-er.svg` e `docs/diagramma-er.png` sostituiscono i precedenti (inclusa la versione compatta, rimossa insieme ai suoi due file); niente legenda o annotazioni, solo il diagramma esportato da buildER con sfondo bianco. Validazione buildER: 0 errori, 0 avvisi; controllo geometrico automatico dell'SVG: nessuna sovrapposizione; README aggiornato (11 entità, rimossi i riferimenti a entità debole, generalizzazione e versione compatta). Nessuna modifica ai dati su Supabase (24 utenti, 39 articoli, 88 foto).
 
+
+## 20. Analisi dei requisiti e modello logico di Circola (17/12/2026)
+
+Su richiesta è stata preparata la documentazione di analisi e modello logico di Circola nello stesso formato del documento di esempio “Accademia Esport” (tre sezioni: Analisi dei Requisiti e Individuazione delle Entità, Associazioni e Cardinalità, Modello Logico Relazionale).
+
+- **Contenuti**: 11 entità con descrizione e attributi (chiavi primarie indicate), 18 associazioni con cardinalità e attributi di relazione (`data_aggiunta` per PREFERISCE; `id_offerta`, `importo`, `data_ora`, `stato` per OFFRE) e modello logico con 14 tabelle (11 entità + 3 associazioni N:M `TAGLIE_PREFERITE`, `PREFERISCE`, `OFFRE`), coerente con il diagramma E/R semplificato.
+- **File**: `docs/Ottaviani_G - Circola - Progettazione Concettuale e Logica.pdf` (5 pagine A4 in stile documento di esempio, chiavi primarie sottolineate) e versione testuale `docs/analisi-e-modello-logico.md`; aggiornati README (tabella iniziale, sezione E/R, struttura del repository e sezione Documento e diario) e diario. Nessuna modifica ai dati Supabase (24 utenti, 39 articoli, 88 foto).
+
 ---
 
 *Circola 🧡 — Mercatino dell'usato · Diario di bordo · Classe 5G · a.s. 2026/2027*
