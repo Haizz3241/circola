@@ -1086,7 +1086,24 @@
     }
   }
 
-  function handleVendiSubmit(form) {
+  function pulsanteInAttesa(btn, attesa, testoAttesa) {
+    if (!btn) return;
+    if (attesa) {
+      if (!btn.dataset.testoOriginale) btn.dataset.testoOriginale = btn.innerHTML;
+      btn.disabled = true;
+      btn.setAttribute("aria-busy", "true");
+      btn.textContent = testoAttesa || "Salvataggio in corso…";
+    } else {
+      if (btn.dataset.testoOriginale) {
+        btn.innerHTML = btn.dataset.testoOriginale;
+        delete btn.dataset.testoOriginale;
+      }
+      btn.disabled = false;
+      btn.removeAttribute("aria-busy");
+    }
+  }
+
+  async function handleVendiSubmit(form) {
     mostraErroreVendi("");
     const fd = new FormData(form);
     const rawPrezzo = String(fd.get("prezzo") || "").trim().replace(",", ".");
@@ -1097,6 +1114,7 @@
       if (el) el.focus();
       return;
     }
+    const btnInvio = form.querySelector('button[type="submit"]');
     try {
       const nuovo = DB.pubblicaArticolo({
         titolo: fd.get("titolo"),
@@ -1111,9 +1129,13 @@
       });
       ui.vendi.foto = [];
       aggiornaHeader();
-      toast(`Annuncio pubblicato: ${nuovo.titolo}`, "success");
+      pulsanteInAttesa(btnInvio, true, "Pubblicazione in corso…");
+      const esito = await DB.syncNow();
+      pulsanteInAttesa(btnInvio, false);
+      if (esito.ok) toast(`Annuncio pubblicato: ${nuovo.titolo}`, "success");
       location.hash = `#/articolo/${nuovo.id_articolo}`;
     } catch (err) {
+      pulsanteInAttesa(btnInvio, false);
       mostraErroreVendi(err.message || "Controlla i dati inseriti e riprova.");
     }
   }
@@ -2604,7 +2626,7 @@
   /* ======================================================================
      FORM
      ====================================================================== */
-  document.addEventListener("submit", (e) => {
+  document.addEventListener("submit", async (e) => {
     const form = e.target.closest && e.target.closest("form[data-form]");
     if (!form) return;
     e.preventDefault();
@@ -2637,6 +2659,7 @@
         check.primo.focus();
         return;
       }
+      const btnInvio = form.querySelector('button[type="submit"]');
       try {
         const nuovo = DB.registra({
           nome: fd.get("nome"),
@@ -2647,8 +2670,16 @@
           password: fd.get("password"),
           password2: fd.get("password2")
         });
-        completaAccesso(nuovo, `Account creato: benvenuto/a ${nuovo.nome}!`);
+        pulsanteInAttesa(btnInvio, true, "Creazione account…");
+        const esito = await DB.syncNow();
+        pulsanteInAttesa(btnInvio, false);
+        if (esito.ok) {
+          completaAccesso(nuovo, `Account creato e salvato: benvenuto/a ${nuovo.nome}!`);
+        } else {
+          completaAccesso(nuovo, `Account creato sul dispositivo: benvenuto/a ${nuovo.nome}!`);
+        }
       } catch (err) {
+        pulsanteInAttesa(btnInvio, false);
         mostraErroreBox("registerError", err.message || "Impossibile creare l'account.");
       }
       return;
@@ -3036,6 +3067,24 @@
     window.addEventListener("offline", () => {
       aggiornaStatoRete();
       toast("Sei offline: Circola continua a funzionare", "info");
+    });
+    /* Avvisi di sincronizzazione: se il salvataggio su Supabase non riesce lo dice e riprova; al recupero conferma. */
+    let syncInErrore = false;
+    window.addEventListener("circola-sync", (e) => {
+      const d = (e && e.detail) || {};
+      if (d.ok) {
+        if (syncInErrore) toast("Salvataggio online completato", "success");
+        syncInErrore = false;
+      } else {
+        syncInErrore = true;
+        toast("Salvataggio online non riuscito: riprovo automaticamente.", "error");
+      }
+    });
+    window.addEventListener("beforeunload", (e) => {
+      if (DB.hasPendingSync && DB.hasPendingSync()) {
+        e.preventDefault();
+        e.returnValue = "";
+      }
     });
     if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
       try {

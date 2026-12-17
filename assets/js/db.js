@@ -188,6 +188,8 @@
   let syncNeeded = false;
   let syncInFlight = false;
   let lastSyncError = null;
+  let retryTimer = null;
+  let retryDelay = 3000;
   let initPromise = null;
 
   function salvaCacheLocale() {
@@ -342,6 +344,26 @@
     }
   }
 
+  function notificaSync(ok, errore) {
+    try {
+      window.dispatchEvent(new CustomEvent("circola-sync", {
+        detail: { ok, errore: errore ? String(errore.message || errore) : null, inSospeso: !ok || syncNeeded }
+      }));
+    } catch (err) {
+      /* ignora */
+    }
+  }
+
+  function programmaRetry() {
+    if (retryTimer) return;
+    if (typeof navigator !== "undefined" && navigator.onLine === false) return;
+    retryTimer = setTimeout(() => {
+      retryTimer = null;
+      if (syncNeeded && !syncInFlight) queueSync();
+    }, retryDelay);
+    retryDelay = Math.min(retryDelay * 2, 30000);
+  }
+
   function queueSync() {
     if (!lastSynced) return syncChain;
     syncNeeded = true;
@@ -364,8 +386,16 @@
         try { console.warn("Sincronizzazione Supabase non riuscita:", err && err.message ? err.message : err); } catch (e) { /* ignora */ }
       }
       syncInFlight = false;
-      if (riuscito && syncNeeded) queueSync();
-      if (!riuscito) syncNeeded = true;
+      if (riuscito) {
+        retryDelay = 3000;
+        if (retryTimer) { clearTimeout(retryTimer); retryTimer = null; }
+        notificaSync(true, null);
+        if (syncNeeded) queueSync();
+      } else {
+        syncNeeded = true;
+        notificaSync(false, lastSyncError);
+        programmaRetry();
+      }
     });
     return syncChain;
   }
@@ -374,8 +404,24 @@
     return syncChain;
   }
 
-  function syncNow() {
-    return queueSync();
+  /* Salva le modifiche in sospeso e aspetta l'esito reale della sincronizzazione con Supabase. */
+  async function syncNow() {
+    if (!lastSynced) return { ok: true, errore: null };
+    if (syncInFlight) await syncChain;
+    if (syncNeeded && !syncInFlight) {
+      queueSync();
+      await syncChain;
+    }
+    if (syncNeeded && !syncInFlight) {
+      queueSync();
+      await syncChain;
+    }
+    const ok = !syncNeeded && !syncInFlight;
+    return { ok, errore: ok ? null : lastSyncError };
+  }
+
+  function hasPendingSync() {
+    return syncNeeded || syncInFlight;
   }
 
   /* Avvio: scarica le 16 tabelle da Supabase; se non c'è rete usa la copia locale (o il seed). */
@@ -1282,6 +1328,7 @@
     reset,
     syncPending,
     syncNow,
+    hasPendingSync,
     esportaBackup,
     validaBackup,
     importaBackup,
