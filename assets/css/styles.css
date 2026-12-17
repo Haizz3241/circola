@@ -6779,4 +6779,61 @@ dialog.modal { border-radius: 18px; box-shadow: 0 30px 70px -30px rgba(var(--sha
   .product-card:hover .product-media img,
   .cat-card:hover .cat-photo img { transform: none !important; }
 }
+
+/* ---------- Rifiniture mobile: iOS, aree di tocco, modali, profilo ---------- */
+body.is-auth .site-header {
+  position: static;
+}
+@media (display-mode: standalone) {
+  .install-btn { display: none !important; }
+}
+@media (max-width: 720px) {
+  /* Campi a 16px: su iOS evitano lo zoom automatico quando si tocca un campo */
+  .input,
+  input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+  select,
+  textarea,
+  .header-search input,
+  .search-bar input,
+  .hero-search input,
+  .sort-select {
+    font-size: 16px !important;
+  }
+  .header-search input { height: 42px; padding: 0 48px 0 15px; }
+  .header-search button { width: 36px; height: 36px; right: 3px; top: 3px; }
+  .pass-toggle { width: 40px; height: 40px; right: 4px; }
+  .input-pass .input { padding-right: 48px; }
+  .search-clear { width: 40px; height: 40px; right: 7px; }
+  .modal-close { width: 40px; height: 40px; }
+
+  /* Aree di tocco piu comode */
+  .btn { min-height: 42px; }
+  .btn--sm { min-height: 38px; }
+  .auth-tab { min-height: 44px; }
+  .chip { min-height: 38px; padding: 8px 13px; }
+  .size-toggle { min-width: 40px; min-height: 40px; }
+  .fav-btn { height: 36px; padding: 0 11px; }
+  .fav-btn .icon { font-size: 1.05rem; }
+  .ship-info { width: 30px; height: 30px; margin: -5px -2px -5px -3px; }
+  .ship-info { position: relative; }
+  .ship-info::after { content: ""; position: absolute; inset: -6px; }
+  .panel-head .text-link { display: inline-flex; align-items: center; min-height: 36px; }
+  a, button { touch-action: manipulation; }
+  .back-link, .section-link { display: inline-flex; align-items: center; min-height: 40px; }
+  button.text-link { min-height: 36px; padding: 5px 2px; }
+  .install-btn { width: 42px; height: 42px; }
+  .gallery-arrow { width: 40px; height: 40px; }
+
+  /* Modali: piu spazio in fondo e scorrimento morbido su iOS */
+  dialog.modal { max-height: calc(100dvh - 20px); }
+  .modal-body { padding-bottom: 16px; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
+
+  /* Profilo compatto: avatar, nome e pulsante senza spazi vuoti */
+  .profile-cover { margin: 0 -16px; height: 92px; }
+  .profile-main { margin-top: -42px; gap: 12px; }
+  .profile-main .avatar--xl { width: 84px; height: 84px; }
+  .profile-main .profile-id { flex: 1 1 100%; padding-top: 0; }
+  .profile-main .profile-actions { width: 100%; padding-top: 2px; }
+  .profile-main .profile-actions .btn { width: 100%; }
+}
 /* ===== TEMA V2 END ===== */

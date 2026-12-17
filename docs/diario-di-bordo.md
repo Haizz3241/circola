@@ -139,8 +139,8 @@ Il progetto è stato sviluppato seguendo le scadenze indicate dalla traccia, lav
 - **Nessun account demo**: la schermata iniziale è solo **Accedi / Crea account**. Gli account si creano esclusivamente con la registrazione e vengono salvati nella collezione `utenti` del database dell'app (`localStorage`, chiave `circola_db_v1`): il primo account creato è U08. Gli utenti U01–U07 del catalogo iniziale restano come venditori/acquirenti di partenza (titolari di articoli, ordini e recensioni) ma non hanno una password di accesso (`password_hash = "!disabilitato"`) e non possono essere usati per entrare.
 - **Nuovi account utilizzabili davvero**: dal Profilo si possono aggiungere indirizzi di spedizione (CAP di 5 cifre, provincia di 2 lettere) e metodi di pagamento (carta con algoritmo di Luhn e scadenza, salvando solo le ultime 4 cifre; PayPal con email validata). Un nuovo utente può così comprare e ricevere offerte accettate. Aggiunti anche logout e ripristino dei dati iniziali con chiusura della sessione.
 - **Nuovo stile ispirato a Vinted**: interfaccia chiara con sfondi bianchi/grigi, accento teal `#007782`, tipografia Inter, header con barra di ricerca, schede prodotto con foto 3:4, categorie con foto reali, pagina di accesso con mosaico di foto. Aggiunte foto reali anche per gli **avatar** dei 7 profili del catalogo iniziale (nuova cartella `assets/img/avatar/`).
-- **Rifiniture finali**: rimosso il footer dalla shell dell'app; Service Worker aggiornato (cache `circola-v11`, precache con `?v=11` per ignorare la cache HTTP e ricarica automatica quando una nuova versione prende il controllo); schede prodotto e griglia del catalogo rifatte sul modello di Vinted (foto verticale 4:5 con angoli da 8 px, pillola del cuore con icona grigia e conteggio in basso a destra, titolo, taglia · condizioni, prezzo e totale con spedizione in teal; 5 colonne in home e 4 nella ricerca, 2 su mobile, con 12 ultimi arrivi).
-- **Test aggiornati**: 79 test di accesso/registrazione (inclusi assenza di account demo e migrazione v2→v3), 108 end-to-end, 14 mobile, nessun overflow su 16 rotte per 5 larghezze. Rigenerate le schermate (15 desktop + 10 mobile), aggiornati README, documento PDF, copione e video (cache del Service Worker portata a `circola-v11`).
+- **Rifiniture finali**: rimosso il footer dalla shell dell'app; Service Worker aggiornato (cache `circola-v12`, precache con `?v=12` per ignorare la cache HTTP e ricarica automatica quando una nuova versione prende il controllo); schede prodotto e griglia del catalogo rifatte sul modello di Vinted (foto verticale 4:5 con angoli da 8 px, pillola del cuore con icona grigia e conteggio in basso a destra, titolo, taglia · condizioni, prezzo e totale con spedizione in teal; 5 colonne in home e 4 nella ricerca, 2 su mobile, con 12 ultimi arrivi).
+- **Test aggiornati**: 79 test di accesso/registrazione (inclusi assenza di account demo e migrazione v2→v3), 108 end-to-end, 14 mobile, nessun overflow su 16 rotte per 5 larghezze. Rigenerate le schermate (15 desktop + 10 mobile), aggiornati README, documento PDF, copione e video (cache del Service Worker portata a `circola-v12`).
 
 **Difficoltà** — Rendere un'app senza server simile a un'app con login reale (sessione, hash delle password, validazioni) e mantenere coerenti dati e test dopo il cambio di stile.
 
@@ -182,7 +182,7 @@ Modifiche fatte:
 - nome aggiornato in tutta l'app (titoli, meta tag, manifest, icone), nel documento PDF, nel video, nel README e nel repository GitHub, che ora si chiama `circola` e pubblica l'app su GitHub Pages;
 - chiavi del browser rinominate in `circola_db_v1` e `circola_sessione_v1`: al primo avvio i dati già salvati vengono copiati nelle nuove chiavi, quindi gli account registrati continuano a funzionare;
 - il pepe dell'hash delle password è cambiato: gli account già registrati accedono lo stesso, e il loro hash viene ricalcolato con il nuovo pepe al primo accesso riuscito;
-- Service Worker con cache `circola-v11` (109 risorse) e schema di precaricamento con `?v=11`;
+- Service Worker con cache `circola-v12` (109 risorse) e schema di precaricamento con `?v=12`;
 - ultimo ritocco dopo aver aperto il Vinted italiano nel browser e averne letto gli stili dal vivo: ricerca e testi secondari `#5a6566`, bordo dell'header `rgba(21,25,26,0.08)`, foto quadrate 1:1 con raggio 8 px e ritaglio centrale (dopo il confronto con Vinted erano state portate a 4:5, poi riportate a 1:1 per uniformare le miniature), 5 colonne in home (circa 225 px per scheda, come i 224 px di Vinted) e 4 nella ricerca, pillola del cuore bianca da 32 px con icona grigia e conteggio 12 px, titolo 14 px, meta 12 px, prezzo 16 px, totale 12 px in teal, etichette a pillola;
 - stile rifatto in modo più evidente, ispirato a Vinted: header con ricerca in evidenza, pulsante «Vendi» e voci di navigazione su una seconda riga; banner della home teal con foto; categorie a cerchio con foto; schede prodotto con angoli più morbidi; dettagli del prodotto come elenco; profilo con fascia colorata e avatar sovrapposto; pulsanti a pillola.
 
@@ -191,7 +191,7 @@ Dopo le modifiche ho ripetuto tutti i test: 79 su 79 per accesso e registrazione
 
 ## 7. Blocchi A–D: rifiniture, backup, foto reali e nuovo stile (16/12/2026)
 
-Quattro commit separati, uno per blocco, con la cache del Service Worker via via aggiornata fino a `circola-v11` (109 risorse, inclusi i tre font WOFF2).
+Quattro commit separati, uno per blocco, con la cache del Service Worker via via aggiornata fino a `circola-v12` (109 risorse, inclusi i tre font WOFF2).
 
 - **Blocco A — rifiniture UI (punti 1–5).** Badge della hero spostati dentro la propria card con un breakpoint intermedio 721–1120px (nessuna sovrapposizione tra 640 e 1120px); barra di navigazione inferiore con contenuto interno entro 520px centrato e sfondo a tutta larghezza; rimossa la ricerca duplicata nella hero (resta quella dell'header, ora visibile anche sotto 720px su una riga dedicata); titoli delle card su due righe con altezza minima per allineare meta e prezzi; testi di accesso orientati ai benefici (niente dettagli E/R, che restano solo nella pagina Database) e «pronti per una seconda casa» negli Ultimi arrivi.
 - **Blocco B — usabilità (punti 6–8).** «Vendi» senza sessione ricorda `#/vendi` e ci torna dopo login o registrazione (se si abbandona l'accesso la destinazione viene dimenticata); l'icona (i) del totale con spedizione è ora un `<button>` con `aria-label`, `aria-expanded` e `aria-controls` che apre un popover con articolo, spedizione e totale (chiusura con tap fuori o Escape, pannello adattato al mobile); nel Profilo la sezione **Backup e ripristino** permette di esportare un backup JSON senza la sessione attiva (hash delle password con sale, mai password in chiaro), importarlo dopo validazione e conferma esplicita (un file non valido non modifica nulla) e ripristinare i dati demo con conferma.
@@ -241,6 +241,20 @@ Ho scelto tra i due loghi fatti per l'app l'**opzione 2** (quella piatta con la 
 - **Emoji 🌿**: aggiunta accanto al nome «Circola» nell'intestazione e nella schermata di accesso, nel titolo della pagina, nel manifest (`Circola 🌿`) e in README.
 - **Palette abbinata al logo**: verde bosco `#0B4A36` (colore principale), verde foglia `#1E7A52` (pulsanti e badge in evidenza), menta `#BDECC1` (parole in evidenza su fondo scuro e dettagli), crema `#FBF7EC`, bianco `#FFFFFF`, antracite `#16241E`; aggiornati anche sfondi, bordi, ombre, gradiente della home, `theme-color` e `background_color` del manifest. Contrasto verificato almeno 4,5:1.
 - **Service Worker** portato a `circola-v11` (109 risorse) per distribuire subito il nuovo logo, i colori e l'emoji.
+
+
+## 12. Controllo e rifiniture per telefono (17/12/2026)
+
+Ho controllato l'app su schermi da telefono (320, 360, 390, 414, 430 px e landscape 844×390) sistemando quello che non andava bene sul touch.
+
+- **Campi senza zoom su iPhone/iOS**: tutti i campi di testo, select e aree di testo ora hanno carattere di 16 px su mobile, così Safari non ingrandisce la pagina quando si tocca un campo (prima erano 13–15 px).
+- **Aree di tocco più comode**: ingranditi i pulsanti solo icona (cerca nell'header 36 px, occhio password 40 px, chiudi modali 40 px, frecce galleria 40 px, cancella ricerca 40 px), i pulsanti principali (almeno 42 px), le schede Accedi/Crea account, i chip dei filtri, le taglie, il cuore dei preferiti e l'icona (i) delle spese; aggiunta `touch-action: manipulation`.
+- **Intestazione nella schermata di accesso**: l'header non è più sticky sulle pagine Accedi/Registrati, quindi scorrendo il modulo non si sovrappone più alle schede Accedi/Crea account.
+- **Profilo più compatto**: su mobile avatar, nome, dati e pulsante Esci sono ravvicinati senza grandi spazi vuoti; la fascia colorata resta allineata alla card.
+- **Modali su schermo piccolo**: margine inferiore e scorrimento morbido nel corpo delle modali; il campo Paese del nuovo indirizzo e il pulsante di conferma sono sempre raggiungibili, anche in landscape.
+- **Installa app sempre disponibile**: il pulsante Installa nell'header non è più nascosto su iPhone/Safari (dove non esiste il prompt automatico): apre il prompt del browser se disponibile, altrimenti la finestra con le istruzioni per iPhone/iPad, Android e computer; si nasconde quando l'app è già installata. Aggiunta l'etichetta accessibile al pulsante solo icona.
+- **Testi corretti** in Profilo e home: ora dicono che account e annunci sono sincronizzati su Supabase con copia locale offline (non più «solo nel browser»).
+- **Verifiche**: nessun overflow orizzontale da 320 a 430 px, in landscape e su tutte le viste; nessun campo sotto i 16 px; nessun errore JavaScript; blocco C 9/9, blocco D 12/12; Service Worker portato a `circola-v12` (109 risorse).
 
 ---
 
