@@ -9,11 +9,9 @@ Circola è una **web app progressiva (PWA) installabile** per vendere, cercare e
 |---|---|
 | **App online (GitHub Pages)** | https://haizz3241.github.io/circola/ |
 | **Repository GitHub** | https://github.com/Haizz3241/circola |
-| **Documento PDF** | [`docs/Documento_Circola.pdf`](docs/Documento_Circola.pdf) |
-| **Analisi e modello logico** | [`docs/Ottaviani_G - Circola - Progettazione Concettuale e Logica.pdf`](<docs/Ottaviani_G - Circola - Progettazione Concettuale e Logica.pdf>) · [`docs/analisi-e-modello-logico.md`](docs/analisi-e-modello-logico.md) |
-| **Diagramma E/R** | [`docs/diagramma-er.svg`](docs/diagramma-er.svg) · [`docs/diagramma-er.png`](docs/diagramma-er.png) |
-| **Schema relazionale (16 tabelle)** | [`docs/schema-relazionale.svg`](docs/schema-relazionale.svg) · [`docs/schema-relazionale.png`](docs/schema-relazionale.png) |
-| **Diario di bordo** | [`docs/diario-di-bordo.md`](docs/diario-di-bordo.md) |
+| **Guida all'uso** | [`docs/Guida_Circola.pdf`](docs/Guida_Circola.pdf) |
+| **Analisi e modello logico** | [`docs/Ottaviani_G - Circola - Progettazione Concettuale e Logica.pdf`](<docs/Ottaviani_G - Circola - Progettazione Concettuale e Logica.pdf>) |
+| **Diagramma E/R** | [`docs/diagramma-er.png`](docs/diagramma-er.png) |
 
 ![Schermata di Esplora](docs/screenshots/01-esplora.jpg)
 
@@ -29,7 +27,7 @@ Circola è una **web app progressiva (PWA) installabile** per vendere, cercare e
 - [Struttura del repository](#struttura-del-repository)
 - [Eseguire il progetto in locale](#eseguire-il-progetto-in-locale)
 - [Test e verifiche](#test-e-verifiche)
-- [Documento e diario](#documento-e-diario)
+- [Guide e documenti](#guide-e-documenti)
 - [Crediti, licenze e note](#crediti-licenze-e-note)
 
 ---
@@ -45,11 +43,11 @@ Il nome **Circola** viene dal verbo «circolare»: richiama l'economia circolare
 | Obiettivo | Risultato |
 |---|---|
 | Tema D «Vendita dell'usato» | Mercatino online di seconda mano, in italiano |
-| Database documentato con diagramma E/R | 11 entità, 18 relazioni, 3 relazioni N:M; diagramma E/R in buildER e schema relazionale |
-| Dati organizzati secondo l'E/R | 16 tabelle nel database **Supabase** (PostgreSQL), lette e scritte dall'API `DB` in `db.js` e sincronizzate con una copia locale per l'offline; la pagina Database interna all'app è stata rimossa |
+| Database documentato con diagramma E/R | 11 entità, 18 relazioni, 3 relazioni N:M; diagramma E/R in buildER, analisi dei requisiti e modello logico |
+| Dati organizzati nel database | Tabelle nel database **Supabase** (PostgreSQL), lette e scritte dall'API `DB` in `db.js` e sincronizzate con una copia locale per l'offline; la pagina Database interna all'app è stata rimossa |
 | PWA installabile con almeno 3 pagine | **12 viste**: 10 dell'app (Esplora, Cerca, Dettaglio articolo, Vendi, Preferiti, Offerte, Ordini, Dettaglio ordine, Profilo, Profilo venditore) più **Accedi** e **Crea account**, con manifest e Service Worker per l'uso offline |
 | Repository pubblico, README, app online | Repository GitHub + GitHub Pages |
-| Documento PDF | [`docs/Documento_Circola.pdf`](docs/Documento_Circola.pdf) |
+| Guida all'uso | [`docs/Guida_Circola.pdf`](docs/Guida_Circola.pdf) |
 
 ## Funzionalità
 
@@ -73,7 +71,7 @@ Il nome **Circola** viene dal verbo «circolare»: richiama l'economia circolare
 
 ## Database e diagramma E/R
 
-Il diagramma E/R è in **notazione Chen**, realizzato con **buildER v7.6.1** nello stesso stile dello schema di esempio del progetto (PDF “Musei”): rettangoli per le entità, rombi per le relazioni, marcatori circolari per gli attributi (pieni per le chiavi, vuoti per gli attributi normali), cardinalità `(min,max)` accanto a ogni collegamento, linee nere su fondo bianco. Il modello usa solo entità, relazioni e attributi: non ci sono entità deboli né generalizzazioni. La validazione di buildER non segnala errori né avvisi. L'analisi dei requisiti, le associazioni con cardinalità e il modello logico relazionale sono nel documento [`docs/Ottaviani_G - Circola - Progettazione Concettuale e Logica.pdf`](<docs/Ottaviani_G - Circola - Progettazione Concettuale e Logica.pdf>) (versione testuale in [`docs/analisi-e-modello-logico.md`](docs/analisi-e-modello-logico.md)).
+Il diagramma E/R è in **notazione Chen**, realizzato con **buildER v7.6.1** nello stesso stile dello schema di esempio del progetto (PDF “Musei”): rettangoli per le entità, rombi per le relazioni, marcatori circolari per gli attributi (pieni per le chiavi, vuoti per gli attributi normali), cardinalità `(min,max)` accanto a ogni collegamento, linee nere su fondo bianco. Il modello usa solo entità, relazioni e attributi: non ci sono entità deboli né generalizzazioni. La validazione di buildER non segnala errori né avvisi. L'analisi dei requisiti, le associazioni con cardinalità e il modello logico relazionale sono nel documento [`docs/Ottaviani_G - Circola - Progettazione Concettuale e Logica.pdf`](<docs/Ottaviani_G - Circola - Progettazione Concettuale e Logica.pdf>).
 
 ![Diagramma E/R](docs/diagramma-er.png)
 
@@ -85,39 +83,14 @@ Il diagramma E/R è in **notazione Chen**, realizzato con **buildER v7.6.1** nel
 - **Foto**: entità normale con chiave `id_foto`, collegata ad `Articolo` dalla relazione `possiede` (un articolo ha da 1 a N foto, ogni foto appartiene a un solo articolo).
 - **MetodoPagamento**: unica entità per i metodi di pagamento, con gli attributi comuni (`id_metodo`, `intestatario`, `predefinito`), l'attributo `tipo` (Carta o PayPal) e gli attributi specifici `circuito`, `ultime4`, `scadenza_mese`, `scadenza_anno`, `email_paypal`.
 
-**Schema relazionale — 16 tabelle**
-
-| Tabella | Tipo | Chiave primaria | Chiavi esterne / note |
-|---|---|---|---|
-| `utenti` | Entità | `id_utente` | username, email, password_hash, nome, cognome, citta, data_iscrizione, bio |
-| `categorie` | Entità | `id_categoria` | nome, descrizione, icona |
-| `taglie` | Entità | `id_taglia` | etichetta, sistema, ordine |
-| `articoli` | Entità | `id_articolo` | `id_venditore` → utenti, `id_categoria` → categorie, `id_taglia` → taglie, `id_ordine` → ordini (nullable) |
-| `foto` | Entità | `id_articolo`, `numero` | `id_articolo` → articoli; `numero` identifica la foto all'interno dell'articolo |
-| `ordini` | Entità | `id_ordine` | `id_acquirente` → utenti, `id_venditore` → utenti, `id_indirizzo` → indirizzi |
-| `indirizzi` | Entità | `id_indirizzo` | `id_utente` → utenti |
-| `spedizioni` | Entità | `id_spedizione` | `id_ordine` → ordini (1:1) |
-| `pagamenti` | Entità | `id_pagamento` | `id_ordine` → ordini (1:1), `id_metodo` → metodi_pagamento |
-| `metodi_pagamento` | Entità | `id_metodo` | `id_utente` → utenti; dati comuni a carte e PayPal |
-| `carte` | Dettaglio | `id_metodo` (PK, FK) | → metodi_pagamento; dati della carta |
-| `paypal` | Dettaglio | `id_metodo` (PK, FK) | → metodi_pagamento; email PayPal |
-| `recensioni` | Entità | `id_recensione` | `id_autore` → utenti, `id_ordine` → ordini (1:1) |
-| `preferiti` | N:M | `id_utente`, `id_articolo` | entrambe FK; attributo `data_aggiunta` |
-| `offerte` | N:M | `id_offerta` | `id_utente` → utenti, `id_articolo` → articoli; `importo`, `data_ora`, `stato` |
-| `taglie_preferite` | N:M | `id_utente`, `id_taglia` | entrambe FK |
-
-Lo schema completo con tutte le colonne, le chiavi e le note è in [`docs/schema-relazionale.svg`](docs/schema-relazionale.svg) (e `.png`). Il passaggio da E/R a schema relazionale è descritto nel capitolo 6 del documento PDF.
-
-Nel diagramma E/R, che usa i soli costrutti di base (entità, relazioni e attributi), `Foto` ha chiave `id_foto` e `MetodoPagamento` riunisce carta e PayPal; nel database le tabelle `foto` (chiave `id_articolo`, `numero`), `carte` e `paypal` mantengono la struttura normalizzata descritta nella tabella.
-
-**Dati iniziali e database Supabase.** Il progetto Supabase `circola` (regione `eu-central-1`, URL `https://inphzvylaklfpsvyxyfr.supabase.co`) contiene le **16 tabelle** dello schema relazionale, create con [`supabase/schema.sql`](supabase/schema.sql) e popolate con [`supabase/seed.sql`](supabase/seed.sql): 5 categorie, 14 taglie, 39 articoli (30 disponibili), 88 foto, 49 preferiti, 34 taglie preferite, 8 offerte, 8 ordini, 8 indirizzi, 8 metodi di pagamento (4 carte e 4 PayPal), 8 pagamenti, 8 spedizioni, 6 recensioni e **22 utenti** (U01–U07 con foto reale, U08 `fedem` account registrato reale, U09–U22 altri utenti del catalogo con avatar a iniziali, senza foto). Le foto caricate con «Vendi» sono data URL salvate nella tabella `foto`. Nel file locale `assets/js/data.js` il catalogo di partenza ha 21 utenti (U01–U07 e U09–U22): il primo account registrato su un database pulito prende U08, mentre nel progetto online U08 è già occupato e i nuovi account proseguono da U23. La sicurezza è volutamente semplice per un progetto didattico: chiave `anon` pubblica e policy RLS permissive (non usare con dati sensibili).
+**Dati iniziali e database Supabase.** Il progetto Supabase `circola` (regione `eu-central-1`, URL `https://inphzvylaklfpsvyxyfr.supabase.co`) contiene le tabelle del database, create con [`supabase/schema.sql`](supabase/schema.sql) e popolate con [`supabase/seed.sql`](supabase/seed.sql): 5 categorie, 14 taglie, 39 articoli (30 disponibili), 88 foto, 49 preferiti, 34 taglie preferite, 8 offerte, 8 ordini, 8 indirizzi, 8 metodi di pagamento (4 carte e 4 PayPal), 8 pagamenti, 8 spedizioni, 6 recensioni e **22 utenti** (U01–U07 con foto reale, U08 `fedem` account registrato reale, U09–U22 altri utenti del catalogo con avatar a iniziali, senza foto). Le foto caricate con «Vendi» sono data URL salvate nella tabella `foto`. Nel file locale `assets/js/data.js` il catalogo di partenza ha 21 utenti (U01–U07 e U09–U22): il primo account registrato su un database pulito prende U08, mentre nel progetto online U08 è già occupato e i nuovi account proseguono da U23. La sicurezza è volutamente semplice per un progetto didattico: chiave `anon` pubblica e policy RLS permissive (non usare con dati sensibili).
 
 ## Database condiviso su Supabase
 
 Il database dell'applicazione è ospitato su **[Supabase](https://supabase.com/)** (PostgreSQL), nel progetto `circola`:
 
 - **Progetto**: `inphzvylaklfpsvyxyfr` — URL API `https://inphzvylaklfpsvyxyfr.supabase.co` (regione `eu-central-1`, Francoforte).
-- **Tabelle**: le 16 tabelle dello schema relazionale (`utenti`, `categorie`, `taglie`, `articoli`, `foto`, `preferiti`, `taglie_preferite`, `offerte`, `ordini`, `indirizzi`, `metodi_pagamento`, `carte`, `paypal`, `pagamenti`, `spedizioni`, `recensioni`) con chiavi primarie, vincoli di integrità referenziale e policy RLS per l'accesso con chiave `anon`. Lo schema è in [`supabase/schema.sql`](supabase/schema.sql), i dati in [`supabase/seed.sql`](supabase/seed.sql).
+- **Tabelle**: le tabelle del database (`utenti`, `categorie`, `taglie`, `articoli`, `foto`, `preferiti`, `taglie_preferite`, `offerte`, `ordini`, `indirizzi`, `metodi_pagamento`, `carte`, `paypal`, `pagamenti`, `spedizioni`, `recensioni`) con chiavi primarie, vincoli di integrità referenziale e policy RLS per l'accesso con chiave `anon`. Lo schema è in [`supabase/schema.sql`](supabase/schema.sql), i dati in [`supabase/seed.sql`](supabase/seed.sql).
 - **Come parla l'app**: `assets/js/db.js` usa l'API REST di Supabase (nessuna libreria esterna, solo `fetch`); all'avvio scarica le tabelle, poi sincronizza solo le differenze a ogni modifica. Se il dispositivo è offline usa la copia locale in `localStorage` e riprova la sincronizzazione al ritorno della connessione.
 - **Utenti**: 22 nel database online — U01–U07 con foto reale, U08 account registrato, U09–U22 utenti del catalogo con avatar a iniziali (nessuna foto con la faccia). Gli articoli disponibili di alcuni di loro sono stati riassegnati (A01, A05, A06, A08, A09, A10, A11, A14, A15, A23, A24) così che i nuovi venditori compaiano nel catalogo.
 - **Nota**: le policy RLS sono permissive per semplicità didattica; in un progetto reale andrebbero usate Supabase Auth e policy per utente.
@@ -126,7 +99,7 @@ Il database dell'applicazione è ospitato su **[Supabase](https://supabase.com/)
 
 - **Tecnologie**: HTML5, CSS3 e JavaScript vanilla, senza framework né passaggi di build.
 - **Architettura**: `index.html` (shell, sprite delle icone SVG, modali, toast), `app.js` (router hash, viste, form, eventi, PWA), `db.js` (API `window.DB` sincrona in memoria, autenticazione, validazioni e sincronizzazioneSupabase via REST), `data.js` (catalogo di partenza usato come fallback offline) e `supabase/` (`schema.sql`, `seed.sql`).
-- **Persistenza**: i dati vivono su **Supabase** (tabelle PostgreSQL esposte via API REST con chiave `anon`); all'avvio `db.js` scarica le 16 tabelle, le tiene in memoria e salva una copia in `localStorage` (`circola_db_v1`) per l'uso offline. Ogni modifica aggiorna subito la copia locale e invia a Supabase solo le differenze (upsert e cancellazioni in ordine di dipendenza); se la rete manca, le modifiche restano in coda e vengono sincronizzate al ritorno online. La sessione resta locale (`circola_sessione_v1`).
+- **Persistenza**: i dati vivono su **Supabase** (tabelle PostgreSQL esposte via API REST con chiave `anon`); all'avvio `db.js` scarica le tabelle, le tiene in memoria e salva una copia in `localStorage` (`circola_db_v1`) per l'uso offline. Ogni modifica aggiorna subito la copia locale e invia a Supabase solo le differenze (upsert e cancellazioni in ordine di dipendenza); se la rete manca, le modifiche restano in coda e vengono sincronizzate al ritorno online. La sessione resta locale (`circola_sessione_v1`).
 - **PWA**: `manifest.webmanifest` con nome, colori (`theme_color` `#B14E24`, `background_color` `#FBF1E3`), icone 192/512/maskable, `display: standalone`, scorciatoie e `start_url` relativo; Service Worker (`sw.js`, cache `circola-v18`) che alla prima visita mette in cache **150 risorse** (pagina, stili, script, font, icone, foto degli articoli e avatar) e serve l'app anche offline. Le risorse vengono precaricate con `?v=18` per ignorare la cache HTTP del browser e, quando un nuovo Service Worker prende il controllo, la pagina si ricarica una volta per mostrare subito la versione aggiornata.
 - **Compatibilità GitHub Pages**: tutti i percorsi sono relativi, il routing usa l'hash (`#/pagina`), è presente il file `.nojekyll`.
 - **Responsive e accessibilità**: navigazione superiore su desktop (Esplora, Cerca, Vendi, Preferiti, Offerte, Ordini + chip utente) e inferiore su mobile (Esplora, Cerca, Vendi, Attività, Profilo); skip-link, `aria-label`, focus visibile, modali chiudibili con Escape.
@@ -199,14 +172,11 @@ circola/
 │   ├── schema.sql             16 tabelle, vincoli e policy RLS del progetto Supabase
 │   └── seed.sql               dati iniziali (22 utenti, 39 articoli, …)
 └── docs/
-    ├── Documento_Circola.pdf     documento di progetto (25 pagine)
+    ├── Guida_Circola.pdf               guida all'uso dell'app (PDF)
     ├── Ottaviani_G - Circola - Progettazione Concettuale e Logica.pdf  analisi dei requisiti, associazioni e modello logico (5 pagine)
-    ├── analisi-e-modello-logico.md     versione testuale di analisi e modello logico
-    ├── diagramma-er.svg/.png           diagramma E/R (notazione Chen, buildER)
-    ├── schema-relazionale.svg/.png     schema logico delle 16 tabelle
+    ├── diagramma-er.png                diagramma E/R (notazione Chen, buildER)
     ├── screenshots/                    schermate desktop e mobile
-    ├── diario-di-bordo.md              tappe e log settimanali
-    └── ...
+    └── foto-fonti.md                   fonti delle fotografie degli articoli
 ```
 
 ## Eseguire il progetto in locale
@@ -245,13 +215,12 @@ Durante lo sviluppo l'applicazione è stata verificata con test automatici in Ch
 
 > **Verifiche dei blocchi A–D**: 37 controlli per Vendi dopo l'accesso, popover spese e backup/ripristino; 9 per miniature 1:1, foto e fonti; 12 per palette, font, contrasto ≥ 4,5:1, focus e `prefers-reduced-motion`. Layout e offline verificati a 360, 640, 900, 1120 e 1440 px.
 
-I test automatici (Puppeteer/Chrome headless) sono stati eseguiti in locale durante lo sviluppo; gli script e i relativi esiti sono riassunti nel capitolo 9 del documento PDF.
+I test automatici (Puppeteer/Chrome headless) sono stati eseguiti in locale durante lo sviluppo.
 
-## Documento e diario
+## Guide e documenti
 
-- **Documento PDF** — [`docs/Documento_Circola.pdf`](docs/Documento_Circola.pdf): documento A4 (pagine landscape per i diagrammi) con copertina, scheda del progetto, indice, tema, requisiti, diagramma E/R, glossario di entità e attributi, tabella delle 18 relazioni con cardinalità e traduzione logica, schema relazionale, architettura dell'app, accesso e registrazione, schermate desktop e mobile, test, conclusioni, diario di bordo e crediti.
-- **Analisi e modello logico** — [`docs/Ottaviani_G - Circola - Progettazione Concettuale e Logica.pdf`](<docs/Ottaviani_G - Circola - Progettazione Concettuale e Logica.pdf>): analisi dei requisiti (11 entità con attributi), 18 associazioni con cardinalità e modello logico relazionale (14 tabelle); versione testuale in [`docs/analisi-e-modello-logico.md`](docs/analisi-e-modello-logico.md).
-- **Diario di bordo** — [`docs/diario-di-bordo.md`](docs/diario-di-bordo.md): tappe della traccia, log settimanali, difficoltà e conclusioni.
+- **Guida all'uso** — [`docs/Guida_Circola.pdf`](docs/Guida_Circola.pdf): guida pratica all'app Circola (installazione, accesso, ricerca, acquisto, vendita, profilo e domande frequenti).
+- **Analisi e modello logico** — [`docs/Ottaviani_G - Circola - Progettazione Concettuale e Logica.pdf`](<docs/Ottaviani_G - Circola - Progettazione Concettuale e Logica.pdf>): analisi dei requisiti (11 entità con attributi), 18 associazioni con cardinalità e modello logico relazionale (14 tabelle).
 
 ## Crediti, licenze e note
 
