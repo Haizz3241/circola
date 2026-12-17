@@ -76,7 +76,16 @@
     return dataBreve(iso);
   }
 
-  /* Iniziali e colore avatar deterministico */
+  /* Iniziali e colore avatar deterministico, con tinte calde della palette terracotta/carbone/crema */
+  const TINTE_AVATAR = [
+    ["#F6E2D6", "#8A3D1E"],
+    ["#FAE6D6", "#8F4A24"],
+    ["#F3DCC7", "#7A4426"],
+    ["#EFE7DD", "#4A4038"],
+    ["#F8EAD6", "#7A5430"],
+    ["#F1D3BE", "#7B3718"]
+  ];
+
   function iniziali(u) {
     if (!u) return "?";
     return `${(u.nome || "").charAt(0)}${(u.cognome || "").charAt(0)}`.toUpperCase();
@@ -95,8 +104,8 @@
     if (AVATAR_FOTO[u.id_utente]) {
       return `<span class="${cls} avatar--foto" aria-hidden="true"><img src="${AVATAR_FOTO[u.id_utente]}" alt="" width="96" height="96"></span>`;
     }
-    const h = tintaAvatar(u.id_utente);
-    const st = `background:hsl(${h} 38% 87%);color:hsl(${h} 36% 27%)`;
+    const tinta = TINTE_AVATAR[tintaAvatar(u.id_utente) % TINTE_AVATAR.length];
+    const st = `background:${tinta[0]};color:${tinta[1]}`;
     return `<span class="${cls}" style="${st}" aria-hidden="true">${esc(iniziali(u))}</span>`;
   }
 
@@ -2145,7 +2154,7 @@
         <section class="auth-card" aria-labelledby="authTitle">
           <div class="auth-brand">
             <span class="brand-mark"><img src="assets/icons/icon.svg" alt="" width="38" height="38"></span>
-            <div class="brand-text"><strong>Circola<span class="brand-leaf" aria-hidden="true">🌿</span></strong><small>mercatino dell'usato</small></div>
+            <div class="brand-text"><strong>Circola<span class="brand-leaf" aria-hidden="true">🧡</span></strong><small>mercatino dell'usato</small></div>
           </div>
           <h2 id="authTitle">${registrazione ? "Crea il tuo account" : "Bentornato su Circola"}</h2>
           <p class="auth-card-sub">${registrazione ? "Compila i campi: nome, username ed email vengono controllati prima di creare l'account." : "Accedi con la tua email (o username) e la password."}</p>
@@ -2289,7 +2298,7 @@
         const u = DB.utente(route.parts[1]);
         return u ? `${nomeCompleto(u)} — Circola` : "Venditore — Circola";
       }
-      default: return "Circola 🌿 — Mercatino dell'usato";
+      default: return "Circola 🧡 — Mercatino dell'usato";
     }
   }
 
