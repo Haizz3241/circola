@@ -309,6 +309,15 @@ Ho aggiunto **12 nuovi articoli** al catalogo (da A28 ad A39), portando il total
 - **Dati e database**: aggiornati `assets/js/data.js` (articoli, foto generate e terza foto per A28–A32), `supabase/seed.sql` e inseriti i nuovi record anche nel progetto Supabase online con un normale inserimento, **senza toccare** i 24 utenti esistenti (inclusi U23 e U24) né gli altri dati. Tutti i 12 articoli sono disponibili: gli articoli disponibili passano da 18 a 30.
 - **Service Worker** portato a `circola-v18`: la precache sale da 109 a **150 risorse** (41 nuovi file tra foto e miniature). Aggiornati README, diario e test di riferimento.
 
+
+## 18. Nuovi schemi E/R con buildER e rimozione dei video (17/12/2026)
+
+Gli schemi E/R di Circola sono stati rifatti con **buildER v7.6.1**, nello stile del diagramma di esempio del progetto (PDF “Musei”), e il repository non contiene più i video.
+
+- **Stile e notazione**: rettangoli per le entità, rettangolo doppio per l'entità debole `Foto`, rombi per le relazioni, marcatori circolari per gli attributi (pieni per le chiavi, vuoti per gli attributi normali), triangolo per la generalizzazione ISA di `MetodoPagamento` verso `Carta` e `PayPal` con vincolo `(t,e)` totale ed esclusivo, cardinalità `(min,max)` accanto a ogni collegamento, linee nere su fondo bianco. Aggiunto `foto_profilo` tra gli attributi di `Utente`.
+- **Diagrammi esportati**: `docs/diagramma-er.svg` e `docs/diagramma-er.png` (schema completo: 13 entità, 18 relazioni, 70 attributi, 36 cardinalità) e `docs/diagramma-er-compatto.svg` e `docs/diagramma-er-compatto.png` (sintesi con entità, relazioni, cardinalità, ISA e attributi chiave), esportati da buildER con sfondo bianco. La validazione di buildER non segnala errori né avvisi e un controllo geometrico automatico degli SVG esportati non rileva sovrapposizioni tra etichette, cerchi, linee e forme.
+- **Pulizia del repository**: rimossi i vecchi schemi E/R e i tre ingrandimenti `docs/dettaglio-*.png`, rimossa la cartella `video/` (`Tutorial_Circola.mp4` e `script.md`) e aggiornati README e diario (rimosse la sezione video e i relativi collegamenti). Il Service Worker resta `circola-v18` con 150 risorse: diagrammi e video non erano in precache. Nessuna modifica ai dati su Supabase (24 utenti, 39 articoli, 88 foto).
+
 ---
 
 *Circola 🧡 — Mercatino dell'usato · Diario di bordo · Classe 5G · a.s. 2026/2027*

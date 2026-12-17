@@ -13,7 +13,6 @@ Circola è una **web app progressiva (PWA) installabile** per vendere, cercare e
 | **Diagramma E/R completo** | [`docs/diagramma-er.svg`](docs/diagramma-er.svg) · [`docs/diagramma-er.png`](docs/diagramma-er.png) |
 | **Diagramma E/R compatto** | [`docs/diagramma-er-compatto.svg`](docs/diagramma-er-compatto.svg) · [`docs/diagramma-er-compatto.png`](docs/diagramma-er-compatto.png) |
 | **Schema relazionale (16 tabelle)** | [`docs/schema-relazionale.svg`](docs/schema-relazionale.svg) · [`docs/schema-relazionale.png`](docs/schema-relazionale.png) |
-| **Video tutorial (3–5 min)** | [`video/Tutorial_Circola.mp4`](video/Tutorial_Circola.mp4) · copione in [`video/script.md`](video/script.md) |
 | **Diario di bordo** | [`docs/diario-di-bordo.md`](docs/diario-di-bordo.md) |
 
 ![Schermata di Esplora](docs/screenshots/01-esplora.jpg)
@@ -30,7 +29,7 @@ Circola è una **web app progressiva (PWA) installabile** per vendere, cercare e
 - [Struttura del repository](#struttura-del-repository)
 - [Eseguire il progetto in locale](#eseguire-il-progetto-in-locale)
 - [Test e verifiche](#test-e-verifiche)
-- [Documento, video e diario](#documento-video-e-diario)
+- [Documento e diario](#documento-e-diario)
 - [Crediti, licenze e note](#crediti-licenze-e-note)
 
 ---
@@ -50,7 +49,7 @@ Il nome **Circola** viene dal verbo «circolare»: richiama l'economia circolare
 | Dati organizzati secondo l'E/R | 16 tabelle nel database **Supabase** (PostgreSQL), lette e scritte dall'API `DB` in `db.js` e sincronizzate con una copia locale per l'offline; la pagina Database interna all'app è stata rimossa |
 | PWA installabile con almeno 3 pagine | **12 viste**: 10 dell'app (Esplora, Cerca, Dettaglio articolo, Vendi, Preferiti, Offerte, Ordini, Dettaglio ordine, Profilo, Profilo venditore) più **Accedi** e **Crea account**, con manifest e Service Worker per l'uso offline |
 | Repository pubblico, README, app online | Repository GitHub + GitHub Pages |
-| Documento PDF e video tutorial 3–5 min | `docs/Documento_Circola.pdf` e `video/Tutorial_Circola.mp4` |
+| Documento PDF | [`docs/Documento_Circola.pdf`](docs/Documento_Circola.pdf) |
 
 ## Funzionalità
 
@@ -74,9 +73,11 @@ Il nome **Circola** viene dal verbo «circolare»: richiama l'economia circolare
 
 ## Database e diagramma E/R
 
-Il diagramma è in **notazione Chen**: rettangoli per le entità, rettangolo doppio per l'entità debole, rombi per le relazioni (doppio e terracotta per la relazione identificante), ellissi per gli attributi (sottolineati se chiave primaria, tratteggiati se chiave parziale), triangolo per la generalizzazione. Accanto a ogni entità compare la cardinalità `(min,max)`: quante istanze della relazione possono coinvolgere una istanza dell'entità.
+I diagrammi sono in **notazione Chen**, realizzati con **buildER v7.6.1** nello stile del diagramma di esempio del progetto (PDF “Musei”): rettangoli per le entità, rettangolo doppio per l'entità debole `Foto`, rombi per le relazioni, marcatori circolari per gli attributi (pieni per le chiavi, vuoti per gli attributi normali), triangolo per la generalizzazione ISA con vincolo `(t,e)` totale ed esclusiva, cardinalità `(min,max)` accanto a ogni collegamento, linee nere su fondo bianco. La validazione di buildER non segnala errori né avvisi.
 
 ![Diagramma E/R completo](docs/diagramma-er.png)
+
+Nella versione **compatta** ([`docs/diagramma-er-compatto.svg`](docs/diagramma-er-compatto.svg) · [`docs/diagramma-er-compatto.png`](docs/diagramma-er-compatto.png)) restano entità, relazioni, cardinalità, generalizzazione ISA e gli attributi chiave.
 
 **Sintesi del modello**
 
@@ -197,18 +198,14 @@ circola/
 ├── supabase/
 │   ├── schema.sql             16 tabelle, vincoli e policy RLS del progetto Supabase
 │   └── seed.sql               dati iniziali (22 utenti, 39 articoli, …)
-├── docs/
-│   ├── Documento_Circola.pdf     documento di progetto (25 pagine)
-│   ├── diagramma-er.svg/.png           diagramma E/R completo (notazione Chen)
-│   ├── diagramma-er-compatto.svg/.png  diagramma E/R solo entità e relazioni
-│   ├── schema-relazionale.svg/.png     schema logico delle 16 tabelle
-│   ├── dettaglio-*.png                 tre ingrandimenti del diagramma E/R
-│   ├── screenshots/                    schermate desktop e mobile
-│   ├── diario-di-bordo.md              tappe e log settimanali
-│   └── ...
-└── video/
-    ├── Tutorial_Circola.mp4      video tutorial (circa 4 minuti)
-    └── script.md               copione e note di realizzazione
+└── docs/
+    ├── Documento_Circola.pdf     documento di progetto (25 pagine)
+    ├── diagramma-er.svg/.png           diagramma E/R completo (notazione Chen, buildER)
+    ├── diagramma-er-compatto.svg/.png  diagramma E/R compatto (entità, relazioni, ISA e attributi chiave)
+    ├── schema-relazionale.svg/.png     schema logico delle 16 tabelle
+    ├── screenshots/                    schermate desktop e mobile
+    ├── diario-di-bordo.md              tappe e log settimanali
+    └── ...
 ```
 
 ## Eseguire il progetto in locale
@@ -249,10 +246,9 @@ Durante lo sviluppo l'applicazione è stata verificata con test automatici in Ch
 
 I test automatici (Puppeteer/Chrome headless) sono stati eseguiti in locale durante lo sviluppo; gli script e i relativi esiti sono riassunti nel capitolo 9 del documento PDF.
 
-## Documento, video e diario
+## Documento e diario
 
 - **Documento PDF** — [`docs/Documento_Circola.pdf`](docs/Documento_Circola.pdf): documento A4 (pagine landscape per i diagrammi) con copertina, scheda del progetto, indice, tema, requisiti, diagramma E/R completo e compatto, ingrandimenti, glossario di entità e attributi, tabella delle 18 relazioni con cardinalità e traduzione logica, schema relazionale, architettura dell'app, accesso e registrazione, schermate desktop e mobile, test, conclusioni, diario di bordo e crediti.
-- **Video tutorial** — [`video/Tutorial_Circola.mp4`](video/Tutorial_Circola.mp4) (4 minuti e 39 secondi, 1920×1080): cosa fa l'app, come si usa, com'è fatto il diagramma E/R. Il copione è in [`video/script.md`](video/script.md). La voce narrante è **sintetica** (sintesi vocale in italiano).
 - **Diario di bordo** — [`docs/diario-di-bordo.md`](docs/diario-di-bordo.md): tappe della traccia, log settimanali, difficoltà e conclusioni.
 
 ## Crediti, licenze e note
@@ -260,8 +256,7 @@ I test automatici (Puppeteer/Chrome headless) sono stati eseguiti in locale dura
 - **Foto**: le foto degli articoli, delle copertine e della schermata di accesso sono reali: 39 articoli con 88 foto + 39 miniature provengono da 33 annunci **Vinted** (A01–A27 e A34–A39) e da 17 fotografie fornite dall'utente per A28–A33, usati solo a scopo didattico; gli avatar U01–U07 sono foto [Unsplash](https://unsplash.com) (licenza Unsplash). Ogni annuncio di origine e ogni file sono annotati in [`docs/foto-fonti.md`](docs/foto-fonti.md). I file sono JPEG in locale con lato lungo massimo 800 px e qualità circa 80.
 - **Caratteri**: **Fraunces** per i titoli e **Inter** per testi, pulsanti e prezzi, distribuiti con [SIL Open Font License](https://openfontlicense.org/) e inclusi in locale in `assets/fonts/` (WOFF2, `font-display: swap`, fallback di sistema, nessuna CDN); entrambi sono nella cache del Service Worker.
 - **Icone**: sprite SVG e logo realizzati a mano per il progetto.
-- **Voce del video**: sintesi vocale in italiano (voce sintetica); le diapositive e le schermate sono dell'app Circola.
-- **Sviluppo**: il progetto è stato realizzato con l'assistenza di strumenti di intelligenza artificiale, con verifica e revisione di codice, diagrammi, test e contenuti. Il presente README e il documento PDF sono stati aggiornati il 15/12/2026.
+- **Sviluppo**: il progetto è stato realizzato con l'assistenza di strumenti di intelligenza artificiale, con verifica e revisione di codice, diagrammi, test e contenuti. Il presente README è stato aggiornato il 17/12/2026.
 
 ---
 
