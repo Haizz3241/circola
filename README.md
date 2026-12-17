@@ -1,4 +1,4 @@
-# Circola — Mercatino dell'usato
+# Circola 🌿 — Mercatino dell'usato
 
 **Progetto individuale di informatica · Classe 5G · Tema D «Vendita dell'usato»**
 Autore: **Giulio Ottaviani** · Anno scolastico 2026/2027 · Docente: Prof. Buccino
@@ -39,7 +39,7 @@ Circola è una **web app progressiva (PWA) installabile** per vendere, cercare e
 
 Ogni anno molti oggetti ancora in buone condizioni restano inutilizzati: capi di abbigliamento, scarpe, borse, libri, complementi d'arredo. **Circola** dà loro una seconda vita: chi non li usa più li pubblica con foto, descrizione, categoria e taglia; chi li cerca li esplora, li salva tra i preferiti, fa un'offerta o compra subito, scegliendo indirizzo e metodo di pagamento. Il venditore gestisce le offerte ricevute, spedisce gli ordini e riceve recensioni.
 
-Il nome **Circola** viene dal verbo «circolare»: richiama l'economia circolare, cioè oggetti che tornano in circolo. È corto e italiano, e il sottotitolo *«Mercatino dell'usato»* spiega subito il servizio. L'identità visiva è calda e curata, da mercatino dell'usato: sfondo **crema** (`#FAF7F2`), superfici **bianche** (`#FFFFFF`), testo **antracite** (`#1F2523`), **verde bosco** (`#1F5C4A`) come colore principale e **terracotta** (`#B4532A`) per pulsanti e badge in evidenza; titoli in **Fraunces**, testi, pulsanti e prezzi in **Inter**, angoli e ombre coerenti, transizioni leggere che rispettano `prefers-reduced-motion`, contrasto del testo almeno 4,5:1 e focus da tastiera sempre visibile. Le schede prodotto si ispirano a Vinted: foto quadrate 1:1 con angoli da 8 px e ritaglio centrale, 5 colonne in home e 4 nella ricerca, pillola bianca del cuore con conteggio, titolo su due righe, taglia · condizioni, prezzo in grassetto e totale con spedizione. Le foto degli articoli sono reali e tratte dagli annunci Vinted elencati in [`docs/foto-fonti.md`](docs/foto-fonti.md) (uso didattico); gli avatar U01–U07 sono foto Unsplash, mentre gli altri utenti hanno avatar a iniziali. Il banner della home è verde bosco con le foto, le categorie sono cerchi con foto, l'header mette la ricerca (unica, visibile a ogni larghezza) in evidenza con le voci di navigazione su una seconda riga, e il profilo ha una fascia colorata con l'avatar sovrapposto. Nel Profilo la sezione **Backup e ripristino** permette di esportare e importare un backup JSON o ripristinare i dati demo; ogni scheda prodotto ha il pulsante (i) per vedere articolo, spedizione e totale.
+Il nome **Circola** viene dal verbo «circolare»: richiama l'economia circolare, cioè oggetti che tornano in circolo. È corto e italiano, e il sottotitolo *«Mercatino dell'usato»* spiega subito il servizio. L'identità visiva riprende il nuovo logo (freccia circolare con gruccia e fogliolina 🌿): sfondo **crema** (`#FBF7EC`), superfici **bianche** (`#FFFFFF`), testo **antracite** (`#16241E`), **verde bosco** (`#0B4A36`) come colore principale, **verde foglia** (`#1E7A52`) per pulsanti e badge in evidenza e **menta** (`#BDECC1`) per i dettagli su fondo scuro; titoli in **Fraunces**, testi, pulsanti e prezzi in **Inter**, angoli e ombre coerenti, transizioni leggere che rispettano `prefers-reduced-motion`, contrasto del testo almeno 4,5:1 e focus da tastiera sempre visibile. Le schede prodotto si ispirano a Vinted: foto quadrate 1:1 con angoli da 8 px e ritaglio centrale, 5 colonne in home e 4 nella ricerca, pillola bianca del cuore con conteggio, titolo su due righe, taglia · condizioni, prezzo in grassetto e totale con spedizione. Le foto degli articoli sono reali e tratte dagli annunci Vinted elencati in [`docs/foto-fonti.md`](docs/foto-fonti.md) (uso didattico); gli avatar U01–U07 sono foto Unsplash, mentre gli altri utenti hanno avatar a iniziali. Il banner della home è verde bosco con le foto, le categorie sono cerchi con foto, l'header mette la ricerca (unica, visibile a ogni larghezza) in evidenza con le voci di navigazione su una seconda riga, e il profilo ha una fascia colorata con l'avatar sovrapposto. Nel Profilo la sezione **Backup e ripristino** permette di esportare e importare un backup JSON o ripristinare i dati demo; ogni scheda prodotto ha il pulsante (i) per vedere articolo, spedizione e totale.
 
 **Obiettivi della traccia e come sono stati raggiunti**
 
@@ -126,7 +126,7 @@ Il database dell'applicazione è ospitato su **[Supabase](https://supabase.com/)
 - **Tecnologie**: HTML5, CSS3 e JavaScript vanilla, senza framework né passaggi di build.
 - **Architettura**: `index.html` (shell, sprite delle icone SVG, modali, toast), `app.js` (router hash, viste, form, eventi, PWA), `db.js` (API `window.DB` sincrona in memoria, autenticazione, validazioni e sincronizzazioneSupabase via REST), `data.js` (catalogo di partenza usato come fallback offline) e `supabase/` (`schema.sql`, `seed.sql`).
 - **Persistenza**: i dati vivono su **Supabase** (tabelle PostgreSQL esposte via API REST con chiave `anon`); all'avvio `db.js` scarica le 16 tabelle, le tiene in memoria e salva una copia in `localStorage` (`circola_db_v1`) per l'uso offline. Ogni modifica aggiorna subito la copia locale e invia a Supabase solo le differenze (upsert e cancellazioni in ordine di dipendenza); se la rete manca, le modifiche restano in coda e vengono sincronizzate al ritorno online. La sessione resta locale (`circola_sessione_v1`).
-- **PWA**: `manifest.webmanifest` con nome, colori (`theme_color` `#1F5C4A`), icone 192/512/maskable, `display: standalone`, scorciatoie e `start_url` relativo; Service Worker (`sw.js`, cache `circola-v10`) che alla prima visita mette in cache **109 risorse** (pagina, stili, script, font, icone, foto degli articoli e avatar) e serve l'app anche offline. Le risorse vengono precaricate con `?v=10` per ignorare la cache HTTP del browser e, quando un nuovo Service Worker prende il controllo, la pagina si ricarica una volta per mostrare subito la versione aggiornata.
+- **PWA**: `manifest.webmanifest` con nome, colori (`theme_color` `#0B4A36`, `background_color` `#FBF7EC`), icone 192/512/maskable, `display: standalone`, scorciatoie e `start_url` relativo; Service Worker (`sw.js`, cache `circola-v11`) che alla prima visita mette in cache **109 risorse** (pagina, stili, script, font, icone, foto degli articoli e avatar) e serve l'app anche offline. Le risorse vengono precaricate con `?v=11` per ignorare la cache HTTP del browser e, quando un nuovo Service Worker prende il controllo, la pagina si ricarica una volta per mostrare subito la versione aggiornata.
 - **Compatibilità GitHub Pages**: tutti i percorsi sono relativi, il routing usa l'hash (`#/pagina`), è presente il file `.nojekyll`.
 - **Responsive e accessibilità**: navigazione superiore su desktop (Esplora, Cerca, Vendi, Preferiti, Offerte, Ordini + chip utente) e inferiore su mobile (Esplora, Cerca, Vendi, Attività, Profilo); skip-link, `aria-label`, focus visibile, modali chiudibili con Escape.
 - **Installazione**: su Chrome/Edge desktop o Android si usa il pulsante **Installa** nell'header (quando il browser lo propone) o l'icona di installazione nella barra dell'indirizzo; su iOS: Condividi → *Aggiungi a Home*.
@@ -185,12 +185,12 @@ circola/
 ├── .nojekyll                   evita l'elaborazione Jekyll su GitHub Pages
 ├── README.md                   questo file
 ├── assets/
-│   ├── css/styles.css          design system, tema caldo (verde bosco/terracotta/crema, Fraunces e Inter) e responsive
+│   ├── css/styles.css          design system, tema verde (verde bosco/foglia/menta/crema, Fraunces e Inter) e responsive
 │   ├── js/data.js              catalogo di partenza (fallback offline) + CIRCOLA_SCHEMA
 │   ├── js/db.js                API window.DB: autenticazione, validazioni, query e sincronizzazione Supabase
 │   ├── js/app.js               router hash, viste (incluse Accedi e Crea account), form, modali, PWA
 │   ├── fonts/                  Inter e Fraunces (licenza SIL OFL)
-│   ├── icons/                  logo SVG, icone PWA 192/512/maskable, apple-touch, favicon
+│   ├── icons/                  logo (gruccia e freccia circolare), icone PWA 192/512/maskable, apple-touch, favicon
 │   └── img/
 │       ├── prodotti/           86 immagini: 27 articoli con foto, varianti e miniature
 │       └── avatar/             7 foto reali (U01…U07); gli altri utenti usano avatar a iniziali
@@ -265,4 +265,4 @@ I test automatici (Puppeteer/Chrome headless) sono stati eseguiti in locale dura
 
 ---
 
-*Circola — Mercatino dell'usato · Progetto individuale di informatica · Classe 5G · a.s. 2026/2027*
+*Circola 🌿 — Mercatino dell'usato · Progetto individuale di informatica · Classe 5G · a.s. 2026/2027*

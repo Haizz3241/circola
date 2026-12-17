@@ -4339,31 +4339,35 @@ dialog.modal::backdrop {
 
 /* ===== TEMA V2 START ===== */
 /* ==========================================================================
-   TEMA CIRCOLA — look caldo da mercatino dell'usato (blocco D)
-   Palette unica: verde bosco #1F5C4A, terracotta #B4532A, crema #FAF7F2,
-   bianco #FFFFFF, antracite #1F2523. Titoli in Fraunces, testi, pulsanti
-   e prezzi in Inter. Struttura, componenti e breakpoint restano invariati.
+   TEMA CIRCOLA — verde bosco, foglia e menta (allineato al nuovo logo)
+   Palette unica: verde bosco #0B4A36, verde foglia #1E7A52, menta #BDECC1,
+   crema #FBF7EC, bianco #FFFFFF, antracite #16241E. Titoli in Fraunces,
+   testi, pulsanti e prezzi in Inter. Struttura e breakpoint invariati.
    ========================================================================== */
 :root {
   /* === Palette unica del tema: cambia qui i colori === */
-  --verde-bosco: #1F5C4A;
-  --verde-bosco-scuro: #174839;
-  --verde-bosco-800: #123a2e;
-  --verde-bosco-100: #dcebe4;
-  --verde-bosco-50: #eef6f1;
-  --terracotta: #B4532A;
-  --terracotta-scuro: #94401e;
-  --terracotta-100: #f6e2d6;
-  --terracotta-50: #fbf0e8;
-  --crema: #FAF7F2;
+  --verde-bosco: #0B4A36;
+  --verde-bosco-scuro: #083B2B;
+  --verde-bosco-800: #062E21;
+  --verde-bosco-100: #D8EEE1;
+  --verde-bosco-50: #EEF7F1;
+  --menta: #BDECC1;
+  --menta-scuro: #9EDFA8;
+  --menta-100: #DDF3E0;
+  --menta-50: #EEF9F0;
+  --foglia: #1E7A52;
+  --foglia-scuro: #155C3E;
+  --foglia-100: #DDF3E0;
+  --foglia-50: #EEF9F0;
+  --crema: #FBF7EC;
   --bianco: #FFFFFF;
-  --antracite: #1F2523;
-  --antracite-2: #333b38;
-  --grigio-testo: #5a6566;
-  --sabbia: #f5f1ea;
-  --sabbia-scuro: #ece6dc;
-  --bordo: #e7e1d8;
-  --bordo-forte: #cfc7bb;
+  --antracite: #16241E;
+  --antracite-2: #2C3A33;
+  --grigio-testo: #4F6057;
+  --sabbia: #F5F0E4;
+  --sabbia-scuro: #EBE4D5;
+  --bordo: #E5DFD1;
+  --bordo-forte: #CBC4B4;
   --errore: #b83a34;
   --errore-100: #f7e1df;
   --errore-50: #fdf4f3;
@@ -4372,26 +4376,27 @@ dialog.modal::backdrop {
   --ambra-100: #fbeed6;
   --blu: #33618a;
   --blu-100: #e3edf6;
-  --cuore: #b4532a;
+  --cuore: #1E7A52;
   --segnaposto: #8a918e;
 
   /* Valori RGB per le trasparenze */
-  --green-rgb: 31, 92, 74;
-  --terracotta-rgb: 180, 83, 42;
+  --green-rgb: 11, 74, 54;
+  --foglia-rgb: 30, 122, 82;
+  --menta-rgb: 189, 236, 193;
   --white-rgb: 255, 255, 255;
-  --ink-rgb: 31, 37, 35;
-  --shadow-rgb: 31, 37, 35;
+  --ink-rgb: 22, 36, 30;
+  --shadow-rgb: 22, 36, 30;
   --amber-rgb: 178, 106, 26;
   --red-rgb: 184, 58, 52;
   --blue-rgb: 51, 97, 138;
 
   /* Testi chiari sui fondi verde bosco */
-  --on-dark-accent: #F4D3BF;
-  --on-dark-soft: #DDEDE5;
+  --on-dark-accent: #BDECC1;
+  --on-dark-soft: #DDF1E3;
 
   /* Alias usati dal resto del foglio di stile */
   --bg: var(--crema);
-  --bg-deep: #f3ede4;
+  --bg-deep: #F3ECDF;
   --surface: var(--bianco);
   --surface-2: var(--sabbia);
   --surface-3: var(--sabbia-scuro);
@@ -4405,10 +4410,10 @@ dialog.modal::backdrop {
   --green-800: var(--verde-bosco-800);
   --green-100: var(--verde-bosco-100);
   --green-50: var(--verde-bosco-50);
-  --accent: var(--terracotta);
-  --accent-700: var(--terracotta-scuro);
-  --accent-100: var(--terracotta-100);
-  --accent-50: var(--terracotta-50);
+  --accent: var(--foglia);
+  --accent-700: var(--foglia-scuro);
+  --accent-100: var(--foglia-100);
+  --accent-50: var(--foglia-50);
   --amber: var(--ambra);
   --amber-700: var(--ambra-scuro);
   --amber-100: var(--ambra-100);
@@ -4420,15 +4425,15 @@ dialog.modal::backdrop {
   --cream: var(--crema);
   --heart: var(--cuore);
   --placeholder: var(--segnaposto);
-  --shadow-sm: 0 1px 2px rgba(31, 37, 35, 0.06);
-  --shadow-md: 0 12px 30px -16px rgba(31, 37, 35, 0.22);
-  --shadow-lg: 0 26px 60px -24px rgba(31, 37, 35, 0.30);
+  --shadow-sm: 0 1px 2px rgba(22, 36, 30, 0.06);
+  --shadow-md: 0 12px 30px -16px rgba(22, 36, 30, 0.22);
+  --shadow-lg: 0 26px 60px -24px rgba(22, 36, 30, 0.30);
   --radius: 12px;
   --radius-sm: 8px;
   --radius-lg: 16px;
   --font-display: "Fraunces", Georgia, "Times New Roman", "Iowan Old Style", serif;
   --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-  --grad-brand: linear-gradient(125deg, #174839 0%, #1F5C4A 52%, #2d7059 100%);
+  --grad-brand: linear-gradient(125deg, #073A2B 0%, #0B4A36 55%, #1E7A52 100%);
   --header-h: 66px;
 }
 body {
@@ -4468,6 +4473,23 @@ body::before {
   height: 38px;
   border-radius: 10px;
   box-shadow: none;
+}
+.brand-mark img,
+.brand-mark svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.brand-leaf {
+  display: inline-block;
+  margin-left: 2px;
+  font-family: "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif;
+  font-size: 0.72em;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0;
+  vertical-align: -0.02em;
 }
 .brand-text strong {
   font-family: var(--font-display);
@@ -6586,7 +6608,7 @@ body.is-auth .app-main {
 }
 
 /* ==========================================================================
-   BLOCCO D — palette calda (verde bosco, terracotta, crema, antracite) e Fraunces
+   BLOCCO D — palette verde (verde bosco, foglia, menta, crema, antracite) e Fraunces
    ========================================================================== */
 body {
   background: var(--crema);
@@ -6598,7 +6620,7 @@ body {
   letter-spacing: -0.015em;
 }
 
-/* Titoli in Fraunces; corsivi terracotta / crema per le parole in evidenza */
+/* Titoli in Fraunces; corsivi foglia / menta per le parole in evidenza */
 .hero-title,
 .section-title,
 .page-title,
@@ -6670,7 +6692,7 @@ body {
 .nav-count { background: var(--green-100); color: var(--green-800); }
 .top-nav a.is-active .nav-count { background: rgba(var(--green-rgb), 0.16); color: var(--green-800); }
 
-/* Pulsanti coerenti: verde bosco primario, terracotta per le azioni in evidenza */
+/* Pulsanti coerenti: verde bosco primario, verde foglia per le azioni in evidenza */
 .btn { border-radius: 10px; transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, transform 0.16s ease; }
 .btn:active { transform: translateY(1px); }
 .btn--primary { background: var(--green); color: var(--bianco); }

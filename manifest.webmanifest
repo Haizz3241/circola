@@ -1,6 +1,6 @@
 {
-  "name": "Circola — Mercatino dell'usato",
-  "short_name": "Circola",
+  "name": "Circola 🌿 — Mercatino dell'usato",
+  "short_name": "Circola 🌿",
   "description": "Il mercatino dell'usato semplice e sostenibile: scopri articoli di seconda mano, fai offerte, compra e vendi. Funziona anche offline.",
   "lang": "it",
   "dir": "ltr",
@@ -10,8 +10,8 @@
   "display": "standalone",
   "display_override": ["standalone", "minimal-ui"],
   "orientation": "any",
-  "background_color": "#FAF7F2",
-  "theme_color": "#1F5C4A",
+  "background_color": "#FBF7EC",
+  "theme_color": "#0B4A36",
   "categories": ["shopping", "lifestyle"],
   "icons": [
     {

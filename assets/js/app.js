@@ -457,7 +457,7 @@
             </div>
             <div class="hero-trust">
               <div class="avatar-stack">${["U01", "U09", "U02", "U14"].map((id) => utenti.find((x) => x.id_utente === id)).filter(Boolean).map((u) => avatarHtml(u)).join("")}</div>
-              <p><strong>${utenti.length} utenti registrati · ${disponibili.length} articoli disponibili</strong><span>${totale - disponibili.length} già venduti · i dati restano sul tuo dispositivo</span></p>
+              <p><strong>${utenti.length} utenti registrati · ${disponibili.length} articoli disponibili</strong><span>${totale - disponibili.length} già venduti · annunci e account sincronizzati online</span></p>
             </div>
           </div>
           <div class="hero-collage" aria-hidden="true">
@@ -1596,7 +1596,7 @@
             </div>
           </div>
 
-          <div class="notice mb-18">${icon("i-shield")}<div><strong>Account e dati su questo dispositivo</strong>Hai effettuato l'accesso come <b>${esc(u.email)}</b>. Account, password (salvate come hash SHA-256 con sale), annunci e ordini restano nel browser (localStorage) e non vengono inviati a nessun server. Esci per entrare con un altro account o crearne uno nuovo.</div></div>
+          <div class="notice mb-18">${icon("i-shield")}<div><strong>Account e dati condivisi</strong>Hai effettuato l'accesso come <b>${esc(u.email)}</b>. Account, password (salvate come hash SHA-256 con sale), annunci, offerte e ordini sono nel database Circola su Supabase e vengono copiati in locale per l'uso offline. Esci per entrare con un altro account o crearne uno nuovo.</div></div>
 
           <div class="profile-grid">
             <div class="stack-col">
@@ -2095,8 +2095,8 @@
 
         <section class="auth-card" aria-labelledby="authTitle">
           <div class="auth-brand">
-            <span class="brand-mark"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#i-logo"></use></svg></span>
-            <div class="brand-text"><strong>Circola</strong><small>mercatino dell'usato</small></div>
+            <span class="brand-mark"><img src="assets/icons/icon.svg" alt="" width="38" height="38"></span>
+            <div class="brand-text"><strong>Circola<span class="brand-leaf" aria-hidden="true">🌿</span></strong><small>mercatino dell'usato</small></div>
           </div>
           <h2 id="authTitle">${registrazione ? "Crea il tuo account" : "Bentornato su Circola"}</h2>
           <p class="auth-card-sub">${registrazione ? "Compila i campi: nome, username ed email vengono controllati prima di creare l'account." : "Accedi con la tua email (o username) e la password."}</p>
@@ -2240,7 +2240,7 @@
         const u = DB.utente(route.parts[1]);
         return u ? `${nomeCompleto(u)} — Circola` : "Venditore — Circola";
       }
-      default: return "Circola — Mercatino dell'usato";
+      default: return "Circola 🌿 — Mercatino dell'usato";
     }
   }
 
