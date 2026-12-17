@@ -2,7 +2,7 @@
 
 Tutte le fotografie demo di Circola sono **reali**; non ci sono immagini generate con intelligenza artificiale.
 
-- **Articoli**: le 27 foto principali (con i relativi dettagli e le miniature) sono state prese dagli **annunci Vinted** elencati sotto, tramite il browser collegato (16/12/2026). Per ogni articolo `Axx-1.jpg` è la prima foto dell'annuncio, `Axx-2.jpg` / `Axx-3.jpg` sono le foto successive (per gli annunci con una sola foto il dettaglio è un ritaglio ingrandito della stessa), `Axx-t.jpg` è la miniatura 480×600 ricavata dalla prima foto. I file sono stati convertiti in JPEG con lato lungo massimo 800 px e qualità circa 80 e mantengono gli stessi nomi di prima, quindi tutti i riferimenti nell'app e nel database Supabase restano validi.
+- **Articoli**: le fotografie dei 39 articoli sono reali. Per **A01–A27** e **A34–A39** (33 annunci) sono state prese dagli annunci **Vinted** elencati sotto; per **A28–A33** sono le 17 fotografie fornite dall'utente nella cartella `fotoxsito` sul Desktop. Per ogni articolo `Axx-1.jpg` è la foto principale, `Axx-2.jpg` / `Axx-3.jpg` sono i dettagli e `Axx-t.jpg` è la miniatura 480×600 ricavata dalla prima foto. I file sono JPEG con lato lungo massimo 800 px e qualità circa 80 e mantengono i nomi standard usati dall'app e dal database Supabase.
 - **Dove sono riusate**: le stesse foto compaiono nel mosaico della home e nella schermata di accesso (A13, A02, A03, A16) e nelle copertine delle categorie (A18 Abbigliamento, A16 Scarpe, A03 Accessori, A20 Libri, A21 Casa & Design).
 - **Avatar**: U01–U07 hanno foto reali Unsplash (ritagli 240×240); U08 e U09–U22 non hanno una foto profilo e usano un avatar circolare con le iniziali e un colore derivato dal codice utente, senza volti.
 
@@ -39,6 +39,18 @@ Tutte le fotografie demo di Circola sono **reali**; non ci sono immagini generat
 | A25 · Orologio automatico da polso | `A25-1.jpg`, `A25-2.jpg`, `A25-t.jpg` | [Orologio da polso automatico da Uomo  con cinturino in metallo](https://www.vinted.it/items/6518668475-orologio-da-polso-automatico-da-uomo-con-cinturino-in-metallo) (annuncio Vinted n. 6518668475) | Foto annuncio Vinted |
 | A26 · T-shirt bianca basic | `A26-1.jpg`, `A26-2.jpg`, `A26-t.jpg` | [T-shirt basic bianca Zara girocollo - Maglietta cotone taglio morbido / boxy](https://www.vinted.it/items/10209319922-t-shirt-basic-bianca-zara-girocollo-maglietta-cotone-taglio-morbido-boxy) (annuncio Vinted n. 10209319922) | Foto annuncio Vinted |
 | A27 · Cintura in pelle marrone | `A27-1.jpg`, `A27-2.jpg`, `A27-t.jpg` | [Cintura uomo in vera pelle marrone, fatta a mano in Italia, taglia 105](https://www.vinted.it/items/11188490776-cintura-uomo-in-vera-pelle-marrone-fatta-a-mano-in-italia-taglia-105) (annuncio Vinted n. 11188490776) | Foto annuncio Vinted |
+| A28 · Jeans bootcut vintage | `A28-1.jpg`, `A28-2.jpg`, `A28-3.jpg`, `A28-t.jpg` | Foto fornite dall'utente (cartella Desktop `fotoxsito`, 17/12/2026) | Foto fornite dall'utente |
+| A29 · Polo Ralph Lauren Custom Slim Fit | `A29-1.jpg`, `A29-2.jpg`, `A29-3.jpg`, `A29-t.jpg` | Foto fornite dall'utente (cartella Desktop `fotoxsito`, 17/12/2026) | Foto fornite dall'utente |
+| A30 · Jeans Diesel Only The Brave | `A30-1.jpg`, `A30-2.jpg`, `A30-3.jpg`, `A30-t.jpg` | Foto fornite dall'utente (cartella Desktop `fotoxsito`, 17/12/2026) | Foto fornite dall'utente |
+| A31 · Sneakers nere con zip dorata | `A31-1.jpg`, `A31-2.jpg`, `A31-3.jpg`, `A31-t.jpg` | Foto fornite dall'utente (cartella Desktop `fotoxsito`, 17/12/2026) | Foto fornite dall'utente |
+| A32 · Guantoni da boxe Leone 1947 | `A32-1.jpg`, `A32-2.jpg`, `A32-3.jpg`, `A32-t.jpg` | Foto fornite dall'utente (cartella Desktop `fotoxsito`, 17/12/2026) | Foto fornite dall'utente |
+| A33 · Orologio da parete a forma di chitarra | `A33-1.jpg`, `A33-2.jpg`, `A33-t.jpg` | Foto fornite dall'utente (cartella Desktop `fotoxsito`, 17/12/2026) | Foto fornite dall'utente |
+| A34 · Uomini, viaggi e ingredienti — cucina napoletana | `A34-1.jpg`, `A34-2.jpg`, `A34-t.jpg` | [Libro cucina napoletana](https://www.vinted.it/items/11229402187-libro-cucina-napoletana) (annuncio Vinted n. 11229402187) | Foto annuncio Vinted |
+| A35 · Manuale completo di fotografia | `A35-1.jpg`, `A35-2.jpg`, `A35-t.jpg` | [Libro e Manuale completo di fotografia](https://www.vinted.it/items/8243848717-libro-e-manuale-completo-di-fotografia) (annuncio Vinted n. 8243848717) | Foto annuncio Vinted |
+| A36 · Tagliere in teak artigianale con manico | `A36-1.jpg`, `A36-2.jpg`, `A36-t.jpg` | [Tagliere in teak artigianale con manico](https://www.vinted.it/items/11213509131-tagliere-in-teak-artigianale-con-manico) (annuncio Vinted n. 11213509131) | Foto annuncio Vinted |
+| A37 · Cornici portafoto in legno 38×52 | `A37-1.jpg`, `A37-2.jpg`, `A37-t.jpg` | [Cornici legno portafoto 38*52](https://www.vinted.it/items/10222818142-cornici-legno-portafoto-3852) (annuncio Vinted n. 10222818142) | Foto annuncio Vinted |
+| A38 · Sneakers On Running Cloudsurfer 7 | `A38-1.jpg`, `A38-2.jpg`, `A38-t.jpg` | [On Running Cloudsurfer 7 – White / Black – Taille 43](https://www.vinted.it/items/11244029526-on-running-cloudsurfer-7-white-black-taille-43) (annuncio Vinted n. 11244029526) | Foto annuncio Vinted |
+| A39 · Borsa Marc Ellis in vera pelle | `A39-1.jpg`, `A39-2.jpg`, `A39-t.jpg` | [Borsa Marc Ellis in vera Pelle](https://www.vinted.it/items/11243625682-borsa-marc-ellis-in-vera-pelle) (annuncio Vinted n. 11243625682) | Foto annuncio Vinted |
 
 ## Avatar del catalogo iniziale (`assets/img/avatar/`)
 
@@ -54,5 +66,5 @@ Tutte le fotografie demo di Circola sono **reali**; non ci sono immagini generat
 
 ## Licenze
 
-- **Foto degli articoli**: annunci Vinted pubblicati da venditori terzi, usati a fini didattici (vedi nota sopra).
+- **Foto degli articoli**: annunci Vinted pubblicati da venditori terzi e fotografie fornite dall'utente (A28–A33), usati a fini didattici (vedi nota sopra).
 - **Avatar U01–U07**: Unsplash License (<https://unsplash.com/license>).

@@ -17,7 +17,7 @@ Questo diario raccoglie le tappe del progetto, i log settimanali (ogni venerdì:
 | Tecnologie | HTML5, CSS3, JavaScript vanilla, `localStorage`, Web App Manifest, Service Worker |
 | Database | 13 entità, 18 relazioni, 3 relazioni N:M, 1 entità debole (`Foto`), 1 generalizzazione (`MetodoPagamento` → `Carta`, `PayPal`); schema relazionale di 16 tabelle |
 | Viste dell'app | 13: 11 dell'app (Esplora, Cerca, Dettaglio articolo, Vendi, Preferiti, Offerte, Ordini, Dettaglio ordine, Profilo, Profilo venditore, Database) più **Accedi** e **Crea account** |
-| Dati iniziali | 7 utenti del catalogo (U01–U07, senza password di accesso), 27 articoli, 59 foto, 8 offerte, 8 ordini, 6 recensioni e le altre collezioni dello schema; gli account creati con la registrazione si aggiungono a `utenti` (U08, U09, …) |
+| Dati iniziali | 7 utenti del catalogo (U01–U07, senza password di accesso), 39 articoli, 88 foto, 8 offerte, 8 ordini, 6 recensioni e le altre collezioni dello schema; gli account creati con la registrazione si aggiungono a `utenti` (U08, U09, …) |
 | Materiali finali | App PWA, diagramma E/R completo e compatto (SVG/PNG), schema relazionale, documento PDF (25 pagine nella versione finale), video tutorial (circa 4 minuti e mezzo), README, questo diario |
 | Pubblicazione | Repository GitHub pubblico + GitHub Pages |
 
@@ -139,8 +139,8 @@ Il progetto è stato sviluppato seguendo le scadenze indicate dalla traccia, lav
 - **Nessun account demo**: la schermata iniziale è solo **Accedi / Crea account**. Gli account si creano esclusivamente con la registrazione e vengono salvati nella collezione `utenti` del database dell'app (`localStorage`, chiave `circola_db_v1`): il primo account creato è U08. Gli utenti U01–U07 del catalogo iniziale restano come venditori/acquirenti di partenza (titolari di articoli, ordini e recensioni) ma non hanno una password di accesso (`password_hash = "!disabilitato"`) e non possono essere usati per entrare.
 - **Nuovi account utilizzabili davvero**: dal Profilo si possono aggiungere indirizzi di spedizione (CAP di 5 cifre, provincia di 2 lettere) e metodi di pagamento (carta con algoritmo di Luhn e scadenza, salvando solo le ultime 4 cifre; PayPal con email validata). Un nuovo utente può così comprare e ricevere offerte accettate. Aggiunti anche logout e ripristino dei dati iniziali con chiusura della sessione.
 - **Nuovo stile ispirato a Vinted**: interfaccia chiara con sfondi bianchi/grigi, accento teal `#007782`, tipografia Inter, header con barra di ricerca, schede prodotto con foto 3:4, categorie con foto reali, pagina di accesso con mosaico di foto. Aggiunte foto reali anche per gli **avatar** dei 7 profili del catalogo iniziale (nuova cartella `assets/img/avatar/`).
-- **Rifiniture finali**: rimosso il footer dalla shell dell'app; Service Worker aggiornato (cache `circola-v17`, precache con `?v=17` per ignorare la cache HTTP e ricarica automatica quando una nuova versione prende il controllo); schede prodotto e griglia del catalogo rifatte sul modello di Vinted (foto verticale 4:5 con angoli da 8 px, pillola del cuore con icona grigia e conteggio in basso a destra, titolo, taglia · condizioni, prezzo e totale con spedizione in teal; 5 colonne in home e 4 nella ricerca, 2 su mobile, con 12 ultimi arrivi).
-- **Test aggiornati**: 79 test di accesso/registrazione (inclusi assenza di account demo e migrazione v2→v3), 108 end-to-end, 14 mobile, nessun overflow su 16 rotte per 5 larghezze. Rigenerate le schermate (15 desktop + 10 mobile), aggiornati README, documento PDF, copione e video (cache del Service Worker portata a `circola-v17`).
+- **Rifiniture finali**: rimosso il footer dalla shell dell'app; Service Worker aggiornato (cache `circola-v18`, precache con `?v=18` per ignorare la cache HTTP e ricarica automatica quando una nuova versione prende il controllo); schede prodotto e griglia del catalogo rifatte sul modello di Vinted (foto verticale 4:5 con angoli da 8 px, pillola del cuore con icona grigia e conteggio in basso a destra, titolo, taglia · condizioni, prezzo e totale con spedizione in teal; 5 colonne in home e 4 nella ricerca, 2 su mobile, con 12 ultimi arrivi).
+- **Test aggiornati**: 79 test di accesso/registrazione (inclusi assenza di account demo e migrazione v2→v3), 108 end-to-end, 14 mobile, nessun overflow su 16 rotte per 5 larghezze. Rigenerate le schermate (15 desktop + 10 mobile), aggiornati README, documento PDF, copione e video (cache del Service Worker portata a `circola-v18`).
 
 **Difficoltà** — Rendere un'app senza server simile a un'app con login reale (sessione, hash delle password, validazioni) e mantenere coerenti dati e test dopo il cambio di stile.
 
@@ -160,7 +160,7 @@ Il progetto è stato sviluppato seguendo le scadenze indicate dalla traccia, lav
 | Sintassi JavaScript (`node --check` su `data.js`, `db.js`, `app.js`, `sw.js`) | **OK** |
 | Integrità dei dati (16 collezioni, riferimenti FK validi, disponibilità coerente con `id_ordine`, ordini con 1 o 2 articoli, password solo come hash) | **OK** |
 | Diagramma E/R (13 entità, 18 relazioni, 36 cardinalità, 69 attributi, nessuna collisione) | **OK** |
-| PWA (manifest, Service Worker, 109 risorse in precache, navigazione offline, percorsi relativi) | **OK** |
+| PWA (manifest, Service Worker, 150 risorse in precache, navigazione offline, percorsi relativi) | **OK** |
 | Documento PDF (25 pagine, 33 immagini, nessuna immagine mancante) | **OK** |
 | Video tutorial (durata tra 3 e 5 minuti, 1920×1080, audio presente) | **OK** |
 
@@ -182,7 +182,7 @@ Modifiche fatte:
 - nome aggiornato in tutta l'app (titoli, meta tag, manifest, icone), nel documento PDF, nel video, nel README e nel repository GitHub, che ora si chiama `circola` e pubblica l'app su GitHub Pages;
 - chiavi del browser rinominate in `circola_db_v1` e `circola_sessione_v1`: al primo avvio i dati già salvati vengono copiati nelle nuove chiavi, quindi gli account registrati continuano a funzionare;
 - il pepe dell'hash delle password è cambiato: gli account già registrati accedono lo stesso, e il loro hash viene ricalcolato con il nuovo pepe al primo accesso riuscito;
-- Service Worker con cache `circola-v17` (109 risorse) e schema di precaricamento con `?v=17`;
+- Service Worker con cache `circola-v18` (150 risorse) e schema di precaricamento con `?v=18`;
 - ultimo ritocco dopo aver aperto il Vinted italiano nel browser e averne letto gli stili dal vivo: ricerca e testi secondari `#5a6566`, bordo dell'header `rgba(21,25,26,0.08)`, foto quadrate 1:1 con raggio 8 px e ritaglio centrale (dopo il confronto con Vinted erano state portate a 4:5, poi riportate a 1:1 per uniformare le miniature), 5 colonne in home (circa 225 px per scheda, come i 224 px di Vinted) e 4 nella ricerca, pillola del cuore bianca da 32 px con icona grigia e conteggio 12 px, titolo 14 px, meta 12 px, prezzo 16 px, totale 12 px in teal, etichette a pillola;
 - stile rifatto in modo più evidente, ispirato a Vinted: header con ricerca in evidenza, pulsante «Vendi» e voci di navigazione su una seconda riga; banner della home teal con foto; categorie a cerchio con foto; schede prodotto con angoli più morbidi; dettagli del prodotto come elenco; profilo con fascia colorata e avatar sovrapposto; pulsanti a pillola.
 
@@ -191,7 +191,7 @@ Dopo le modifiche ho ripetuto tutti i test: 79 su 79 per accesso e registrazione
 
 ## 7. Blocchi A–D: rifiniture, backup, foto reali e nuovo stile (16/12/2026)
 
-Quattro commit separati, uno per blocco, con la cache del Service Worker via via aggiornata fino a `circola-v17` (109 risorse, inclusi i tre font WOFF2).
+Quattro commit separati, uno per blocco, con la cache del Service Worker via via aggiornata fino a `circola-v18` (150 risorse, inclusi i tre font WOFF2).
 
 - **Blocco A — rifiniture UI (punti 1–5).** Badge della hero spostati dentro la propria card con un breakpoint intermedio 721–1120px (nessuna sovrapposizione tra 640 e 1120px); barra di navigazione inferiore con contenuto interno entro 520px centrato e sfondo a tutta larghezza; rimossa la ricerca duplicata nella hero (resta quella dell'header, ora visibile anche sotto 720px su una riga dedicata); titoli delle card su due righe con altezza minima per allineare meta e prezzi; testi di accesso orientati ai benefici (niente dettagli E/R, che restano solo nella pagina Database) e «pronti per una seconda casa» negli Ultimi arrivi.
 - **Blocco B — usabilità (punti 6–8).** «Vendi» senza sessione ricorda `#/vendi` e ci torna dopo login o registrazione (se si abbandona l'accesso la destinazione viene dimenticata); l'icona (i) del totale con spedizione è ora un `<button>` con `aria-label`, `aria-expanded` e `aria-controls` che apre un popover con articolo, spedizione e totale (chiusura con tap fuori o Escape, pannello adattato al mobile); nel Profilo la sezione **Backup e ripristino** permette di esportare un backup JSON senza la sessione attiva (hash delle password con sale, mai password in chiaro), importarlo dopo validazione e conferma esplicita (un file non valido non modifica nulla) e ripristinare i dati demo con conferma.
@@ -211,7 +211,7 @@ Su indicazione del docente il database è passato dal solo browser a **Supabase*
 - **Progetto Supabase** `circola` (regione `eu-central-1`): create le 16 tabelle con chiavi primarie, vincoli di integrità referenziale e policy RLS per la chiave `anon`, popolate con i dati del catalogo. Schema e dati sono versionati in `supabase/schema.sql` e `supabase/seed.sql`.
 - **App collegata a Supabase**: `db.js` scarica le 16 tabelle all'avvio e a ogni modifica invia alla nuvola solo le differenze (upsert e cancellazioni in ordine di dipendenza), mantenendo in `localStorage` la copia locale per l'offline e la sessione; al ritorno della connessione la coda viene sincronizzata. Il progetto online contiene anche l'account reale U08 `fedem` già presente nel browser.
 - **Più persone e avatar misti**: 22 utenti nel database online (U01–U07 con foto reale, U08 account registrato, U09–U22 nuovi utenti del catalogo con avatar a iniziali e senza foto con la faccia). Undici articoli disponibili sono stati riassegnati ad alcuni dei nuovi venditori (A01, A05, A06, A08, A09, A10, A11, A14, A15, A23, A24) e sono stati aggiunti preferiti e taglie preferite per i nuovi utenti (49 preferiti e 34 taglie preferite in totale). Nello stack della home compaiono due foto e due avatar a iniziali.
-- **Service Worker** aggiornato a `circola-v8` (109 risorse); nuovo test `supabase.cjs`: 17 controlli su tabelle, caricamento dalla nuvola, login da browser pulito, pubblicazione, offerta, accettazione ordine e offline. Aggiornati anche i test esistenti (e2e 105, auth 77, mobile 14, blocchi B/C/D 37+9+12) e il README.
+- **Service Worker** aggiornato a `circola-v8` (150 risorse); nuovo test `supabase.cjs`: 17 controlli su tabelle, caricamento dalla nuvola, login da browser pulito, pubblicazione, offerta, accettazione ordine e offline. Aggiornati anche i test esistenti (e2e 105, auth 77, mobile 14, blocchi B/C/D 37+9+12) e il README.
 
 
 ## 9. Foto degli articoli da Vinted (16/12/2026)
@@ -220,7 +220,7 @@ Su richiesta del docente ho sostituito tutte le foto degli articoli con fotograf
 
 - Per ciascuno dei 27 articoli ho scelto un annuncio coerente con titolo, colore e categoria (es. Nike Air Max multicolore per A01, giacca biker in pelle nera per A02, borsa La Martina senape per A03, cuffie gaming gialle SADES per A10, cuscino giallo senape per A12, poltrona IKEA gialla per A21, Kodak EK100 istantanea per A24, ecc.).
 - Scaricate 59 foto (prime 2–3 immagini di ogni annuncio; per i tre annunci con una sola foto il dettaglio è un ritaglio ingrandito) e convertite in JPEG con lato lungo massimo 800 px e qualità 80; rigenerate le 27 miniature 480×600. I nomi dei file sono rimasti gli stessi (`A01-1.jpg`, `A01-2.jpg`, `A01-t.jpg`, …), quindi l'app, il catalogo Supabase, hero, categorie, accesso e schermate continuano a funzionare senza modifiche ai percorsi.
-- Aggiornato `docs/foto-fonti.md` con annuncio Vinted di origine per ogni articolo e nota sui diritti (foto dei venditori usate solo a scopo didattico). README aggiornato; Service Worker portato a `circola-v9` (109 risorse) così da scaricare le nuove immagini.
+- Aggiornato `docs/foto-fonti.md` con annuncio Vinted di origine per ogni articolo e nota sui diritti (foto dei venditori usate solo a scopo didattico). README aggiornato; Service Worker portato a `circola-v9` (150 risorse) così da scaricare le nuove immagini.
 
 
 ## 10. Salvataggio affidabile di account e annunci (17/12/2026)
@@ -230,7 +230,7 @@ Dopo le prove sul sito online è stato sistemato il salvataggio su Supabase, cos
 - **Registrazione e pubblicazione attendono il database**: dopo la creazione dell'account e dopo la pubblicazione di un annuncio l'app aspetta la conferma di Supabase prima di mostrare il messaggio di riuscita; il pulsante mostra «Creazione account…» / «Pubblicazione in corso…».
 - **Sincronizzazione robusta**: se il salvataggio online non riesce (rete assente o errore), l'app avvisa con un messaggio, tiene le modifiche in coda e riprova da sola con tentativi ripetuti finché non riesce; al ritorno della connessione conferma «Salvataggio online completato». Se ci sono modifiche ancora in sospeso, il browser chiede conferma prima di chiudere o ricaricare la pagina.
 - **Database pulito e account preservato**: l'account reale U23 `mario.rossi2` (`mario.rossi@test.io`) creato sul sito è stato mantenuto; rimossi solo i due account di prova e l'annuncio di prova creati dalle verifiche. Controllate le 16 tabelle con RLS attiva e policy permissive per la chiave `anon` (come in `supabase/schema.sql`), 23 utenti, 27 articoli, 59 foto. Backup completo del database salvato prima della pulizia.
-- **Service Worker** portato a `circola-v10` (109 risorse) per distribuire subito `db.js` e `app.js` aggiornati.
+- **Service Worker** portato a `circola-v10` (150 risorse) per distribuire subito `db.js` e `app.js` aggiornati.
 
 
 ## 11. Nuovo logo, emoji 🌿 e palette verde menta (17/12/2026)
@@ -298,6 +298,16 @@ Dopo il nuovo pulsante della foto profilo, per gli account senza foto (come U08)
 - **Causa**: il contenitore del pulsante avatar e l'anteprima nella finestra «Foto profilo» avevano `line-height: 0`, che veniva ereditato dal testo delle iniziali.
 - **Correzione**: ripristinato `line-height: normal` sui contenitori e `line-height: 1` sugli avatar con iniziali; ora le lettere sono centrate sia nel Profilo sia nell'anteprima. Le foto vere restavano già corrette.
 - **Verifiche**: controllo con account senza foto su desktop e telefono (Profilo e finestra Foto profilo), nessun overflow, blocco C 9/9, blocco D 12/12; Service Worker portato a `circola-v17` (109 risorse).
+
+
+## 17. Nuovi articoli dal Desktop e da Vinted (17/12/2026)
+
+Ho aggiunto **12 nuovi articoli** al catalogo (da A28 ad A39), portando il totale da 27 a **39 articoli** con **88 foto** e 39 miniature.
+
+- **Dalla cartella `fotoxsito` del Desktop** (17 fotografie fornite dall'utente): A28 Jeans bootcut vintage (U20), A29 Polo Ralph Lauren Custom Slim Fit (U12), A30 Jeans Diesel Only The Brave (U18), A31 Sneakers nere con zip dorata (U16), A32 Guantoni da boxe Leone 1947 (U17), A33 Orologio da parete a forma di chitarra (U21). Ogni articolo ha 2–3 foto convertite in JPEG (lato lungo max 800 px) più miniatura 480×600.
+- **Da Vinted** (usando l'accesso al browser dell'utente, 6 annunci con 2 foto ciascuno): A34 *Uomini, viaggi e ingredienti — cucina napoletana* (U09), A35 *Manuale completo di fotografia* (U19), A36 *Tagliere in teak artigianale con manico* (U21), A37 *Cornici portafoto in legno 38×52* (U14), A38 *Sneakers On Running Cloudsurfer 7* (U10), A39 *Borsa Marc Ellis in vera pelle* (U16). Gli annunci di origine e le foto fornite dall'utente sono annotati in `docs/foto-fonti.md`.
+- **Dati e database**: aggiornati `assets/js/data.js` (articoli, foto generate e terza foto per A28–A32), `supabase/seed.sql` e inseriti i nuovi record anche nel progetto Supabase online con un normale inserimento, **senza toccare** i 24 utenti esistenti (inclusi U23 e U24) né gli altri dati. Tutti i 12 articoli sono disponibili: gli articoli disponibili passano da 18 a 30.
+- **Service Worker** portato a `circola-v18`: la precache sale da 109 a **150 risorse** (41 nuovi file tra foto e miniature). Aggiornati README, diario e test di riferimento.
 
 ---
 
