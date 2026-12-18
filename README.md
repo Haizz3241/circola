@@ -173,7 +173,6 @@ circola/
 │   └── seed.sql               dati iniziali (22 utenti, 39 articoli, …)
 └── docs/
     ├── Guida_Circola.pdf               guida all'uso dell'app (PDF)
-    ├── Presentazione_Circola.pdf       scaletta di presentazione (circa 3 minuti)
     ├── Ottaviani_G - Circola - Progettazione Concettuale e Logica.pdf  analisi dei requisiti, associazioni e modello logico (5 pagine)
     ├── diagramma-er.png                diagramma E/R (notazione Chen, buildER)
     ├── screenshots/                    schermate desktop e mobile
@@ -221,7 +220,6 @@ I test automatici (Puppeteer/Chrome headless) sono stati eseguiti in locale dura
 ## Guide e documenti
 
 - **Guida all'uso** — [`docs/Guida_Circola.pdf`](docs/Guida_Circola.pdf): guida pratica all'app Circola (installazione, accesso, ricerca, acquisto, vendita, profilo e domande frequenti).
-- **Scaletta di presentazione (3 minuti)** — [`docs/Presentazione_Circola.pdf`](docs/Presentazione_Circola.pdf): testo pronto da leggere per l'esposizione (introduzione, schema E/R, modello logico, app e database, con tempi e azioni da mostrare).
 - **Analisi e modello logico** — [`docs/Ottaviani_G - Circola - Progettazione Concettuale e Logica.pdf`](<docs/Ottaviani_G - Circola - Progettazione Concettuale e Logica.pdf>): analisi dei requisiti (11 entità con attributi), 18 associazioni con cardinalità e modello logico relazionale (14 tabelle).
 
 ## Crediti, licenze e note
